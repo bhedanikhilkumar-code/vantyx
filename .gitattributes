@@ -1,0 +1,5 @@
+# GitHub Linguist rules
+*.rs linguist-language=Rust
+data/* linguist-vendored
+docs/* linguist-documentation
+*.md linguist-documentation
