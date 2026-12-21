@@ -1,6 +1,9 @@
 mod catalog;
+mod client;
+mod mcp;
+mod styles;
+mod views;
 
-use askama::Template;
 use axum::{
     extract::{Path, Query, State},
     http::{header, StatusCode},
@@ -8,87 +11,17 @@ use axum::{
     routing::get,
     Json, Router,
 };
-use catalog::{CatalogItem, CatalogPage, CatalogQuery, CatalogStats, CatalogStore};
+use catalog::{CatalogQuery, CatalogStore};
 use serde_json::json;
 use std::net::SocketAddr;
 use std::sync::Arc;
 use tower_http::compression::CompressionLayer;
 
 const CATALOG_JSON: &str = include_str!("../data/catalog.json");
-const STYLES_CSS: &str = include_str!("../static/styles.css");
-const APP_JS: &str = include_str!("../static/app.js");
 
 #[derive(Clone)]
 struct AppState {
     store: Arc<CatalogStore>,
-}
-
-#[derive(Template)]
-#[template(path = "home.html")]
-struct HomeTemplate {
-    page_title: String,
-    active_nav: &'static str,
-    stats: CatalogStats,
-    page_data: CatalogPage,
-    explore_links: Vec<String>,
-    mosaic_urls: Vec<String>,
-    q_value: String,
-    base_path: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "library.html")]
-struct LibraryTemplate {
-    page_title: String,
-    active_nav: &'static str,
-    stats: CatalogStats,
-    page_data: CatalogPage,
-    explore_links: Vec<String>,
-    q_value: String,
-    base_path: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "liked.html")]
-struct LikedTemplate {
-    page_title: String,
-    active_nav: &'static str,
-    stats: CatalogStats,
-    explore_links: Vec<String>,
-    q_value: String,
-}
-
-#[derive(Template)]
-#[template(path = "detail.html")]
-struct DetailTemplate {
-    page_title: String,
-    active_nav: &'static str,
-    item: CatalogItem,
-    related: Vec<CatalogItem>,
-    explore_links: Vec<String>,
-    return_to: String,
-    q_value: String,
-}
-
-#[derive(Template)]
-#[template(path = "not_found.html")]
-struct NotFoundTemplate {
-    page_title: String,
-    active_nav: &'static str,
-    total: usize,
-    explore_links: Vec<String>,
-    q_value: String,
-}
-
-fn render_template<T: Template>(tmpl: T) -> Response {
-    match tmpl.render() {
-        Ok(html) => Html(html).into_response(),
-        Err(err) => (
-            StatusCode::INTERNAL_SERVER_ERROR,
-            format!("Template render error: {err}"),
-        )
-            .into_response(),
-    }
 }
 
 async fn home_handler(State(state): State<AppState>, Query(query): Query<CatalogQuery>) -> Response {
@@ -100,17 +33,13 @@ async fn home_handler(State(state): State<AppState>, Query(query): Query<Catalog
         .filter_map(|i| i.image_url().map(ToString::to_string))
         .take(12)
         .collect();
-    let q_value = page_data.state.q.clone();
-    render_template(HomeTemplate {
-        page_title: "Vantyx | A better place to start".to_string(),
-        active_nav: "home",
-        stats: state.store.stats(),
-        page_data,
-        explore_links: state.store.explore_links(),
-        mosaic_urls,
-        q_value,
-        base_path: "/",
-    })
+    let html = views::render_home(
+        &state.store.stats(),
+        &page_data,
+        &state.store.explore_links(),
+        &mosaic_urls,
+    );
+    Html(html).into_response()
 }
 
 async fn library_handler(
@@ -118,26 +47,17 @@ async fn library_handler(
     Query(query): Query<CatalogQuery>,
 ) -> Response {
     let page_data = state.store.query(&query, false);
-    let q_value = page_data.state.q.clone();
-    render_template(LibraryTemplate {
-        page_title: "Library | Vantyx".to_string(),
-        active_nav: "library",
-        stats: state.store.stats(),
-        page_data,
-        explore_links: state.store.explore_links(),
-        q_value,
-        base_path: "/library",
-    })
+    let html = views::render_library(
+        &state.store.stats(),
+        &page_data,
+        &state.store.explore_links(),
+    );
+    Html(html).into_response()
 }
 
 async fn liked_handler(State(state): State<AppState>) -> Response {
-    render_template(LikedTemplate {
-        page_title: "Liked designs | Vantyx".to_string(),
-        active_nav: "liked",
-        stats: state.store.stats(),
-        explore_links: state.store.explore_links(),
-        q_value: String::new(),
-    })
+    let html = views::render_liked(&state.store.stats(), &state.store.explore_links());
+    Html(html).into_response()
 }
 
 async fn detail_handler(
@@ -146,35 +66,18 @@ async fn detail_handler(
     Query(query): Query<CatalogQuery>,
 ) -> Response {
     let Some(item) = state.store.get_by_slug(&slug) else {
-        return (
-            StatusCode::NOT_FOUND,
-            render_template(NotFoundTemplate {
-                page_title: "Not found | Vantyx".to_string(),
-                active_nav: "library",
-                total: state.store.items.len(),
-                explore_links: state.store.explore_links(),
-                q_value: String::new(),
-            }),
-        )
-            .into_response();
+        let html = views::render_not_found(state.store.items.len(), &state.store.explore_links());
+        return (StatusCode::NOT_FOUND, Html(html)).into_response();
     };
     let related = state.store.related(item, 10);
     let return_to = query
         .q
         .as_deref()
         .filter(|s| s.starts_with('/') && !s.starts_with("//"))
-        .unwrap_or("/library")
-        .to_string();
+        .unwrap_or("/library");
 
-    render_template(DetailTemplate {
-        page_title: format!("{} | Vantyx", item.title),
-        active_nav: "library",
-        item: item.clone(),
-        related,
-        explore_links: state.store.explore_links(),
-        return_to,
-        q_value: String::new(),
-    })
+    let html = views::render_detail(item, &related, &state.store.explore_links(), return_to);
+    Html(html).into_response()
 }
 
 async fn api_catalog(State(state): State<AppState>, Query(query): Query<CatalogQuery>) -> Response {
@@ -226,7 +129,7 @@ async fn styles_handler() -> Response {
             (header::CONTENT_TYPE, "text/css; charset=utf-8"),
             (header::CACHE_CONTROL, "public, max-age=3600"),
         ],
-        STYLES_CSS,
+        styles::STYLES_CSS,
     )
         .into_response()
 }
@@ -240,7 +143,7 @@ async fn script_handler() -> Response {
             ),
             (header::CACHE_CONTROL, "public, max-age=3600"),
         ],
-        APP_JS,
+        client::APP_JS,
     )
         .into_response()
 }
@@ -253,6 +156,7 @@ async fn health_handler(State(state): State<AppState>) -> Response {
         "version": state.store.version,
         "items": stats.total,
         "verifiedPrompts": stats.verified,
+        "mcpSupported": true,
     }))
     .into_response()
 }
@@ -279,6 +183,16 @@ async fn main() {
     let store = Arc::new(
         CatalogStore::from_json_str(CATALOG_JSON).expect("failed to load embedded catalog.json"),
     );
+
+    // Built-in stdio MCP server mode: `vantyx --mcp`
+    if std::env::args().any(|arg| arg == "--mcp") {
+        if let Err(err) = mcp::run_stdio_server(&store) {
+            eprintln!("MCP server error: {err}");
+            std::process::exit(1);
+        }
+        return;
+    }
+
     let stats = store.stats();
     let app = build_app(store);
 
@@ -288,7 +202,7 @@ async fn main() {
         .unwrap_or(4188);
     let addr = SocketAddr::from(([127, 0, 0, 1], port));
     println!(
-        "Vantyx Rust SSR running at http://{addr} ({} designs, {}/{} verified prompts)",
+        "Vantyx 100% Rust server running at http://{addr} ({} designs, {}/{} verified prompts, MCP: --mcp)",
         stats.total, stats.verified, stats.total
     );
 

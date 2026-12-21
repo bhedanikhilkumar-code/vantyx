@@ -2,17 +2,16 @@
 
 # Vantyx
 
-**A fast, open-source 100% Rust SSR catalog of website template & interactive UI component prompts.**  
-Zero sign-in · Zero paywall · Zero database · Single native binary.
+**A free, open-source library of 69 verified website template & interactive UI component prompts — written 100% in Rust.**  
+Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI assistants.
 
-[![Rust](https://img.shields.io/badge/Rust-1.80%2B-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Axum](https://img.shields.io/badge/Axum-0.7-1a1a1a?style=flat-square)](https://github.com/tokio-rs/axum)
-[![Askama](https://img.shields.io/badge/Askama-0.12-1a1a1a?style=flat-square)](https://github.com/djc/askama)
-[![Tests](https://img.shields.io/badge/cargo%20test-7%2F7%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-test-results)
-[![Prompts](https://img.shields.io/badge/prompts-69%2F69%20verified-9bff59?style=flat-square&labelColor=14220c)](#prompt-quality-metrics)
+[![Language: 100% Rust](https://img.shields.io/badge/Language-100%25%20Rust-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
+[![Tests](https://img.shields.io/badge/tests-9%2F9%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Prompts](https://img.shields.io/badge/prompts-69%2F69%20verified-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
 
-[**Quick Start**](#quick-start) · [**Screenshots**](#screenshots) · [**Test Results**](#verified-test-results) · [**API & Routes**](#routes--api)
+[**Open the Website**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
 
 </div>
 
@@ -23,152 +22,103 @@ Zero sign-in · Zero paywall · Zero database · Single native binary.
 ### Home & Catalog Grid (Desktop · 1440px)
 ![Vantyx Home Desktop](docs/screenshots/home-desktop.webp)
 
-### Detail View — Prompt Viewer, Palette Swatches & Viewport Toggle
+### Detail View — Verified Prompt Viewer, Color Swatches & Viewport Toggle
 | Desktop (1440px) | Mobile (390px) |
 | :---: | :---: |
 | ![Vantyx Detail Desktop](docs/screenshots/detail-desktop.webp) | ![Vantyx Detail Mobile](docs/screenshots/detail-mobile.webp) |
 
 ---
 
-## Why Vantyx?
+## How to Open the Website
 
-Most AI prompt libraries hide quality blueprints behind logins, daily quotas, or heavy JavaScript bundles. **Vantyx** compiles the entire catalog, HTML templates, CSS, and progressive enhancement script straight into **one fast native Rust binary** — completely free and open source under MIT.
+Start **Vantyx** with one command (no account, no API key, no database needed):
 
-| Capability | Details |
-| :--- | :--- |
-| **100% Rust SSR** | Built with `axum` + `askama` compile-time type-checked templates + `tokio` |
-| **69 Verified Blueprints** | **52** website templates + **17** interactive UI components (**32** Free tier · **37** Premium tier) |
-| **28 Cross-Filtered Categories** | Live counts dynamically recalculate against active type, tier, and search query |
-| **Smart Search & Sorting** | Diacritic-insensitive NFD multi-token `AND` search (`unicode-normalization`) + `Featured`, `Recent`, `Popular` |
-| **Interactive Detail View** | Desktop/Mobile viewport toggle, extracted hex color swatches, full 8-section prompt, copy & `.txt` download |
-| **Privacy-First Favorites** | Liked designs persist locally in `localStorage` — no accounts, no cookies, no telemetry |
-| **Single-Binary Deploy** | Assets and catalog JSON are embedded at compile time via `include_str!` |
+```bash
+vantyx
+```
+
+Then open your browser at:
+
+- **Home & Featured Grid**: `http://127.0.0.1:4188/`
+- **Full Library (69 designs)**: `http://127.0.0.1:4188/library`
+- **Liked Designs** (saved in your browser): `http://127.0.0.1:4188/liked`
+- **Any Design Detail & Prompt**: `http://127.0.0.1:4188/templates/midway-mall`
+
+Need a different port? Pass `PORT`:
+
+```bash
+PORT=8080 vantyx
+```
+
+> **Quick tips while browsing**
+> - Press **`⌘ K`** (or **`Ctrl + K`**) to jump straight to search.
+> - Filter by **Websites** / **Components**, **Free** / **Premium**, **28 categories**, and sort by **Featured**, **Recent**, or **Popular**.
+> - On any design page, switch between **Desktop** and **Mobile** preview, inspect color swatches, click **Copy full prompt**, or click **Download `.txt`**.
+> - Tap the **heart** icon to bookmark designs locally — no sign-in required.
 
 ---
 
-## Verified Test Results
+## Use Vantyx with MCP (AI Assistants)
 
-All unit, prompt-quality, and HTTP route tests run natively via `cargo test` with **0 warnings** and **0 errors**:
+Vantyx ships with a **built-in stdio MCP server** (`vantyx --mcp`), so AI assistants like Claude Desktop, Cursor, or any MCP-compatible client can browse and fetch verified design prompts directly.
 
-```text
-$ cargo test
-    Finished `test` profile [unoptimized + debuginfo] target(s)
-     Running unittests src/main.rs
+### 1. Add Vantyx to your MCP config
 
-running 7 tests
-test catalog::tests::all_69_prompts_pass_quality_verification ... ok
-test catalog::tests::cross_filter_category_counts_and_pagination_work ... ok
-test catalog::tests::search_is_diacritic_insensitive_and_multi_token ... ok
-test catalog::tests::sorting_orders_match_expected_distinct_ranks ... ok
-test route_tests::home_library_detail_and_api_return_200 ... ok
-test route_tests::prompt_download_has_attachment_header ... ok
-test route_tests::unknown_template_returns_404 ... ok
+Add this entry to your MCP client configuration file (for example `claude_desktop_config.json` or `.cursor/mcp.json`):
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+```json
+{
+  "mcpServers": {
+    "vantyx": {
+      "command": "/path/to/vantyx",
+      "args": ["--mcp"]
+    }
+  }
+}
 ```
 
-### Prompt Quality Metrics
+### 2. Available MCP Tools
 
-Every entry in `data/catalog.json` is automatically verified against strict structural and engineering checks:
-
-| Metric | Result |
+| Tool Name | What it does |
 | :--- | :--- |
-| Total catalog entries | **69** (`52` Templates · `17` Components) |
-| Passing automated checks | **69 / 69** (`100/100` score) |
+| `vantyx_stats` | Get catalog totals (69 designs, 52 websites, 17 components, 28 categories, verified count) |
+| `vantyx_list_categories` | List every active category with its live item count |
+| `vantyx_search_prompts` | Search & filter by keyword (`q`), `type`, `category`, `access`, `sort`, and `limit` |
+| `vantyx_get_prompt` | Fetch the full verified 8-section prompt, palette, fonts, score & SHA-256 hash by `slug` |
+| `vantyx_download_prompt` | Return a clean plain-text prompt document with metadata header ready to save |
+
+### 3. Example Prompts to Ask Your AI Assistant
+
+- *"Use Vantyx to find 5 dark 3D website templates."*
+- *"Fetch the full Vantyx prompt for `midway-mall` and build the landing page."*
+- *"Search Vantyx components for interactive buttons and show me the palette tokens."*
+- *"List all Vantyx categories and tell me which ones have the most designs."*
+
+---
+
+## Verified Quality Metrics
+
+Every release runs automated Rust tests covering catalog logic, HTTP routes, MCP protocol responses, and all 69 prompts:
+
+| Check | Result |
+| :--- | :--- |
+| Rust unit, route & MCP tests (`cargo test`) | **9 / 9 passed** (0 failed, 0 warnings) |
+| Verified prompts (`100/100` score) | **69 / 69** (`52` Templates · `17` Components) |
 | Unique SHA-256 prompt hashes | **69 / 69** |
 | Prompt length (min / avg / max) | **5,016** / **6,187** / **6,736** characters |
-| Required sections per prompt | **8 / 8** (Role, Layout, Hex Palette, Typography, Media, Motion, A11y/Responsive, Self-Test) |
-| Valid `#RRGGBB` palette tokens | **>= 5** verified hex colors per prompt |
-| Responsive & motion coverage | `1440px` + `390px` breakpoints, `prefers-reduced-motion`, `focus-visible`, `aria-label` |
-| Placeholder / stub check | **0** dummy copy or unfinished `TODO:` stubs |
-
-### Health & Route Checks
-
-| Endpoint | Verified Status |
-| :--- | :--- |
-| `GET /health` | `200 OK` — `{"items":69,"name":"Vantyx","status":"ok","verifiedPrompts":69,"version":"1.0.0"}` |
-| `GET /`, `/library`, `/liked` | `200 OK` |
-| `GET /templates/:slug` | `200 OK` (valid slug) · `404 Not Found` (unknown slug) |
-| `GET /api/items/:slug/download` | `200 OK` with `Content-Disposition: attachment; filename="<slug>-prompt.txt"` |
-| `GET /static/styles.css`, `/static/app.js` | `200 OK` (embedded, gzip-compressed) |
+| Sections per prompt | **8 / 8** (Role, Layout, Hex Palette, Typography, Media, Motion, A11y/Responsive, Self-Test) |
+| Responsive & accessibility rules | `1440px` + `390px`, `prefers-reduced-motion`, `focus-visible`, `aria-label` |
+| Source language | **100% Rust** (`.rs` modules — zero separate `.html`, `.css`, or `.js` files) |
 
 ---
 
-## Quick Start
+## Want to Build from Source or Contribute?
 
-```bash
-git clone https://github.com/bhedanikhilkumar-code/vantyx.git
-cd vantyx
-
-# Run the full test & prompt verification suite
-cargo test
-
-# Start the server
-cargo run --release
-```
-
-Open **`http://127.0.0.1:4188/`** in your browser.  
-To use a custom port:
-
-```bash
-PORT=8080 cargo run --release
-```
-
----
-
-## Routes & API
-
-| Route | Purpose |
-| :--- | :--- |
-| `/` | Hero with interactive chrome cubes, featured 20-card grid, open-access overview, workflow, FAQ, closing CTA |
-| `/library` | Full searchable, filterable, sortable, paginated catalog (`20` items/page) |
-| `/liked` | Locally saved designs (`localStorage`) |
-| `/templates/:slug` | Detail view with viewport toggle, color swatches, verified 8-section prompt, copy & `.txt` download |
-| `/api/catalog` | JSON catalog endpoint (`q`, `type`, `category`, `access`, `sort`, `page`, `home`, `ids`) |
-| `/api/items/:slug/prompt` | JSON prompt payload with verification score and SHA-256 hash |
-| `/api/items/:slug/download` | Plain-text downloadable prompt document |
-| `/health` | Service health check and live catalog counts |
-
----
-
-## Project Structure
-
-```text
-vantyx/
-├── Cargo.toml
-├── src/
-│   ├── main.rs          # Axum router, handlers, embedded assets, HTTP route tests
-│   └── catalog.rs       # Typed catalog store, NFD search, sorting, pagination & prompt tests
-├── templates/           # Askama compile-time HTML templates
-│   ├── base.html
-│   ├── home.html
-│   ├── library.html
-│   ├── liked.html
-│   ├── detail.html
-│   ├── not_found.html
-│   └── partials/
-├── static/
-│   ├── styles.css       # Obsidian dark-mode design system
-│   └── app.js           # Progressive enhancement (Cmd+K, overflow strip, likes, copy, toggle)
-├── data/
-│   └── catalog.json     # 69 verified design entries and prompts
-└── docs/
-    └── screenshots/     # Desktop & mobile preview screenshots
-```
-
----
-
-## Contributing
-
-Contributions, new verified prompt blueprints, and UI refinements are welcome!
-1. Fork the repository and create a feature branch.
-2. Add or update entries in `data/catalog.json`.
-3. Run `cargo test` to verify all prompt quality and route checks pass.
-4. Open a pull request.
+Developer setup (`git clone`, `cargo test`, `cargo run --release`), architecture notes, and pull request guidelines live in **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
 ---
 
 ## License
 
 Released under the [MIT License](LICENSE).  
-If you find **Vantyx** useful, consider giving the repo a ⭐!
+If **Vantyx** helps your workflow, consider starring the repository! ⭐

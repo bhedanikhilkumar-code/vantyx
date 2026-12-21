@@ -1,4 +1,5 @@
-:root {
+/// Embedded obsidian dark-mode stylesheet served at `/static/styles.css`.
+pub const STYLES_CSS: &str = r####":root {
   --bg: #000000;
   --surface: #080808;
   --raised: #121212;
@@ -377,3 +378,4 @@ dialog::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(8p
   .catalog-grid { grid-template-columns: 1fr; }
   .footer-link-columns { grid-template-columns: 1fr; }
 }
+"####;

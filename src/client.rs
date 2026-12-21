@@ -1,4 +1,5 @@
-(() => {
+/// Embedded progressive-enhancement client script served at `/static/app.js`.
+pub const APP_JS: &str = r####"(() => {
   const LIKES_KEY = "vantyx:liked:v1";
 
   function readLikes() {
@@ -285,3 +286,4 @@
 
   syncLikesUI();
 })();
+"####;
