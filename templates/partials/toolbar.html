@@ -1,0 +1,47 @@
+<form class="catalog-toolbar" id="catalog-toolbar" action="{{ base_path }}" method="get" data-base-path="{{ base_path }}">
+  {% if !page_data.state.q.is_empty() %}
+    <input type="hidden" name="q" value="{{ page_data.state.q }}" />
+  {% endif %}
+
+  <div class="type-pills" role="group" aria-label="Resource type">
+    <button type="submit" name="type" value="All" aria-pressed="{% if page_data.state.item_type == "All" %}true{% else %}false{% endif %}">All</button>
+    <button type="submit" name="type" value="Template" aria-pressed="{% if page_data.state.item_type == "Template" %}true{% else %}false{% endif %}">Websites</button>
+    <button type="submit" name="type" value="Component" aria-pressed="{% if page_data.state.item_type == "Component" %}true{% else %}false{% endif %}">Components</button>
+  </div>
+
+  <div class="toolbar-center">
+    <div class="select-wrap">
+      <select name="sort" class="pill-select" aria-label="Sort by" onchange="this.form.submit()">
+        <option value="Featured" {% if page_data.state.sort == "Featured" %}selected{% endif %}>Featured</option>
+        <option value="Recent" {% if page_data.state.sort == "Recent" %}selected{% endif %}>Recent</option>
+        <option value="Popular" {% if page_data.state.sort == "Popular" %}selected{% endif %}>Popular</option>
+      </select>
+    </div>
+
+    <div class="category-zone" id="category-zone">
+      <div class="category-strip" role="group" aria-label="Categories" id="category-strip">
+        {% for cat in page_data.category_list %}
+          <button type="submit" name="category" value="{{ cat.name }}" aria-pressed="{% if cat.selected %}true{% else %}false{% endif %}">
+            <span>{{ cat.label }}</span>
+            <small class="category-count">{{ cat.count }}</small>
+          </button>
+        {% endfor %}
+      </div>
+      <div class="category-more-wrap" id="category-more-wrap" hidden>
+        <button type="button" class="category-more-btn" id="category-more-btn" aria-haspopup="menu" aria-expanded="false" aria-label="More categories">+</button>
+        <div class="category-overflow-menu" id="category-overflow-menu" role="menu" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="access-actions">
+    <div class="select-wrap">
+      <select name="access" class="pill-select" aria-label="Original tier" onchange="this.form.submit()">
+        <option value="All" {% if page_data.state.access == "All" %}selected{% endif %}>All access</option>
+        <option value="Free" {% if page_data.state.access == "Free" %}selected{% endif %}>Free</option>
+        <option value="Premium" {% if page_data.state.access == "Premium" %}selected{% endif %}>Premium</option>
+      </select>
+    </div>
+    <a class="clear-filters" href="{{ base_path }}">Clear all</a>
+  </div>
+</form>

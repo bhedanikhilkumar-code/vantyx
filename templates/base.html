@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }}</title>
+  <meta name="description" content="Open-source Rust library of website templates and interactive UI component prompts — 100% free, zero sign-in." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath d='M16 1 30 10 26 29 16 35 3 26 2 10Z' fill='%23f2f2f2'/%3E%3Cpath d='m16 1-5 15 5 19 4-19Z' fill='%235c5c5c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header{% if active_nav == "home" %} header-over-hero{% endif %}" id="site-header">
+    <a class="brand" id="site-brand" href="/" aria-label="Vantyx Home">
+      <span class="vx-brand-lockup">
+        <span class="vx-brand-gem" aria-hidden="true">
+          <svg width="22" height="25" viewBox="0 0 32 36" fill="none">
+            <path d="M16 1 30 10 26 29 16 35 3 26 2 10Z" fill="#f2f2f2"/>
+            <path d="m16 1-5 15 5 19 4-19Z" fill="#5c5c5c"/>
+            <path d="M2 10 11 16 16 1ZM20 16 30 10 26 29Z" fill="#a3a3a3"/>
+          </svg>
+        </span>
+        <span class="vx-brand-word">VANTYX</span>
+      </span>
+    </a>
+
+    <nav class="nav-pill" aria-label="Main navigation">
+      <a href="/library" class="{% if active_nav == "library" %}nav-current{% endif %}">Library</a>
+      <a href="/#how-it-works">How it Works</a>
+      <a href="/#access">All Free</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <form class="search-pill" role="search" action="/library" method="get">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="nav-search" type="search" name="q" maxlength="120" value="{{ q_value }}" placeholder="Search" aria-label="Search library" />
+        <kbd>⌘ K</kbd>
+      </form>
+
+      <button type="button" class="mobile-search-trigger icon-button" id="mobile-search-btn" aria-label="Search library">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+      </button>
+
+      <a class="button white small header-liked{% if active_nav == "liked" %} is-active{% endif %}" href="/liked" id="header-liked-link" aria-label="Liked designs">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <span id="header-liked-label">Liked</span>
+      </a>
+
+      <div class="mobile-menu-wrap">
+        <button type="button" class="hamburger-trigger icon-button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 5h16M4 12h16M4 19h16"/>
+          </svg>
+        </button>
+        <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" hidden>
+          <a href="/library">Library</a>
+          <a href="/#how-it-works">How it Works</a>
+          <a href="/#access">All Free</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/liked">Liked</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="search-dialog" class="notice-dialog search-dialog" aria-labelledby="search-dialog-title" closedby="any">
+    <button type="button" class="icon-button close-dialog" id="search-dialog-close" aria-label="Close search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <h2 id="search-dialog-title">Find your next prompt.</h2>
+    <form action="/library" method="get">
+      <label class="library-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" name="q" value="{{ q_value }}" maxlength="120" placeholder="Search templates and components" aria-label="Search prompts" autofocus />
+      </label>
+      <button type="submit" class="button white full">Search library</button>
+    </form>
+  </dialog>
+
+  {% block content %}{% endblock %}
+
+  <div class="wordmark-stage" id="wordmark-stage" aria-hidden="true">
+    <span class="wordmark-text wordmark-base">VANTYX</span>
+    <span class="wordmark-text wordmark-shine">VANTYX</span>
+  </div>
+
+  <div class="section-line" aria-hidden="true">
+    <span class="divider-highlight"></span>
+    <span class="divider-light"></span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-intro">
+        <a href="/" aria-label="Vantyx">
+          <span class="vx-brand-lockup">
+            <span class="vx-brand-gem" aria-hidden="true">
+              <svg width="22" height="25" viewBox="0 0 32 36" fill="none">
+                <path d="M16 1 30 10 26 29 16 35 3 26 2 10Z" fill="#f2f2f2"/>
+                <path d="m16 1-5 15 5 19 4-19Z" fill="#5c5c5c"/>
+                <path d="M2 10 11 16 16 1ZM20 16 30 10 26 29Z" fill="#a3a3a3"/>
+              </svg>
+            </span>
+            <span class="vx-brand-word">VANTYX</span>
+          </span>
+        </a>
+        <p>Website templates and components.<br/>Verified prompts for your AI workflow.<br/>100% open-source Rust · Zero sign-in.</p>
+      </div>
+
+      <div class="footer-link-columns">
+        <div>
+          <h3>Library</h3>
+          <ul>
+            <li><a href="/library">All prompts</a></li>
+            <li><a href="/library?type=Template">Websites</a></li>
+            <li><a href="/library?type=Component">Components</a></li>
+            <li><a href="/library?access=Free">Free tier</a></li>
+            <li><a href="/library?access=Premium">Premium tier</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-explore">
+          <h3>Explore</h3>
+          <ul class="footer-category-list">
+            {% for cat in explore_links %}
+            <li><a href="/library?category={{ cat|urlencode }}">{{ cat }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h3>Useful links</h3>
+          <ul>
+            <li><a href="/#how-it-works">How it works</a></li>
+            <li><a href="/#access">Everything open</a></li>
+            <li><a href="/#faq">Questions &amp; answers</a></li>
+            <li><a href="/liked">Liked designs</a></li>
+            <li><a href="/health">API health</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Vantyx · MIT License</span>
+      <span>Built in 100% Rust (Axum + Askama)</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

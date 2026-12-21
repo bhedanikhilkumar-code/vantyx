@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="main" class="closing-cta-page">
+  <div id="top"></div>
+
+  <section class="hero" id="hero">
+    <div class="chrome-stage" id="chrome-stage" aria-hidden="true">
+      <span class="css-cube cube-0"></span>
+      <span class="css-cube cube-1"></span>
+      <span class="css-cube cube-2"></span>
+      <span class="css-cube cube-3"></span>
+      <span class="css-cube cube-4"></span>
+      <span class="css-cube cube-5"></span>
+      <span class="css-cube cube-6"></span>
+      <span class="css-cube cube-7"></span>
+      <span class="css-cube cube-8"></span>
+      <span class="css-cube cube-9"></span>
+      <span class="css-cube cube-10"></span>
+      <span class="css-cube cube-11"></span>
+    </div>
+
+    <div class="hero-content">
+      <div class="tool-strip hero-tools" aria-label="AI workflow tools">
+        <span class="tool-icon" style="color:#d97757" aria-label="Claude"><span class="tool-tooltip">Claude</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+        <span class="tool-icon" style="color:#f2f2f2" aria-label="Cursor"><span class="tool-tooltip">Cursor</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.4v9.2L12 21.5 3.5 16.6V7.4L12 2.5Zm0 0v9.5m0 0 8.5-4.6M12 12 3.5 7.4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/></svg></span>
+        <span class="tool-icon" style="color:#7dd3fc" aria-label="Codex"><span class="tool-tooltip">Codex</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+        <span class="tool-icon" style="color:#f472b6" aria-label="Lovable"><span class="tool-tooltip">Lovable</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-7-10a4.2 4.2 0 0 1 7-3.1A4.2 4.2 0 0 1 19 10.5c0 5.6-7 10-7 10Z" fill="currentColor"/></svg></span>
+        <span class="tool-icon" style="color:#9bff59" aria-label="Bolt"><span class="tool-tooltip">Bolt</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z" fill="currentColor"/></svg></span>
+        <span class="tool-icon" style="color:#e5e5e5" aria-label="v0"><span class="tool-tooltip">v0</span><svg width="18" height="18" viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">v0</text></svg></span>
+      </div>
+
+      <h1>Great websites start<br/>with a great prompt.</h1>
+      <p>{{ stats.total }} verified website template and UI component prompts.<br/>100% open-source Rust. Zero sign-in. Zero paywall.</p>
+
+      <div class="hero-actions">
+        <a class="button white" href="/library">Explore the library</a>
+        <a class="button subtle" href="/library?access=Free">Free tier ({{ stats.free }})</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-line" aria-hidden="true">
+    <span class="divider-highlight"></span>
+    <span class="divider-light"></span>
+  </div>
+
+  <section id="library" class="library-section" aria-label="Prompt library">
+    {% include "partials/toolbar.html" %}
+
+    <div class="catalog-grid">
+      {% for item in page_data.items %}
+        {% include "partials/card.html" %}
+      {% endfor %}
+    </div>
+
+    {% if page_data.total > page_data.items.len() %}
+      <div class="catalog-more">
+        <a class="button secondary" href="/library">Explore all {{ page_data.total }} prompts</a>
+      </div>
+    {% endif %}
+  </section>
+
+  <div class="section-line" aria-hidden="true">
+    <span class="divider-highlight"></span>
+    <span class="divider-light"></span>
+  </div>
+
+  <section class="pricing-section section-inset" id="access">
+    <div class="section-heading centered">
+      <h2>Everything open. Zero sign-in.</h2>
+      <p>Every design ships with a full 8-section verified prompt — tested automatically by Rust unit tests.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="price-card">
+        <div class="plan-heading"><h3>Free Tier</h3></div>
+        <p class="plan-intro">Clean open components and templates ready to copy.</p>
+        <div class="price">{{ stats.free }}</div>
+        <p class="plan-period">prompts · $0 forever</p>
+        <a class="button secondary full" href="/library?access=Free">Browse Free tier</a>
+        <ul>
+          <li><div><span class="chk">✓</span><span>Full 8-section structured prompt</span></div></li>
+          <li><div><span class="chk">✓</span><span>Concrete hex palette &amp; font pairing</span></div></li>
+          <li><div><span class="chk">✓</span><span>Instant copy &amp; .txt download</span></div></li>
+          <li><div><span class="chk">✓</span><span>No account or cookies required</span></div></li>
+        </ul>
+      </article>
+
+      <article class="price-card lifetime">
+        <span class="lifetime-top-line" aria-hidden="true"></span>
+        <div class="plan-heading">
+          <h3>Full Open Library</h3>
+          <span class="lifetime-label">All Unlocked</span>
+        </div>
+        <p class="plan-intro">Every single template and component unlocked locally.</p>
+        <div class="price">{{ stats.total }}</div>
+        <p class="plan-period">{{ stats.verified }}/{{ stats.total }} verified · 100% Rust</p>
+        <a class="button white full" href="/library">Explore all prompts</a>
+        <ul>
+          <li><div><span class="chk">✓</span><span>{{ stats.templates }} Website Templates</span></div></li>
+          <li><div><span class="chk">✓</span><span>{{ stats.components }} Interactive UI Components</span></div></li>
+          <li><div><span class="chk">✓</span><span>{{ stats.categories }} cross-filtered categories</span></div></li>
+          <li><div><span class="chk">✓</span><span>Exact Featured / Recent / Popular sorts</span></div></li>
+          <li><div><span class="chk">✓</span><span>Desktop &amp; mobile preview toggle</span></div></li>
+          <li><div><span class="chk">✓</span><span>Zero daily copy limits · MIT License</span></div></li>
+        </ul>
+      </article>
+
+      <article class="price-card">
+        <div class="plan-heading"><h3>Premium Tier</h3></div>
+        <p class="plan-intro">High-concept flagship layouts, unlocked with no sign-in.</p>
+        <div class="price">{{ stats.premium }}</div>
+        <p class="plan-period">prompts · $0 forever</p>
+        <a class="button secondary full" href="/library?access=Premium">Browse Premium tier</a>
+        <ul>
+          <li><div><span class="chk">✓</span><span>Full 8-section architectural blueprint</span></div></li>
+          <li><div><span class="chk">✓</span><span>Motion &amp; reduced-motion rules</span></div></li>
+          <li><div><span class="chk">✓</span><span>Responsive 1440px → 390px specs</span></div></li>
+          <li><div><span class="chk">✓</span><span>WCAG keyboard &amp; focus checks</span></div></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="how-section section-inset" id="how-it-works">
+    <div class="section-heading centered">
+      <span class="section-kicker">How it Works</span>
+      <h2>Find it. Prompt it. Make it yours.</h2>
+    </div>
+
+    <div class="process-list">
+      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">01</span></div><h3>Find your starting point</h3><p>Browse full website directions or isolated interactive components by category, type, and tier.</p><ul><li>Filter with live cross-counts</li><li>Preview desktop &amp; mobile</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
+
+      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">02</span></div><h3>Get the full prompt</h3><p>Every entry ships with an 8-section verified prompt: layout, hex palette, typography, motion, and acceptance checks.</p><ul><li>One-click copy to clipboard</li><li>Download clean .txt spec</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
+
+      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">03</span></div><h3>Bring it to your AI</h3><p>Paste directly into Claude, Cursor, Codex, Lovable, Bolt, or v0 to generate a sharp first build.</p><ul><li>Structured 8-part instructions</li><li>Built-in self-test checklist</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
+
+      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">04</span></div><h3>Make it yours</h3><p>Swap copy, imagery, brand colors, and interactive polish before shipping to production.</p><ul><li>Your brand, your content</li><li>Zero vendor lock-in</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
+    </div>
+  </section>
+
+  <div class="section-line" aria-hidden="true">
+    <span class="divider-highlight"></span>
+    <span class="divider-light"></span>
+  </div>
+
+  <section class="faq-section section-inset" id="faq">
+    <div class="section-heading">
+      <h2>A few things to know.</h2>
+      <p>The library, the Rust architecture, and prompt verification.</p>
+    </div>
+    <div class="faq-list">
+      <details><summary>What is Vantyx?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>An open-source, 100% Rust SSR prompt catalog built with Axum and Askama. It serves a curated library of 69 website template and UI component blueprints with instant search, cross-filtered categories, and zero login walls.</p></details>
+      <details><summary>How are the prompts verified?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>Every single prompt runs through automated Rust unit tests (`cargo test`) confirming minimum length, all 8 architectural sections, valid hex palette tokens, responsive breakpoints (1440px and 390px), reduced-motion rules, accessibility requirements, zero dummy stubs, and unique SHA-256 hashes.</p></details>
+      <details><summary>Do I need an account or API key?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Every prompt is free to view, copy, and download with no sign-in, no subscription, and no daily copy limit. Liked designs are saved locally in your browser.</p></details>
+      <details><summary>Which AI tools work with these prompts?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>Every prompt is tool-agnostic Markdown and works with Claude, Cursor, Codex, Lovable, Bolt, v0, Gemini, or any modern coding assistant.</p></details>
+      <details><summary>Can I run Vantyx locally?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes — just run `cargo run --release`. All templates, CSS, JavaScript, and the catalog dataset are embedded directly into one single Rust binary.</p></details>
+    </div>
+  </section>
+
+  <section class="closing-cta closing-cta--mosaic">
+    <div class="closing-mosaic" aria-hidden="true">
+      {% for url in mosaic_urls %}
+        <img src="{{ url }}" alt="" loading="lazy" />
+      {% endfor %}
+    </div>
+    <div class="closing-overlay" aria-hidden="true"></div>
+    <div class="closing-copy">
+      <h2>Your next website<br/>starts with a prompt.</h2>
+      <p>69 verified templates and components. Fast Rust SSR. Zero sign-in.</p>
+      <div class="closing-actions">
+        <a class="button white" href="/library">Explore the library</a>
+        <a class="button secondary" href="/liked">Liked designs</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
