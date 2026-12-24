@@ -456,4 +456,11 @@ dialog::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(8p
 .legal-main h2 { font-family: var(--heading); font-size: 1.25rem; margin: 0 0 8px; }
 .legal-main p { color: #b3b3b3; line-height: 1.7; margin: 0; }
 @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Exact Overflow Selection & Listbox Active Option Styles */
+.category-more-wrap.has-selection .category-more-btn { border-color: rgba(155,255,89,.6); color: var(--accent); background: rgba(155,255,89,.08); }
+.select-popover .select-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 10px; font-size: .86rem; color: #d4d4d4; text-align: left; }
+.select-popover .select-option.option-active, .select-popover .select-option:hover { background: rgba(255,255,255,.11); color: #fff; }
+.select-popover .select-option[aria-selected="true"] { color: #fff; font-weight: 500; }
+.select-check { color: var(--accent); font-weight: 700; margin-left: 6px; }
 "####;

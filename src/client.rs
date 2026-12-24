@@ -2,9 +2,41 @@
 pub const APP_JS: &str = r####"(() => {
   const LIKES_KEY = "vantyx:liked:v1";
   const RETURN_KEY = "vantyx:return:v1";
+  const SEARCH_FOCUS_KEY = "vantyx:search-focus:v1";
   const BANNER_KEY = "vantyx:banner-dismissed:v1";
   const lang = document.documentElement.dataset.lang === "pt" ? "pt" : "en";
   const say = (en, pt) => (lang === "pt" ? pt : en);
+
+  function normalizeQuery(input) {
+    return String(input || "")
+      .normalize("NFC")
+      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 120);
+  }
+
+  function readSingleParam(params, key) {
+    const all = params.getAll(key);
+    return all.length === 1 ? all[0] : undefined;
+  }
+
+  function parseCatalogState(search) {
+    const params = new URLSearchParams(search || "");
+    const t = readSingleParam(params, "type");
+    const a = readSingleParam(params, "access");
+    const c = readSingleParam(params, "category");
+    const s = readSingleParam(params, "sort");
+    const p = readSingleParam(params, "page");
+    return {
+      q: normalizeQuery(readSingleParam(params, "q") || ""),
+      type: t === "Template" || t === "Component" ? t : "All",
+      category: c && c.length <= 60 && !/[<>\x00-\x1f\x7f]/.test(c) ? c : "All designs",
+      access: a === "Free" || a === "Premium" ? a : "All",
+      sort: s === "Recent" || s === "Popular" ? s : "Featured",
+      page: p && /^[1-9][0-9]{0,5}$/.test(p) ? Number(p) : 1,
+    };
+  }
 
   function readLikes() {
     try {
@@ -46,7 +78,11 @@ pub const APP_JS: &str = r####"(() => {
       try {
         sessionStorage.setItem(
           RETURN_KEY,
-          JSON.stringify({ id: rememberLink.getAttribute("data-remember-card"), y: window.scrollY, url: location.pathname + location.search })
+          JSON.stringify({
+            id: rememberLink.getAttribute("data-remember-card"),
+            y: window.scrollY,
+            url: location.pathname + location.search,
+          })
         );
       } catch {}
     }
@@ -72,10 +108,10 @@ pub const APP_JS: &str = r####"(() => {
     }
   });
 
-  // Restore scroll/focus position when returning to catalog
-  try {
-    const rawRet = sessionStorage.getItem(RETURN_KEY);
-    if (rawRet) {
+  function restoreReturnScroll() {
+    try {
+      const rawRet = sessionStorage.getItem(RETURN_KEY);
+      if (!rawRet) return;
       const ret = JSON.parse(rawRet);
       if (ret && ret.url === location.pathname + location.search && Number.isFinite(ret.y)) {
         sessionStorage.removeItem(RETURN_KEY);
@@ -83,6 +119,22 @@ pub const APP_JS: &str = r####"(() => {
           document.getElementById("catalog-item-" + ret.id)?.focus({ preventScroll: true });
           window.scrollTo({ top: Math.max(0, ret.y), behavior: "instant" });
         });
+      }
+    } catch {}
+  }
+
+  restoreReturnScroll();
+  window.addEventListener("pageshow", restoreReturnScroll);
+
+  // Restore search input focus & caret position across navigations
+  try {
+    const focusId = sessionStorage.getItem(SEARCH_FOCUS_KEY);
+    if (focusId) {
+      sessionStorage.removeItem(SEARCH_FOCUS_KEY);
+      const el = document.getElementById(focusId);
+      if (el instanceof HTMLInputElement && el.value) {
+        el.focus();
+        el.setSelectionRange(el.value.length, el.value.length);
       }
     }
   } catch {}
@@ -96,9 +148,9 @@ pub const APP_JS: &str = r####"(() => {
   bannerClose?.addEventListener("click", () => {
     if (banner) banner.hidden = true;
     try { sessionStorage.setItem(BANNER_KEY, "1"); } catch {}
+    measureHeaderBounds();
   });
 
-  // Shared card renderer for live filtering, infinite load-more, and liked page
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
@@ -113,7 +165,7 @@ pub const APP_JS: &str = r####"(() => {
         : `<span class="access-badge free">${say("Free", "Grátis")}</span>`;
     return `
       <article class="design-card card-shape-${idx % 5}" data-item-id="${escapeHtml(item.itemId)}" data-slug="${escapeHtml(item.id)}">
-        <a id="catalog-item-${escapeHtml(item.id)}" href="${href}" data-remember-card="${escapeHtml(item.id)}" aria-label="View ${escapeHtml(item.title)}">
+        <a id="catalog-item-${escapeHtml(item.id)}" href="${href}" data-remember-card="${escapeHtml(item.id)}" aria-label="View ${escapeHtml(item.title)}${item.isNew ? ", New" : ""}">
           <div class="thumbnail" style="--card-bg:${escapeHtml(item.bgTone)};--card-accent:${escapeHtml(item.accent)}">
             ${img ? `<img class="catalog-media" src="${escapeHtml(img.url)}" alt="${escapeHtml(item.title)} preview" loading="${idx < 4 ? "eager" : "lazy"}" width="1600" height="900" decoding="async" onerror="this.style.display='none'" />` : ""}
             ${vid ? `<video class="catalog-media catalog-media-video" muted playsinline loop preload="none" width="1600" height="900" data-src="${escapeHtml(vid.url)}" aria-hidden="true"></video>` : ""}
@@ -155,37 +207,236 @@ pub const APP_JS: &str = r####"(() => {
     root.querySelectorAll("video[data-src]").forEach((v) => videoObserver.observe(v));
   }
 
-  // Live debounced catalog state engine (no full reload!)
+  // Exact header auto-hide threshold aligned to the bottom of the 2nd grid row
+  const header = document.getElementById("site-header");
+  const brand = document.getElementById("site-brand");
+  let heroBottom = Infinity;
+  let hideThreshold = Infinity;
+  let lastY = window.scrollY;
+  let headerRaf = 0;
+
+  function computeHideThreshold(cards) {
+    const valid = cards.filter((r) => Number.isFinite(r.top) && Number.isFinite(r.bottom));
+    if (!valid.length) return Infinity;
+    const minTop = Math.min(...valid.map((r) => r.top));
+    const secondRowTop = Math.min(...valid.filter((r) => r.top > minTop + 2).map((r) => r.top));
+    if (!Number.isFinite(secondRowTop)) return Infinity;
+    return Math.max(...valid.filter((r) => Math.abs(r.top - secondRowTop) <= 2).map((r) => r.bottom));
+  }
+
+  function measureHeaderBounds() {
+    const hero = document.querySelector("main .hero, main .library-hero");
+    const gridEl = document.querySelector("#library > .catalog-grid");
+    heroBottom = hero ? hero.getBoundingClientRect().bottom + window.scrollY : Infinity;
+    if (gridEl && gridEl.children.length > 0) {
+      const rects = Array.from(gridEl.children).map((el) => {
+        const r = el.getBoundingClientRect();
+        return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
+      });
+      hideThreshold = computeHideThreshold(rects);
+    } else {
+      hideThreshold = Infinity;
+    }
+  }
+
+  function updateHeader() {
+    headerRaf = 0;
+    if (!header) return;
+    const y = Math.max(0, window.scrollY);
+    const h = header.getBoundingClientRect().height;
+    const delta = y - lastY;
+    if (Math.abs(delta) >= 4) lastY = y;
+    header.classList.toggle("is-scrolled", y >= 24);
+    brand?.classList.toggle("is-collapsed", y >= heroBottom - h);
+    const focusedInside = header.contains(document.activeElement);
+    const dialogOpen = !!document.querySelector("dialog[open]");
+    const menuOpen = document.getElementById("mobile-navigation")?.hidden === false;
+    if (menuOpen || focusedInside || dialogOpen || y <= hideThreshold - h || delta <= -4) {
+      header.classList.remove("is-hidden");
+    } else if (delta >= 4) {
+      header.classList.add("is-hidden");
+    }
+  }
+
+  function scheduleHeader() {
+    if (!headerRaf) headerRaf = requestAnimationFrame(updateHeader);
+  }
+  measureHeaderBounds();
+  document.fonts?.ready.then(measureHeaderBounds);
+  window.addEventListener("scroll", scheduleHeader, { passive: true });
+  window.addEventListener("resize", () => {
+    measureHeaderBounds();
+    scheduleHeader();
+  });
+
+  // Live debounced catalog engine with popstate sync, reqSeq guard, and retry alert
   const toolbar = document.getElementById("catalog-toolbar");
   const grid = document.getElementById("catalog-grid");
   const summary = document.getElementById("catalog-summary");
+  const errorBox = document.getElementById("catalog-error");
+  const retryBtn = document.getElementById("catalog-retry-btn");
   const loadMoreWrap = document.getElementById("load-more-wrap");
   const catalogMore = document.getElementById("catalog-more");
   const catalogEmpty = document.getElementById("catalog-empty");
   const libSearchInput = document.getElementById("library-catalog-search");
   const navSearch = document.getElementById("nav-search");
 
+  let activeCategory = "All designs";
+  let overflowIndex = 0;
+
+  function setOverflowOpen(open) {
+    const moreBtn = document.getElementById("category-more-btn");
+    const overflowMenu = document.getElementById("category-overflow-menu");
+    if (!moreBtn || !overflowMenu) return;
+    overflowMenu.hidden = !open;
+    moreBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const opts = Array.from(overflowMenu.querySelectorAll('[role="option"]'));
+      if (opts.length) {
+        overflowIndex = Math.max(0, opts.findIndex((el) => el.getAttribute("aria-selected") === "true"));
+        setOverflowActive(opts, overflowIndex);
+      }
+    }
+  }
+
+  function setOverflowActive(opts, idx) {
+    opts.forEach((o, i) => o.classList.toggle("option-active", i === idx));
+    const cur = opts[idx];
+    if (cur) {
+      const menu = document.getElementById("category-overflow-menu");
+      if (menu) {
+        if (cur.offsetTop < menu.scrollTop) menu.scrollTop = cur.offsetTop;
+        else if (cur.offsetTop + cur.offsetHeight > menu.scrollTop + menu.clientHeight) {
+          menu.scrollTop = cur.offsetTop + cur.offsetHeight - menu.clientHeight;
+        }
+      }
+    }
+  }
+
+  // True width-measured ResizeObserver CategoryStrip (fits as many as genuinely fit)
+  function layoutCategoryStrip() {
+    const zone = document.getElementById("category-zone");
+    const stripEl = document.getElementById("category-strip");
+    const moreWrap = document.getElementById("category-more-wrap");
+    const overflowMenu = document.getElementById("category-overflow-menu");
+    if (!zone || !stripEl || !moreWrap || !overflowMenu) return;
+
+    const allBtns = Array.from(stripEl.querySelectorAll("button"));
+    overflowMenu.innerHTML = "";
+    allBtns.forEach((b) => (b.hidden = false));
+    moreWrap.hidden = true;
+
+    const toolbarCenter = zone.parentElement;
+    const sortWrap = toolbarCenter?.querySelector(".select-wrap");
+    const sortW = sortWrap ? sortWrap.getBoundingClientRect().width + 14 : 130;
+    const available = Math.max(120, (toolbarCenter?.clientWidth || 640) - sortW - 18);
+    const moreBtnW = 42;
+    const gap = 3;
+
+    const widths = allBtns.map((b) => b.getBoundingClientRect().width);
+    const totalW = widths.reduce((sum, w) => sum + w, 0) + Math.max(0, widths.length - 1) * gap;
+    let fitCount = allBtns.length;
+    if (totalW > available) {
+      let used = 0;
+      fitCount = 0;
+      for (const w of widths) {
+        const next = used + (fitCount > 0 ? gap : 0) + w;
+        if (next + gap + moreBtnW > available) break;
+        used = next;
+        fitCount++;
+      }
+    }
+
+    const hiddenBtns = [];
+    allBtns.forEach((b, i) => {
+      if (i >= fitCount) {
+        b.hidden = true;
+        hiddenBtns.push(b);
+      }
+    });
+
+    const selectedInOverflow = hiddenBtns.some((b) => b.value === activeCategory && activeCategory !== "All designs");
+    moreWrap.classList.toggle("has-selection", selectedInOverflow);
+
+    if (hiddenBtns.length) {
+      moreWrap.hidden = false;
+      hiddenBtns.forEach((orig, i) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.id = `overflow-cat-${i}`;
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", String(orig.value === activeCategory));
+        item.className = "select-option";
+        item.dataset.value = orig.value;
+        item.dataset.label = (orig.querySelector("span")?.textContent || "").toLowerCase();
+        item.innerHTML = orig.innerHTML + (orig.value === activeCategory ? `<span class="select-check" aria-hidden="true">✓</span>` : "");
+        item.addEventListener("pointermove", () => {
+          overflowIndex = i;
+          setOverflowActive(Array.from(overflowMenu.querySelectorAll('[role="option"]')), i);
+        });
+        item.addEventListener("click", () => {
+          setOverflowOpen(false);
+          if (window.__vantyxApplyCategory) window.__vantyxApplyCategory(orig.value);
+        });
+        overflowMenu.appendChild(item);
+      });
+    }
+  }
+
+  const moreBtn = document.getElementById("category-more-btn");
+  const overflowMenu = document.getElementById("category-overflow-menu");
+  const moreWrap = document.getElementById("category-more-wrap");
+  moreBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setOverflowOpen(overflowMenu?.hidden === true);
+  });
+  moreBtn?.addEventListener("keydown", (e) => {
+    if (!overflowMenu) return;
+    const opts = Array.from(overflowMenu.querySelectorAll('[role="option"]'));
+    const isOpen = !overflowMenu.hidden;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!isOpen) setOverflowOpen(true);
+      else if (opts.length) {
+        overflowIndex = (overflowIndex + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+        setOverflowActive(opts, overflowIndex);
+      }
+    } else if (isOpen && (e.key === "Home" || e.key === "End")) {
+      e.preventDefault();
+      overflowIndex = e.key === "Home" ? 0 : Math.max(0, opts.length - 1);
+      setOverflowActive(opts, overflowIndex);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (isOpen && opts[overflowIndex]) opts[overflowIndex].click();
+      else setOverflowOpen(true);
+    } else if (e.key === "Escape" && isOpen) {
+      e.preventDefault();
+      setOverflowOpen(false);
+    } else if (isOpen && e.key.length === 1) {
+      const found = opts.findIndex((o) => (o.dataset.label || "").startsWith(e.key.toLowerCase()));
+      if (found >= 0) {
+        e.preventDefault();
+        overflowIndex = found;
+        setOverflowActive(opts, overflowIndex);
+      }
+    }
+  });
+
   if (toolbar && grid) {
     const basePath = toolbar.dataset.basePath || "/library";
     const isHome = toolbar.dataset.home === "1";
-    const paramsNow = new URLSearchParams(location.search);
-    const state = {
-      q: paramsNow.get("q") || "",
-      type: paramsNow.get("type") || "All",
-      category: paramsNow.get("category") || "All designs",
-      access: paramsNow.get("access") || "All",
-      sort: paramsNow.get("sort") || "Featured",
-      page: Number(paramsNow.get("page") || "1") || 1,
-    };
+    let state = parseCatalogState(location.search);
+    activeCategory = state.category;
 
     let ctrl;
     let debounceTimer;
     let loadingMore = false;
+    let reqSeq = 0;
 
     function buildQs(includePage = true) {
       const p = new URLSearchParams();
       if (lang === "pt") p.set("lang", "pt");
-      if (state.q.trim()) p.set("q", state.q.trim());
+      if (state.q) p.set("q", state.q);
       if (state.type !== "All") p.set("type", state.type);
       if (state.category !== "All designs") p.set("category", state.category);
       if (state.access !== "All") p.set("access", state.access);
@@ -195,6 +446,7 @@ pub const APP_JS: &str = r####"(() => {
     }
 
     function syncToolbarUI(categoryList) {
+      activeCategory = state.category;
       toolbar.querySelectorAll("[data-filter-type]").forEach((b) => {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-filter-type") === state.type));
       });
@@ -217,28 +469,38 @@ pub const APP_JS: &str = r####"(() => {
       }
     }
 
-    async function refreshCatalog(replaceUrl = true) {
+    async function refreshCatalog(historyMode = "push") {
       if (ctrl) ctrl.abort();
       ctrl = new AbortController();
+      const mySeq = ++reqSeq;
       const qs = buildQs(true);
       const nextUrl = basePath + (qs ? "?" + qs : "");
-      if (replaceUrl) history.replaceState(history.state, "", nextUrl);
+      if (nextUrl !== location.pathname + location.search && historyMode !== "none") {
+        history[historyMode === "replace" ? "replaceState" : "pushState"](history.state, "", nextUrl);
+      }
       grid.classList.add("catalog-pending");
       grid.setAttribute("aria-busy", "true");
+      if (errorBox) errorBox.hidden = true;
       if (summary) summary.textContent = say("Updating results…", "Atualizando resultados…");
 
       try {
+        const signal = typeof AbortSignal.any === "function" && typeof AbortSignal.timeout === "function"
+          ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(12000)])
+          : ctrl.signal;
         const res = await fetch(`/api/catalog?${qs}${qs ? "&" : ""}home=${isHome ? "1" : "0"}`, {
           cache: "no-store",
-          signal: ctrl.signal,
+          signal,
         });
         if (!res.ok) throw new Error("fetch failed");
         const data = await res.json();
+        if (mySeq !== reqSeq || ctrl.signal.aborted) return;
+
         grid.innerHTML = data.items.map((it, i) => renderCardHtml(it, i, nextUrl)).join("");
         syncToolbarUI(data.category_list);
         syncLikesUI();
         observeVideos(grid);
-        if (summary) summary.textContent = `${data.items.length} items loaded, ${data.total} matching.`;
+        measureHeaderBounds();
+        if (summary) summary.textContent = say(`${data.items.length} items loaded, ${data.total} matching.`, `${data.items.length} itens carregados, ${data.total} encontrados.`);
         if (catalogEmpty) catalogEmpty.hidden = data.total !== 0;
 
         if (catalogMore) {
@@ -254,7 +516,8 @@ pub const APP_JS: &str = r####"(() => {
             loadMoreWrap.hidden = false;
             loadMoreWrap.dataset.nextPage = String(data.page + 1);
             loadMoreWrap.dataset.total = String(data.total);
-            const nextQs = buildQs(false) + (buildQs(false) ? "&" : "") + `page=${data.page + 1}`;
+            const baseQs = buildQs(false);
+            const nextQs = baseQs + (baseQs ? "&" : "") + `page=${data.page + 1}`;
             loadMoreWrap.innerHTML = `<a class="button secondary small" id="load-more-btn" href="/library?${nextQs}">Load more (${data.items.length}/${data.total})</a>`;
           } else {
             loadMoreWrap.hidden = true;
@@ -262,12 +525,27 @@ pub const APP_JS: &str = r####"(() => {
         }
       } catch (err) {
         if (err && err.name === "AbortError") return;
+        if (mySeq === reqSeq) {
+          if (errorBox) errorBox.hidden = false;
+          if (summary) summary.textContent = say("Library unavailable", "Biblioteca indisponível");
+        }
       } finally {
-        grid.classList.remove("catalog-pending");
-        grid.setAttribute("aria-busy", "false");
-        loadingMore = false;
+        if (mySeq === reqSeq) {
+          grid.classList.remove("catalog-pending");
+          grid.setAttribute("aria-busy", "false");
+          loadingMore = false;
+        }
       }
     }
+
+    retryBtn?.addEventListener("click", () => refreshCatalog("none"));
+
+    window.addEventListener("popstate", () => {
+      clearTimeout(debounceTimer);
+      state = parseCatalogState(location.search);
+      refreshCatalog("none");
+      restoreReturnScroll();
+    });
 
     toolbar.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -275,43 +553,44 @@ pub const APP_JS: &str = r####"(() => {
       if (submitter?.name === "type") state.type = submitter.value;
       if (submitter?.name === "category") state.category = submitter.value;
       state.page = 1;
-      refreshCatalog();
+      refreshCatalog("push");
     });
 
     document.getElementById("sort-select")?.addEventListener("change", (e) => {
       state.sort = e.target.value;
       state.page = 1;
-      refreshCatalog();
+      refreshCatalog("push");
     });
     document.getElementById("access-select")?.addEventListener("change", (e) => {
       state.access = e.target.value;
       state.page = 1;
-      refreshCatalog();
+      refreshCatalog("push");
     });
     document.getElementById("clear-filters-btn")?.addEventListener("click", (e) => {
       e.preventDefault();
-      state.q = "";
-      state.type = "All";
-      state.category = "All designs";
-      state.access = "All";
-      state.sort = "Featured";
-      state.page = 1;
-      refreshCatalog();
+      state = { q: "", type: "All", category: "All designs", access: "All", sort: "Featured", page: 1 };
+      refreshCatalog("push");
+    });
+
+    // Save focus key before navigating from nav search bar
+    document.querySelector("[data-nav-search-form]")?.addEventListener("submit", () => {
+      try {
+        if (document.activeElement?.id) sessionStorage.setItem(SEARCH_FOCUS_KEY, document.activeElement.id);
+      } catch {}
     });
 
     // 250ms debounced search
     const onSearchInput = (val) => {
-      state.q = val.slice(0, 120);
-      state.page = 1;
+      const nextQ = normalizeQuery(val);
       clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => refreshCatalog(), 250);
+      if (nextQ === state.q) return;
+      state.q = nextQ;
+      state.page = 1;
+      debounceTimer = setTimeout(() => refreshCatalog("replace"), 250);
     };
     libSearchInput?.addEventListener("input", (e) => onSearchInput(e.target.value));
-    if (isHome) {
-      navSearch?.addEventListener("input", (e) => onSearchInput(e.target.value));
-    }
+    if (isHome) navSearch?.addEventListener("input", (e) => onSearchInput(e.target.value));
 
-    // Auto IntersectionObserver infinite Load More on /library
     if (!isHome && loadMoreWrap && "IntersectionObserver" in window) {
       const lmObserver = new IntersectionObserver(
         (entries) => {
@@ -320,7 +599,7 @@ pub const APP_JS: &str = r####"(() => {
             if (nextP > state.page) {
               loadingMore = true;
               state.page = nextP;
-              refreshCatalog();
+              refreshCatalog("replace");
             }
           }
         },
@@ -334,7 +613,7 @@ pub const APP_JS: &str = r####"(() => {
         const nextP = Number(loadMoreWrap.dataset.nextPage || "0");
         if (nextP > state.page) {
           state.page = nextP;
-          refreshCatalog();
+          refreshCatalog("replace");
         }
       });
     }
@@ -342,59 +621,16 @@ pub const APP_JS: &str = r####"(() => {
     window.__vantyxApplyCategory = (catName) => {
       state.category = catName;
       state.page = 1;
-      refreshCatalog();
+      refreshCatalog("push");
     };
   }
 
-  // Dynamic ResizeObserver category overflow menu
-  const zone = document.getElementById("category-zone");
-  const stripEl = document.getElementById("category-strip");
-  const moreWrap = document.getElementById("category-more-wrap");
-  const moreBtn = document.getElementById("category-more-btn");
-  const overflowMenu = document.getElementById("category-overflow-menu");
-  function layoutCategoryStrip() {
-    if (!zone || !stripEl || !moreWrap || !moreBtn || !overflowMenu) return;
-    const allBtns = Array.from(stripEl.querySelectorAll("button"));
-    overflowMenu.innerHTML = "";
-    allBtns.forEach((b) => (b.hidden = false));
-    moreWrap.hidden = true;
-    const available = Math.max(200, (zone.parentElement?.clientWidth || 600) - 150);
-    let used = 0;
-    const hiddenBtns = [];
-    allBtns.forEach((b, i) => {
-      const w = b.getBoundingClientRect().width + 4;
-      if (i < 5 && used + w <= available) used += w;
-      else {
-        b.hidden = true;
-        hiddenBtns.push(b);
-      }
-    });
-    if (hiddenBtns.length) {
-      moreWrap.hidden = false;
-      hiddenBtns.forEach((orig) => {
-        const item = document.createElement("button");
-        item.type = "button";
-        item.setAttribute("role", "menuitem");
-        item.innerHTML = orig.innerHTML;
-        item.addEventListener("click", () => {
-          overflowMenu.hidden = true;
-          moreBtn.setAttribute("aria-expanded", "false");
-          if (window.__vantyxApplyCategory) {
-            window.__vantyxApplyCategory(orig.value);
-          }
-        });
-        overflowMenu.appendChild(item);
-      });
-    }
-  }
-  moreBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = overflowMenu.hidden;
-    overflowMenu.hidden = !open;
-    moreBtn.setAttribute("aria-expanded", String(open));
-  });
-  if (zone) {
+  if (document.getElementById("category-zone")) {
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(layoutCategoryStrip) : null;
+    const zoneEl = document.getElementById("category-zone");
+    if (zoneEl?.parentElement) ro?.observe(zoneEl.parentElement);
     window.addEventListener("resize", layoutCategoryStrip);
+    document.fonts?.ready.then(layoutCategoryStrip);
     layoutCategoryStrip();
   }
 
@@ -458,49 +694,23 @@ pub const APP_JS: &str = r####"(() => {
       else (libSearchInput || navSearch)?.focus();
     }
     if (e.key === "Escape") {
-      if (overflowMenu) overflowMenu.hidden = true;
-      moreBtn?.setAttribute("aria-expanded", "false");
+      setOverflowOpen(false);
       if (mobileNav) mobileNav.hidden = true;
       mobileMenuBtn?.setAttribute("aria-expanded", "false");
     }
     if (e.key === "Tab") {
-      document.getElementById("site-header")?.classList.remove("is-hidden");
+      header?.classList.remove("is-hidden");
     }
   });
   document.addEventListener("click", (e) => {
-    if (moreWrap && !moreWrap.contains(e.target)) {
-      if (overflowMenu) overflowMenu.hidden = true;
-      moreBtn?.setAttribute("aria-expanded", "false");
-    }
+    if (moreWrap && !moreWrap.contains(e.target)) setOverflowOpen(false);
     if (mobileNav && !mobileNav.contains(e.target) && e.target !== mobileMenuBtn) {
       mobileNav.hidden = true;
       mobileMenuBtn?.setAttribute("aria-expanded", "false");
     }
   });
 
-  // Auto-hiding header & collapsing wordmark
-  const header = document.getElementById("site-header");
-  const brand = document.getElementById("site-brand");
-  const hero = document.querySelector("main .hero, main .library-hero");
-  let lastY = window.scrollY;
-  window.addEventListener(
-    "scroll",
-    () => {
-      const y = Math.max(0, window.scrollY);
-      header?.classList.toggle("is-scrolled", y >= 24);
-      const heroBottom = hero ? hero.getBoundingClientRect().bottom + y : 240;
-      brand?.classList.toggle("is-collapsed", y >= heroBottom - 80);
-      const delta = y - lastY;
-      if (Math.abs(delta) >= 4) {
-        if (y > 460 && delta > 0) header?.classList.add("is-hidden");
-        else if (delta < 0) header?.classList.remove("is-hidden");
-        lastY = y;
-      }
-    },
-    { passive: true }
-  );
-
-  // Interactive pointer parallax on default chrome cubes
+  // Interactive pointer parallax on chrome cubes
   const heroEl = document.getElementById("hero");
   const cubes = Array.from(document.querySelectorAll("#chrome-stage .css-cube"));
   if (heroEl && cubes.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -516,7 +726,7 @@ pub const APP_JS: &str = r####"(() => {
     });
   }
 
-  // Interactive ?hero=rocks floating stone canvas stage with drag rotation & glow
+  // Interactive ?hero=rocks floating stone canvas stage
   const rocksCanvas = document.getElementById("rocks-canvas");
   if (rocksCanvas && heroEl) {
     const ctx = rocksCanvas.getContext("2d");

@@ -69,6 +69,7 @@ Before opening a pull request, run `cargo test`. The suite verifies:
 8. `mcp::tests::mcp_initialize_and_list_tools` — validates MCP handshake and tool schemas.
 9. `mcp::tests::mcp_search_and_get_prompt_work` — validates MCP `tools/call` responses.
 10. `route_tests::contact_api_validates_payload` — validates `POST /api/contact` input rules.
+11. `catalog::tests::query_normalization_strips_control_chars_and_caps_length` — validates input sanitization, bounds, and language query serialization.
 
 ## Adding or Updating Prompts
 

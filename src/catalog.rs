@@ -118,8 +118,11 @@ pub struct NormalizedState {
 }
 
 impl NormalizedState {
-    pub fn to_query_string(&self) -> String {
+    pub fn to_query_string_with_lang(&self, lang: &str) -> String {
         let mut pairs = Vec::new();
+        if lang == "pt" {
+            pairs.push("lang=pt".to_string());
+        }
         if !self.q.is_empty() {
             pairs.push(format!("q={}", url_encode(&self.q)));
         }
@@ -139,6 +142,10 @@ impl NormalizedState {
             pairs.push(format!("page={}", self.page));
         }
         pairs.join("&")
+    }
+
+    pub fn to_query_string(&self) -> String {
+        self.to_query_string_with_lang("en")
     }
 
     pub fn href(&self, base: &str) -> String {
@@ -303,6 +310,7 @@ impl CatalogStore {
     pub fn query(&self, raw_query: &CatalogQuery, home: bool) -> CatalogPage {
         let state = self.normalize_state(raw_query);
 
+        // Enforce strict sort fallback & safe page bounds matching client-session logic
         let id_filter: Option<HashSet<&str>> = raw_query.ids.as_deref().map(|csv| {
             csv.split(',')
                 .map(str::trim)
@@ -637,5 +645,26 @@ mod tests {
         assert_ne!(f_ids, r_ids);
         assert_ne!(f_ids, p_ids);
         assert_ne!(r_ids, p_ids);
+    }
+
+    #[test]
+    fn query_normalization_strips_control_chars_and_caps_length() {
+        let long = format!("  hello\n\tworld  {}", "a".repeat(200));
+        let norm = normalize_query(&long);
+        assert!(norm.starts_with("hello world "));
+        assert_eq!(norm.chars().count(), 120);
+        assert!(!norm.contains('\n') && !norm.contains('\t'));
+
+        let s = store();
+        let st = s.normalize_state(&CatalogQuery {
+            category: Some("<script>alert(1)</script>".to_string()),
+            sort: Some("Unknown".to_string()),
+            page: Some(0),
+            ..Default::default()
+        });
+        assert_eq!(st.category, "All designs");
+        assert_eq!(st.sort, "Featured");
+        assert_eq!(st.page, 1);
+        assert!(st.to_query_string_with_lang("pt").starts_with("lang=pt"));
     }
 }

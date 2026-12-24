@@ -405,8 +405,8 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> Strin
     <div class="category-zone" id="category-zone">
       <div class="category-strip" role="group" aria-label="{aria_cat}" id="category-strip">{cats_html}</div>
       <div class="category-more-wrap" id="category-more-wrap" hidden>
-        <button type="button" class="category-more-btn" id="category-more-btn" aria-haspopup="menu" aria-expanded="false" aria-label="{aria_more}">+</button>
-        <div class="category-overflow-menu" id="category-overflow-menu" role="menu" hidden></div>
+        <button type="button" class="category-more-btn" id="category-more-btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="category-overflow-menu" aria-label="{aria_more}">+</button>
+        <div class="category-overflow-menu select-popover" id="category-overflow-menu" role="listbox" aria-label="{aria_more}" hidden></div>
       </div>
     </div>
   </div>
@@ -422,7 +422,12 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> Strin
     <a class="clear-filters" id="clear-filters-btn" href="{clear_href}">{lbl_clear}</a>
   </div>
 </form>
-<div id="catalog-summary" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{loaded} items loaded, {total} matching.</div>"###,
+<div id="catalog-summary" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{loaded} items loaded, {total} matching.</div>
+<div id="catalog-error" class="empty-state" role="alert" hidden>
+  <h2>{err_title}</h2>
+  <p>{err_desc}</p>
+  <button type="button" class="button secondary" id="catalog-retry-btn">{err_retry}</button>
+</div>"###,
         is_home = if base_path == "/" { "1" } else { "0" },
         t_all = t == "All",
         t_tpl = t == "Template",
@@ -450,6 +455,9 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> Strin
         clear_href = with_lang(base_path, lang),
         loaded = page_data.items.len(),
         total = page_data.total,
+        err_title = say(lang, "Library unavailable", "Biblioteca indisponível"),
+        err_desc = say(lang, "Please try again.", "Tente novamente."),
+        err_retry = say(lang, "Try again", "Tentar novamente"),
     )
 }
 
