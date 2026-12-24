@@ -149,7 +149,7 @@ dialog::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(8p
 .library-search input { width: 100%; background: none; border: 0; outline: 0; font-size: .95rem; color: #f2f2f2; }
 
 /* Exact Graphite Toolbar */
-.catalog-toolbar { position: relative; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; margin-bottom: 27px; overflow: visible; }
+.catalog-toolbar { position: relative; z-index: 30; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; margin-bottom: 27px; overflow: visible; }
 .toolbar-center { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; overflow: visible; }
 .type-pills { display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 30px; background: #0a0a0a; border: 1px solid #292929; white-space: nowrap; }
 .type-pills button { display: inline-flex; align-items: center; gap: 7px; color: #aaa; border-radius: 25px; padding: 8px 14px; font-size: .875rem; font-weight: 500; transition: background .16s, color .16s; }
@@ -200,7 +200,7 @@ dialog::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(8p
 .clear-filters:hover svg { opacity: 1; }
 
 /* Catalog Grid */
-.catalog-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 20px; }
+.catalog-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 20px; }
 @media (max-width: 1599px) { .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .design-card { position: relative; min-width: 0; }
@@ -425,6 +425,7 @@ dialog::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(8p
   .type-pills { justify-self: start; }
   .toolbar-center { justify-content: flex-start; flex-wrap: wrap; }
   .access-actions { justify-self: start; }
+  .access-actions .select-popover { left: 0; right: auto; }
   .pricing-grid { grid-template-columns: 1fr; }
   .faq-section { grid-template-columns: 1fr; gap: 28px; }
   .footer-main { grid-template-columns: 1fr; }
@@ -472,6 +473,9 @@ dialog::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(8p
   .catalog-toolbar .select-trigger { width: 100%; max-width: 100%; height: 39px; padding: 0 11px; font-size: .83rem; }
   .catalog-toolbar .select-trigger [data-combo-label] { overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: left; }
   .select-popover { min-width: 190px; max-width: calc(100vw - 36px); border-radius: 16px; }
+  .catalog-toolbar [data-combobox="sort"] .select-popover,
+  .catalog-toolbar [data-combobox="category"] .select-popover { left: 0; right: auto; }
+  .catalog-toolbar [data-combobox="access"] .select-popover,
   .access-actions .select-popover { left: auto; right: 0; }
 
   /* 2-column compact card grid matching desktop hierarchy */

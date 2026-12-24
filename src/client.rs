@@ -296,6 +296,12 @@ pub const APP_JS: &str = r####"(() => {
         overflowIndex = Math.max(0, opts.findIndex((el) => el.getAttribute("aria-selected") === "true"));
         setOverflowActive(opts, overflowIndex);
       }
+      overflowMenu.style.transform = "";
+      const mr = overflowMenu.getBoundingClientRect();
+      let mdx = 0;
+      if (mr.left < 12) mdx = 12 - mr.left;
+      else if (mr.right > window.innerWidth - 12) mdx = (window.innerWidth - 12) - mr.right;
+      if (mdx !== 0) overflowMenu.style.transform = `translateX(${mdx.toFixed(1)}px)`;
     }
   }
 
@@ -460,6 +466,18 @@ pub const APP_JS: &str = r####"(() => {
       });
     };
 
+    const clampPopover = (list) => {
+      if (!list) return;
+      list.style.transform = "";
+      list.style.maxWidth = `${Math.max(160, window.innerWidth - 24)}px`;
+      const r = list.getBoundingClientRect();
+      const pad = 12;
+      let dx = 0;
+      if (r.left < pad) dx = pad - r.left;
+      else if (r.right > window.innerWidth - pad) dx = (window.innerWidth - pad) - r.right;
+      if (dx !== 0) list.style.transform = `translateX(${dx.toFixed(1)}px)`;
+    };
+
     const setComboActive = (list, idx) => {
       const opts = Array.from(list.querySelectorAll('[role="option"]'));
       opts.forEach((o, i) => o.classList.toggle("option-active", i === idx));
@@ -522,6 +540,9 @@ pub const APP_JS: &str = r####"(() => {
           const opts = Array.from(list.querySelectorAll('[role="option"]'));
           activeIdx = Math.max(0, opts.findIndex((o) => o.getAttribute("aria-selected") === "true"));
           setComboActive(list, activeIdx);
+          clampPopover(list);
+        } else {
+          list.style.transform = "";
         }
       };
 
