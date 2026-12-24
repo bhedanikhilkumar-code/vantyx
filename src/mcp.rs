@@ -99,7 +99,7 @@ fn tools_list() -> Value {
                         "category": { "type": "string", "description": "Category name, e.g. SaaS, 3D, Buttons, Portfolio." },
                         "access": { "type": "string", "enum": ["All", "Free", "Premium"] },
                         "sort": { "type": "string", "enum": ["Featured", "Recent", "Popular"] },
-                        "limit": { "type": "integer", "minimum": 1, "maximum": 69, "default": 10 }
+                        "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10 }
                     },
                     "additionalProperties": false
                 }
@@ -150,14 +150,14 @@ fn call_tool(store: &CatalogStore, params: &Value) -> Result<Value, (i32, String
                 .get("limit")
                 .and_then(Value::as_u64)
                 .unwrap_or(10)
-                .clamp(1, 69) as usize;
+                .clamp(1, 100) as usize;
             let query = CatalogQuery {
                 q: args.get("q").and_then(Value::as_str).map(ToString::to_string),
                 item_type: args.get("type").and_then(Value::as_str).map(ToString::to_string),
                 category: args.get("category").and_then(Value::as_str).map(ToString::to_string),
                 access: args.get("access").and_then(Value::as_str).map(ToString::to_string),
                 sort: args.get("sort").and_then(Value::as_str).map(ToString::to_string),
-                page: Some(4),
+                page: Some(10),
                 ..Default::default()
             };
             let page = store.query(&query, false);
@@ -268,7 +268,7 @@ mod tests {
         )
         .unwrap();
         let text = search["result"]["content"][0]["text"].as_str().unwrap();
-        assert!(text.contains("\"totalMatching\": 17"));
+        assert!(text.contains("\"totalMatching\": 19"));
 
         let get = handle_request(
             &store,

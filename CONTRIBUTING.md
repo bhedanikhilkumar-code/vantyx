@@ -50,7 +50,7 @@ vantyx/
 │   ├── client.rs        # Embedded progressive-enhancement script module
 │   └── mcp.rs           # Built-in JSON-RPC 2.0 stdio MCP server & tests
 ├── data/
-│   └── catalog.json     # 69 verified design entries and prompts
+│   └── catalog.json     # 85 verified design entries and prompts
 └── docs/
     └── screenshots/     # Optimized WebP preview screenshots
 ```
@@ -59,7 +59,7 @@ vantyx/
 
 Before opening a pull request, run `cargo test`. The suite verifies:
 
-1. `catalog::tests::all_69_prompts_pass_quality_verification` — length, all 8 sections, valid hex palette tokens, responsive breakpoints (`1440px` / `390px`), `prefers-reduced-motion`, WCAG checks, zero dummy stubs, unique SHA-256 hashes.
+1. `catalog::tests::all_prompts_pass_quality_verification` — length, all 8 sections, valid hex palette tokens, responsive breakpoints (`1440px` / `390px`), `prefers-reduced-motion`, WCAG checks, zero dummy stubs, unique SHA-256 hashes.
 2. `catalog::tests::search_is_diacritic_insensitive_and_multi_token` — NFD folding and multi-token `AND` matching.
 3. `catalog::tests::cross_filter_category_counts_and_pagination_work` — live category cross-counts and `20/page` pagination.
 4. `catalog::tests::sorting_orders_match_expected_distinct_ranks` — `Featured`, `Recent`, and `Popular` ranking.
@@ -68,6 +68,7 @@ Before opening a pull request, run `cargo test`. The suite verifies:
 7. `route_tests::prompt_download_has_attachment_header` — verifies `.txt` download headers.
 8. `mcp::tests::mcp_initialize_and_list_tools` — validates MCP handshake and tool schemas.
 9. `mcp::tests::mcp_search_and_get_prompt_work` — validates MCP `tools/call` responses.
+10. `route_tests::contact_api_validates_payload` — validates `POST /api/contact` input rules.
 
 ## Adding or Updating Prompts
 

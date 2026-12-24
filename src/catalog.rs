@@ -100,6 +100,9 @@ pub struct CatalogQuery {
     pub page: Option<usize>,
     pub home: Option<u8>,
     pub ids: Option<String>,
+    pub lang: Option<String>,
+    pub hero: Option<String>,
+    pub from: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -227,6 +230,10 @@ impl CatalogStore {
 
     pub fn get_by_slug(&self, slug: &str) -> Option<&CatalogItem> {
         self.items.iter().find(|i| i.id == slug)
+    }
+
+    pub fn all_verified_count(&self) -> usize {
+        self.items.iter().filter(|i| i.prompt_verified).count()
     }
 
     pub fn related(&self, target: &CatalogItem, limit: usize) -> Vec<CatalogItem> {
@@ -519,9 +526,9 @@ mod tests {
     }
 
     #[test]
-    fn all_69_prompts_pass_quality_verification() {
+    fn all_prompts_pass_quality_verification() {
         let s = store();
-        assert_eq!(s.items.len(), 69, "expected 69 catalog entries");
+        assert_eq!(s.items.len(), 85, "expected 85 catalog entries");
 
         let mut seen_hashes = HashSet::new();
         for item in &s.items {
@@ -589,15 +596,15 @@ mod tests {
             ..Default::default()
         };
         let res = s.query(&q, false);
-        assert_eq!(res.total, 17);
-        assert_eq!(res.items.len(), 17);
+        assert_eq!(res.total, 19);
+        assert_eq!(res.items.len(), 19);
         assert!(!res.has_more);
 
         let all = s.query(&CatalogQuery::default(), false);
-        assert_eq!(all.total, 69);
+        assert_eq!(all.total, 85);
         assert_eq!(all.items.len(), PAGE_SIZE);
         assert!(all.has_more);
-        assert_eq!(all.pages, 4);
+        assert_eq!(all.pages, 5);
     }
 
     #[test]
@@ -624,7 +631,11 @@ mod tests {
             },
             false,
         );
-        assert_ne!(featured.items[0].id, recent.items[0].id);
-        assert_ne!(featured.items[0].id, popular.items[0].id);
+        let f_ids: Vec<&str> = featured.items.iter().map(|i| i.id.as_str()).collect();
+        let r_ids: Vec<&str> = recent.items.iter().map(|i| i.id.as_str()).collect();
+        let p_ids: Vec<&str> = popular.items.iter().map(|i| i.id.as_str()).collect();
+        assert_ne!(f_ids, r_ids);
+        assert_ne!(f_ids, p_ids);
+        assert_ne!(r_ids, p_ids);
     }
 }

@@ -16,14 +16,30 @@ pub fn esc(input: &str) -> String {
     out
 }
 
-const BRAND_GEM_SVG: &str = r###"<svg width="22" height="25" viewBox="0 0 32 36" fill="none"><path d="M16 1 30 10 26 29 16 35 3 26 2 10Z" fill="#f2f2f2"/><path d="m16 1-5 15 5 19 4-19Z" fill="#5c5c5c"/><path d="M2 10 11 16 16 1ZM20 16 30 10 26 29Z" fill="#a3a3a3"/></svg>"###;
+fn say<'a>(lang: &str, en: &'a str, pt: &'a str) -> &'a str {
+    if lang == "pt" { pt } else { en }
+}
 
+fn with_lang(path: &str, lang: &str) -> String {
+    if lang == "pt" {
+        if path.contains('?') {
+            format!("{path}&lang=pt")
+        } else {
+            format!("{path}?lang=pt")
+        }
+    } else {
+        path.to_string()
+    }
+}
+
+const BRAND_GEM_SVG: &str = r###"<svg width="22" height="25" viewBox="0 0 32 36" fill="none"><path d="M16 1 30 10 26 29 16 35 3 26 2 10Z" fill="#f2f2f2"/><path d="m16 1-5 15 5 19 4-19Z" fill="#5c5c5c"/><path d="M2 10 11 16 16 1ZM20 16 30 10 26 29Z" fill="#a3a3a3"/></svg>"###;
 const SEARCH_SVG_15: &str = r###"<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>"###;
 const SEARCH_SVG_18: &str = r###"<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>"###;
 const HEART_SVG_14: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>"###;
 const HEART_SVG_16: &str = r###"<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>"###;
 const CROWN_SVG: &str = r###"<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3L21.18 5.5a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3Z"/><path d="M5 21h14"/></svg>"###;
 const PLUS_SVG: &str = r###"<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>"###;
+const LINK_SVG: &str = r###"<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>"###;
 
 fn section_line() -> &'static str {
     r###"<div class="section-line" aria-hidden="true"><span class="divider-highlight"></span><span class="divider-light"></span></div>"###
@@ -35,35 +51,43 @@ fn brand_lockup() -> String {
     )
 }
 
+fn render_marquee(lang: &str) -> String {
+    let items = if lang == "pt" {
+        "<span><b>100% Gratuito</b> · 85 prompts verificados</span><span>Servidor MCP integrado (<code>vantyx --mcp</code>)</span><span>Zero login · Zero paywall</span><span>Código aberto MIT em Rust</span>"
+    } else {
+        "<span><b>100% Free &amp; Open-Source</b> · 85 verified prompts</span><span>Built-in MCP server (<code>vantyx --mcp</code>)</span><span>Zero sign-in · Zero paywall</span><span>MIT Licensed · Pure Rust</span>"
+    };
+    format!(
+        r###"<div class="announcement-bar" id="announcement-bar" role="region" aria-label="Announcement"><div class="announcement-track">{items}{items}{items}</div><button type="button" class="announcement-close" id="announcement-close" aria-label="Dismiss banner">×</button></div>"###
+    )
+}
+
 fn render_layout(
     page_title: &str,
     active_nav: &str,
     q_value: &str,
     explore_links: &[String],
+    lang: &str,
+    liquid_glass: bool,
     body_html: &str,
 ) -> String {
-    let header_cls = if active_nav == "home" {
-        "site-header header-over-hero"
-    } else {
-        "site-header"
-    };
-    let lib_cls = if active_nav == "library" {
-        "nav-current"
-    } else {
-        ""
-    };
-    let liked_cls = if active_nav == "liked" {
-        " is-active"
-    } else {
-        ""
-    };
+    let html_lang = if lang == "pt" { "pt-BR" } else { "en" };
+    let header_cls = format!(
+        "site-header{}{}",
+        if active_nav == "home" { " header-over-hero" } else { "" },
+        if liquid_glass { " rocks-glass-header" } else { "" }
+    );
+    let lib_cls = if active_nav == "library" { "nav-current" } else { "" };
+    let price_cls = if active_nav == "pricing" { "nav-current" } else { "" };
+    let contact_cls = if active_nav == "contact" { "nav-current" } else { "" };
+    let liked_cls = if active_nav == "liked" { " is-active" } else { "" };
 
     let mut explore_html = String::new();
     for cat in explore_links {
         let _ = write!(
             explore_html,
-            r###"<li><a href="/library?category={}">{}</a></li>"###,
-            url_encode(cat),
+            r###"<li><a href="{}">{}</a></li>"###,
+            with_lang(&format!("/library?category={}", url_encode(cat)), lang),
             esc(cat)
         );
     }
@@ -72,15 +96,23 @@ fn render_layout(
     let title_e = esc(page_title);
     let q_e = esc(q_value);
     let line = section_line();
+    let marquee = render_marquee(lang);
+    let lang_hidden = if lang == "pt" {
+        r###"<input type="hidden" name="lang" value="pt" />"###
+    } else {
+        ""
+    };
+    let next_lang_href = if lang == "pt" { "?lang=en" } else { "?lang=pt" };
+    let next_lang_label = if lang == "pt" { "EN" } else { "PT" };
 
     format!(
         r###"<!doctype html>
-<html lang="en">
+<html lang="{html_lang}" data-lang="{lang}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title_e}</title>
-  <meta name="description" content="Open-source Rust library of website templates and interactive UI component prompts — 100% free, zero sign-in." />
+  <meta name="description" content="Open-source Rust library of 85 verified website templates and interactive UI component prompts — 100% free, zero sign-in." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath d='M16 1 30 10 26 29 16 35 3 26 2 10Z' fill='%23f2f2f2'/%3E%3Cpath d='m16 1-5 15 5 19 4-19Z' fill='%235c5c5c'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -89,32 +121,36 @@ fn render_layout(
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{skip}</a>
+  {marquee}
 
   <header class="{header_cls}" id="site-header">
-    <a class="brand" id="site-brand" href="/" aria-label="Vantyx Home">{lockup}</a>
+    <a class="brand" id="site-brand" href="{home_href}" aria-label="Vantyx Home">{lockup}</a>
 
-    <nav class="nav-pill" aria-label="Main navigation">
-      <a href="/library" class="{lib_cls}">Library</a>
-      <a href="/#how-it-works">How it Works</a>
-      <a href="/#access">All Free</a>
-      <a href="/#faq">FAQ</a>
+    <nav class="nav-pill" aria-label="{nav_aria}">
+      <a href="{lib_href}" class="{lib_cls}">{lbl_lib}</a>
+      <a href="{how_href}">{lbl_how}</a>
+      <a href="{price_href}" class="{price_cls}">{lbl_price}</a>
+      <a href="{contact_href}" class="{contact_cls}">{lbl_contact}</a>
     </nav>
 
     <div class="header-actions">
-      <form class="search-pill" role="search" action="/library" method="get">
+      <form class="search-pill" role="search" action="/library" method="get" data-nav-search-form>
         {SEARCH_SVG_15}
-        <input id="nav-search" type="search" name="q" maxlength="120" value="{q_e}" placeholder="Search" aria-label="Search library" />
+        <input id="nav-search" type="search" name="q" maxlength="120" value="{q_e}" placeholder="{lbl_search}" aria-label="{lbl_search_aria}" />
+        {lang_hidden}
         <kbd>⌘ K</kbd>
       </form>
 
-      <button type="button" class="mobile-search-trigger icon-button" id="mobile-search-btn" aria-label="Search library">
+      <a class="language-pill" href="{next_lang_href}" aria-label="Switch language">{next_lang_label}</a>
+
+      <button type="button" class="mobile-search-trigger icon-button" id="mobile-search-btn" aria-label="{lbl_search_aria}">
         {SEARCH_SVG_18}
       </button>
 
-      <a class="button white small header-liked{liked_cls}" href="/liked" id="header-liked-link" aria-label="Liked designs">
+      <a class="button white small header-liked{liked_cls}" href="{liked_href}" id="header-liked-link" aria-label="{lbl_liked}">
         {HEART_SVG_14}
-        <span id="header-liked-label">Liked</span>
+        <span id="header-liked-label">{lbl_liked}</span>
       </a>
 
       <div class="mobile-menu-wrap">
@@ -122,11 +158,12 @@ fn render_layout(
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
         </button>
         <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" hidden>
-          <a href="/library">Library</a>
-          <a href="/#how-it-works">How it Works</a>
-          <a href="/#access">All Free</a>
-          <a href="/#faq">FAQ</a>
-          <a href="/liked">Liked</a>
+          <a href="{lib_href}">{lbl_lib}</a>
+          <a href="{how_href}">{lbl_how}</a>
+          <a href="{price_href}">{lbl_price}</a>
+          <a href="{contact_href}">{lbl_contact}</a>
+          <a href="{liked_href}">{lbl_liked}</a>
+          <a href="{next_lang_href}">Language: {next_lang_label}</a>
         </nav>
       </div>
     </div>
@@ -136,13 +173,14 @@ fn render_layout(
     <button type="button" class="icon-button close-dialog" id="search-dialog-close" aria-label="Close search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
-    <h2 id="search-dialog-title">Find your next prompt.</h2>
+    <h2 id="search-dialog-title">{dialog_title}</h2>
     <form action="/library" method="get">
       <label class="library-search">
         {SEARCH_SVG_18}
-        <input type="search" name="q" value="{q_e}" maxlength="120" placeholder="Search templates and components" aria-label="Search prompts" autofocus />
+        <input type="search" name="q" value="{q_e}" maxlength="120" placeholder="{dialog_ph}" aria-label="Search prompts" autofocus />
       </label>
-      <button type="submit" class="button white full">Search library</button>
+      {lang_hidden}
+      <button type="submit" class="button white full">{dialog_btn}</button>
     </form>
   </dialog>
 
@@ -158,34 +196,35 @@ fn render_layout(
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-intro">
-        <a href="/" aria-label="Vantyx">{lockup}</a>
-        <p>Website templates and components.<br/>Verified prompts for your AI workflow.<br/>100% open-source Rust · Zero sign-in.</p>
+        <a href="{home_href}" aria-label="Vantyx">{lockup}</a>
+        <p>{foot_desc}</p>
       </div>
 
       <div class="footer-link-columns">
         <div>
-          <h3>Library</h3>
+          <h3>{lbl_lib}</h3>
           <ul>
-            <li><a href="/library">All prompts</a></li>
-            <li><a href="/library?type=Template">Websites</a></li>
-            <li><a href="/library?type=Component">Components</a></li>
-            <li><a href="/library?access=Free">Free tier</a></li>
-            <li><a href="/library?access=Premium">Premium tier</a></li>
+            <li><a href="{all_href}">{foot_all}</a></li>
+            <li><a href="{web_href}">{foot_web}</a></li>
+            <li><a href="{cmp_href}">{foot_cmp}</a></li>
+            <li><a href="{free_href}">{foot_free}</a></li>
+            <li><a href="{prem_href}">{foot_prem}</a></li>
           </ul>
         </div>
 
         <div class="footer-explore">
-          <h3>Explore</h3>
+          <h3>{foot_exp}</h3>
           <ul class="footer-category-list">{explore_html}</ul>
         </div>
 
         <div>
-          <h3>Useful links</h3>
+          <h3>{foot_links}</h3>
           <ul>
-            <li><a href="/#how-it-works">How it works</a></li>
-            <li><a href="/#access">Everything open</a></li>
-            <li><a href="/#faq">Questions &amp; answers</a></li>
-            <li><a href="/liked">Liked designs</a></li>
+            <li><a href="{how_href}">{lbl_how}</a></li>
+            <li><a href="{price_cmp_href}">{foot_compare}</a></li>
+            <li><a href="{contact_href}">{lbl_contact}</a></li>
+            <li><a href="{liked_href}">{lbl_liked}</a></li>
+            <li><a href="/?hero=rocks">{foot_rocks}</a></li>
             <li><a href="/health">API health</a></li>
           </ul>
         </div>
@@ -194,23 +233,70 @@ fn render_layout(
 
     <div class="footer-bottom">
       <span>© 2026 Vantyx · MIT License</span>
-      <span>Built in 100% Rust (Axum)</span>
+      <div class="footer-legal">
+        <a href="{terms_href}">{foot_terms}</a>
+        <a href="{privacy_href}">{foot_privacy}</a>
+        <a href="{next_lang_href}">{next_lang_label}</a>
+      </div>
     </div>
   </footer>
 
   <script src="/static/app.js" defer></script>
 </body>
-</html>"###
+</html>"###,
+        skip = say(lang, "Skip to content", "Pular para o conteúdo"),
+        home_href = with_lang("/", lang),
+        nav_aria = say(lang, "Main navigation", "Navegação principal"),
+        lib_href = with_lang("/library", lang),
+        how_href = format!("{}#how-it-works", with_lang("/", lang)),
+        price_href = with_lang("/pricing", lang),
+        price_cmp_href = format!("{}#compare", with_lang("/pricing", lang)),
+        contact_href = with_lang("/contact", lang),
+        liked_href = with_lang("/liked", lang),
+        terms_href = with_lang("/terms", lang),
+        privacy_href = with_lang("/privacy", lang),
+        all_href = with_lang("/library?access=All", lang),
+        web_href = with_lang("/library?type=Template", lang),
+        cmp_href = with_lang("/library?type=Component", lang),
+        free_href = with_lang("/library?access=Free", lang),
+        prem_href = with_lang("/library?access=Premium", lang),
+        lbl_lib = say(lang, "Library", "Biblioteca"),
+        lbl_how = say(lang, "How it Works", "Como funciona"),
+        lbl_price = say(lang, "Access", "Acesso"),
+        lbl_contact = say(lang, "Contact", "Contato"),
+        lbl_search = say(lang, "Search", "Buscar"),
+        lbl_search_aria = say(lang, "Search library", "Buscar na biblioteca"),
+        lbl_liked = say(lang, "Liked", "Curtidos"),
+        dialog_title = say(lang, "Find your next prompt.", "Encontre seu próximo prompt."),
+        dialog_ph = say(lang, "Search templates and components", "Buscar templates e componentes"),
+        dialog_btn = say(lang, "Search library", "Buscar na biblioteca"),
+        foot_desc = say(lang, "Website templates and components.<br/>Verified prompts for your AI workflow.<br/>100% open-source Rust · Zero sign-in.", "Templates e componentes de sites.<br/>Prompts verificados para seu fluxo com IA.<br/>100% Rust open-source · Zero login."),
+        foot_all = say(lang, "All prompts", "Todos os prompts"),
+        foot_web = say(lang, "Websites", "Sites"),
+        foot_cmp = say(lang, "Components", "Componentes"),
+        foot_free = say(lang, "Free tier", "Grátis"),
+        foot_prem = say(lang, "Premium tier", "Premium"),
+        foot_exp = say(lang, "Explore", "Explorar"),
+        foot_links = say(lang, "Useful links", "Links úteis"),
+        foot_compare = say(lang, "Compare access", "Comparar acesso"),
+        foot_rocks = say(lang, "Interactive rocks hero", "Hero interativo rocks"),
+        foot_terms = say(lang, "Terms of use", "Termos de uso"),
+        foot_privacy = say(lang, "Privacy policy", "Política de privacidade"),
     )
 }
 
-fn render_card(item: &CatalogItem, idx: usize) -> String {
+fn render_card(item: &CatalogItem, idx: usize, from_url: &str, lang: &str) -> String {
     let title = esc(&item.title);
     let cat = esc(&item.category);
     let id = esc(&item.id);
     let item_id = esc(&item.item_id);
     let loading = if idx < 4 { "eager" } else { "lazy" };
     let new_aria = if item.is_new { ", New" } else { "" };
+
+    let mut href = format!("/templates/{id}?from={}", url_encode(from_url));
+    if lang == "pt" {
+        href.push_str("&lang=pt");
+    }
 
     let img_html = match item.image_url() {
         Some(url) => format!(
@@ -234,12 +320,12 @@ fn render_card(item: &CatalogItem, idx: usize) -> String {
     let access_html = if item.is_premium() {
         format!(r###"<span class="access-badge premium">{CROWN_SVG}<span>Premium</span></span>"###)
     } else {
-        r###"<span class="access-badge free">Free</span>"###.to_string()
+        format!(r###"<span class="access-badge free">{}</span>"###, say(lang, "Free", "Grátis"))
     };
 
     format!(
         r###"<article class="design-card card-shape-{shape}" data-item-id="{item_id}" data-slug="{id}">
-  <a href="/templates/{id}" aria-label="View {title}{new_aria}">
+  <a id="catalog-item-{id}" href="{href}" data-remember-card="{id}" aria-label="View {title}{new_aria}">
     <div class="thumbnail" style="--card-bg: {bg}; --card-accent: {accent};">
       {img_html}
       {vid_html}
@@ -264,11 +350,16 @@ fn render_card(item: &CatalogItem, idx: usize) -> String {
     )
 }
 
-fn render_toolbar(page_data: &CatalogPage, base_path: &str) -> String {
+fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> String {
     let q_hidden = if page_data.state.q.is_empty() {
         String::new()
     } else {
         format!(r###"<input type="hidden" name="q" value="{}" />"###, esc(&page_data.state.q))
+    };
+    let lang_hidden = if lang == "pt" {
+        r###"<input type="hidden" name="lang" value="pt" />"###
+    } else {
+        ""
     };
 
     let t = &page_data.state.item_type;
@@ -277,38 +368,44 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str) -> String {
 
     let mut cats_html = String::new();
     for c in &page_data.category_list {
+        let lbl = if c.name == "All designs" {
+            say(lang, "All", "Todas")
+        } else {
+            &c.label
+        };
         let _ = write!(
             cats_html,
-            r###"<button type="submit" name="category" value="{}" aria-pressed="{}"><span>{}</span><small class="category-count">{}</small></button>"###,
+            r###"<button type="submit" name="category" value="{}" data-filter-cat="{}" aria-pressed="{}"><span>{}</span><small class="category-count">{}</small></button>"###,
+            esc(&c.name),
             esc(&c.name),
             c.selected,
-            esc(&c.label),
+            esc(lbl),
             c.count
         );
     }
 
     format!(
-        r###"<form class="catalog-toolbar" id="catalog-toolbar" action="{base_path}" method="get" data-base-path="{base_path}">
-  {q_hidden}
-  <div class="type-pills" role="group" aria-label="Resource type">
-    <button type="submit" name="type" value="All" aria-pressed="{t_all}">All</button>
-    <button type="submit" name="type" value="Template" aria-pressed="{t_tpl}">Websites</button>
-    <button type="submit" name="type" value="Component" aria-pressed="{t_cmp}">Components</button>
+        r###"<form class="catalog-toolbar" id="catalog-toolbar" action="{base_path}" method="get" data-base-path="{base_path}" data-live-catalog="true" data-home="{is_home}">
+  {q_hidden}{lang_hidden}
+  <div class="type-pills" role="group" aria-label="{aria_type}">
+    <button type="submit" name="type" value="All" data-filter-type="All" aria-pressed="{t_all}">{lbl_all}</button>
+    <button type="submit" name="type" value="Template" data-filter-type="Template" aria-pressed="{t_tpl}">{lbl_web}</button>
+    <button type="submit" name="type" value="Component" data-filter-type="Component" aria-pressed="{t_cmp}">{lbl_cmp}</button>
   </div>
 
   <div class="toolbar-center">
     <div class="select-wrap">
-      <select name="sort" class="pill-select" aria-label="Sort by" onchange="this.form.submit()">
-        <option value="Featured"{s_feat}>Featured</option>
-        <option value="Recent"{s_rec}>Recent</option>
-        <option value="Popular"{s_pop}>Popular</option>
+      <select name="sort" class="pill-select" id="sort-select" aria-label="{aria_sort}">
+        <option value="Featured"{s_feat}>{lbl_feat}</option>
+        <option value="Recent"{s_rec}>{lbl_rec}</option>
+        <option value="Popular"{s_pop}>{lbl_pop}</option>
       </select>
     </div>
 
     <div class="category-zone" id="category-zone">
-      <div class="category-strip" role="group" aria-label="Categories" id="category-strip">{cats_html}</div>
+      <div class="category-strip" role="group" aria-label="{aria_cat}" id="category-strip">{cats_html}</div>
       <div class="category-more-wrap" id="category-more-wrap" hidden>
-        <button type="button" class="category-more-btn" id="category-more-btn" aria-haspopup="menu" aria-expanded="false" aria-label="More categories">+</button>
+        <button type="button" class="category-more-btn" id="category-more-btn" aria-haspopup="menu" aria-expanded="false" aria-label="{aria_more}">+</button>
         <div class="category-overflow-menu" id="category-overflow-menu" role="menu" hidden></div>
       </div>
     </div>
@@ -316,15 +413,17 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str) -> String {
 
   <div class="access-actions">
     <div class="select-wrap">
-      <select name="access" class="pill-select" aria-label="Original tier" onchange="this.form.submit()">
-        <option value="All"{a_all}>All access</option>
-        <option value="Free"{a_free}>Free</option>
+      <select name="access" class="pill-select" id="access-select" aria-label="{aria_access}">
+        <option value="All"{a_all}>{lbl_acc_all}</option>
+        <option value="Free"{a_free}>{lbl_free}</option>
         <option value="Premium"{a_prem}>Premium</option>
       </select>
     </div>
-    <a class="clear-filters" href="{base_path}">Clear all</a>
+    <a class="clear-filters" id="clear-filters-btn" href="{clear_href}">{lbl_clear}</a>
   </div>
-</form>"###,
+</form>
+<div id="catalog-summary" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{loaded} items loaded, {total} matching.</div>"###,
+        is_home = if base_path == "/" { "1" } else { "0" },
         t_all = t == "All",
         t_tpl = t == "Template",
         t_cmp = t == "Component",
@@ -334,13 +433,30 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str) -> String {
         a_all = if a == "All" { " selected" } else { "" },
         a_free = if a == "Free" { " selected" } else { "" },
         a_prem = if a == "Premium" { " selected" } else { "" },
+        aria_type = say(lang, "Resource type", "Tipo de recurso"),
+        aria_sort = say(lang, "Sort by", "Ordenar por"),
+        aria_cat = say(lang, "Categories", "Categorias"),
+        aria_more = say(lang, "More categories", "Mais categorias"),
+        aria_access = say(lang, "Original tier", "Acesso"),
+        lbl_all = say(lang, "All", "Todos"),
+        lbl_web = say(lang, "Websites", "Sites"),
+        lbl_cmp = say(lang, "Components", "Componentes"),
+        lbl_feat = say(lang, "Featured", "Destaques"),
+        lbl_rec = say(lang, "Recent", "Recentes"),
+        lbl_pop = say(lang, "Popular", "Populares"),
+        lbl_acc_all = say(lang, "All access", "Todos os acessos"),
+        lbl_free = say(lang, "Free", "Grátis"),
+        lbl_clear = say(lang, "Clear all", "Limpar tudo"),
+        clear_href = with_lang(base_path, lang),
+        loaded = page_data.items.len(),
+        total = page_data.total,
     )
 }
 
-fn render_grid(items: &[CatalogItem]) -> String {
+fn render_grid(items: &[CatalogItem], from_url: &str, lang: &str) -> String {
     let mut out = String::new();
     for (idx, item) in items.iter().enumerate() {
-        out.push_str(&render_card(item, idx));
+        out.push_str(&render_card(item, idx, from_url, lang));
     }
     out
 }
@@ -350,38 +466,49 @@ pub fn render_home(
     page_data: &CatalogPage,
     explore_links: &[String],
     mosaic_urls: &[String],
+    lang: &str,
+    rocks_hero: bool,
 ) -> String {
-    let toolbar = render_toolbar(page_data, "/");
-    let grid = render_grid(&page_data.items);
+    let from_url = with_lang(&page_data.state.href("/"), lang);
+    let toolbar = render_toolbar(page_data, "/", lang);
+    let grid = render_grid(&page_data.items, &from_url, lang);
     let line = section_line();
     let more = if page_data.total > page_data.items.len() {
         format!(
-            r###"<div class="catalog-more"><a class="button secondary" href="/library">Explore all {} prompts</a></div>"###,
-            page_data.total
+            r###"<div class="catalog-more" id="catalog-more"><a class="button secondary" href="{}">{}</a></div>"###,
+            with_lang(&page_data.state.href("/library"), lang),
+            say(lang, &format!("Explore all {} prompts", page_data.total), &format!("Explorar todos os {} prompts", page_data.total))
         )
     } else {
-        String::new()
+        r###"<div class="catalog-more" id="catalog-more" hidden></div>"###.to_string()
     };
 
     let mut mosaic_html = String::new();
     for url in mosaic_urls {
-        let _ = write!(
-            mosaic_html,
-            r###"<img src="{}" alt="" loading="lazy" />"###,
-            esc(url)
-        );
+        let _ = write!(mosaic_html, r###"<img src="{}" alt="" loading="lazy" />"###, esc(url));
     }
 
-    let body = format!(
-        r###"<main id="main" class="closing-cta-page">
-  <div id="top"></div>
-  <section class="hero" id="hero">
-    <div class="chrome-stage" id="chrome-stage" aria-hidden="true">
+    let hero_stage = if rocks_hero {
+        r###"<div class="rocks-stage" aria-hidden="true"><canvas id="rocks-canvas"></canvas></div>"###
+    } else {
+        r###"<div class="chrome-stage" id="chrome-stage" aria-hidden="true">
       <span class="css-cube cube-0"></span><span class="css-cube cube-1"></span><span class="css-cube cube-2"></span>
       <span class="css-cube cube-3"></span><span class="css-cube cube-4"></span><span class="css-cube cube-5"></span>
       <span class="css-cube cube-6"></span><span class="css-cube cube-7"></span><span class="css-cube cube-8"></span>
       <span class="css-cube cube-9"></span><span class="css-cube cube-10"></span><span class="css-cube cube-11"></span>
-    </div>
+    </div>"###
+    };
+    let rocks_toggle = if rocks_hero {
+        format!(r###"<a class="rocks-exit" href="{}">{}</a>"###, with_lang("/", lang), say(lang, "Back to original", "Voltar ao original"))
+    } else {
+        format!(r###"<a class="rocks-exit" href="{}">{}</a>"###, with_lang("/?hero=rocks", lang), say(lang, "Rocks hero", "Hero rocks"))
+    };
+
+    let body = format!(
+        r###"<main id="main" class="closing-cta-page">
+  <div id="top"></div>
+  <section class="{hero_cls}" id="hero">
+    {hero_stage}
     <div class="hero-content">
       <div class="tool-strip hero-tools" aria-label="AI workflow tools">
         <span class="tool-icon" style="color:#d97757" aria-label="Claude"><span class="tool-tooltip">Claude</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
@@ -391,20 +518,21 @@ pub fn render_home(
         <span class="tool-icon" style="color:#9bff59" aria-label="Bolt"><span class="tool-tooltip">Bolt</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z" fill="currentColor"/></svg></span>
         <span class="tool-icon" style="color:#e5e5e5" aria-label="v0"><span class="tool-tooltip">v0</span><svg width="18" height="18" viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">v0</text></svg></span>
       </div>
-      <h1>Great websites start<br/>with a great prompt.</h1>
-      <p>{total} verified website template and UI component prompts.<br/>100% open-source Rust. Zero sign-in. Zero paywall.</p>
+      <h1>{hero_h1}</h1>
+      <p>{hero_p}</p>
       <div class="hero-actions">
-        <a class="button white" href="/library">Explore the library</a>
-        <a class="button subtle" href="/library?access=Free">Free tier ({free})</a>
+        <a class="button white" href="{lib_href}">{cta_lib}</a>
+        <a class="button subtle" href="{free_href}">{cta_free} ({free})</a>
       </div>
     </div>
+    {rocks_toggle}
   </section>
 
   {line}
 
   <section id="library" class="library-section" aria-label="Prompt library">
     {toolbar}
-    <div class="catalog-grid">{grid}</div>
+    <div class="catalog-grid" id="catalog-grid">{grid}</div>
     {more}
   </section>
 
@@ -412,8 +540,8 @@ pub fn render_home(
 
   <section class="pricing-section section-inset" id="access">
     <div class="section-heading centered">
-      <h2>Everything open. Zero sign-in.</h2>
-      <p>Every design ships with a full 8-section verified prompt — tested automatically by Rust unit tests.</p>
+      <h2>{acc_h2}</h2>
+      <p>{acc_p}</p>
     </div>
     <div class="pricing-grid">
       <article class="price-card">
@@ -421,7 +549,7 @@ pub fn render_home(
         <p class="plan-intro">Clean open components and templates ready to copy.</p>
         <div class="price">{free}</div>
         <p class="plan-period">prompts · $0 forever</p>
-        <a class="button secondary full" href="/library?access=Free">Browse Free tier</a>
+        <a class="button secondary full" href="{free_href}">Browse Free tier</a>
         <ul>
           <li><div><span class="chk">✓</span><span>Full 8-section structured prompt</span></div></li>
           <li><div><span class="chk">✓</span><span>Concrete hex palette &amp; font pairing</span></div></li>
@@ -435,7 +563,7 @@ pub fn render_home(
         <p class="plan-intro">Every single template and component unlocked locally.</p>
         <div class="price">{total}</div>
         <p class="plan-period">{verified}/{total} verified · 100% Rust</p>
-        <a class="button white full" href="/library">Explore all prompts</a>
+        <a class="button white full" href="{lib_href}">Explore all prompts</a>
         <ul>
           <li><div><span class="chk">✓</span><span>{templates} Website Templates</span></div></li>
           <li><div><span class="chk">✓</span><span>{components} Interactive UI Components</span></div></li>
@@ -450,7 +578,7 @@ pub fn render_home(
         <p class="plan-intro">High-concept flagship layouts, unlocked with no sign-in.</p>
         <div class="price">{premium}</div>
         <p class="plan-period">prompts · $0 forever</p>
-        <a class="button secondary full" href="/library?access=Premium">Browse Premium tier</a>
+        <a class="button secondary full" href="{prem_href}">Browse Premium tier</a>
         <ul>
           <li><div><span class="chk">✓</span><span>Full 8-section architectural blueprint</span></div></li>
           <li><div><span class="chk">✓</span><span>Motion &amp; reduced-motion rules</span></div></li>
@@ -459,12 +587,15 @@ pub fn render_home(
         </ul>
       </article>
     </div>
+    <div class="catalog-more">
+      <a class="button secondary small" href="{price_cmp_href}">{cmp_btn}</a>
+    </div>
   </section>
 
   <section class="how-section section-inset" id="how-it-works">
     <div class="section-heading centered">
-      <span class="section-kicker">How it Works</span>
-      <h2>Find it. Prompt it. Make it yours.</h2>
+      <span class="section-kicker">{how_kicker}</span>
+      <h2>{how_h2}</h2>
     </div>
     <div class="process-list">
       <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">01</span></div><h3>Find your starting point</h3><p>Browse full website directions or isolated interactive components by category, type, and tier.</p><ul><li>Filter with live cross-counts</li><li>Preview desktop &amp; mobile</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
@@ -478,11 +609,11 @@ pub fn render_home(
 
   <section class="faq-section section-inset" id="faq">
     <div class="section-heading">
-      <h2>A few things to know.</h2>
+      <h2>{faq_h2}</h2>
       <p>The library, the Rust architecture, MCP support, and verification.</p>
     </div>
     <div class="faq-list">
-      <details><summary>What is Vantyx?{PLUS_SVG}</summary><p>An open-source, 100% Rust prompt catalog built with Axum. It serves 69 website template and UI component blueprints with instant search, cross-filtered categories, and zero login walls.</p></details>
+      <details><summary>What is Vantyx?{PLUS_SVG}</summary><p>An open-source, 100% Rust prompt catalog built with Axum. It serves {total} website template and UI component blueprints with instant search, cross-filtered categories, and zero login walls.</p></details>
       <details><summary>Can I use Vantyx through MCP?{PLUS_SVG}</summary><p>Yes! Run <code>vantyx --mcp</code> to launch the built-in stdio MCP server so AI assistants can search prompts, list categories, inspect stats, and fetch full verified prompts directly.</p></details>
       <details><summary>How are the prompts verified?{PLUS_SVG}</summary><p>Every single prompt runs through automated Rust unit tests (<code>cargo test</code>) confirming minimum length, all 8 architectural sections, valid hex palette tokens, responsive breakpoints (1440px and 390px), reduced-motion rules, accessibility requirements, zero dummy stubs, and unique SHA-256 hashes.</p></details>
       <details><summary>Do I need an account or API key?{PLUS_SVG}</summary><p>No. Every prompt is free to view, copy, and download with no sign-in, no subscription, and no daily copy limit. Liked designs are saved locally in your browser.</p></details>
@@ -490,19 +621,38 @@ pub fn render_home(
     </div>
   </section>
 
-  <section class="closing-cta closing-cta--mosaic">
-    <div class="closing-mosaic" aria-hidden="true">{mosaic_html}</div>
+  <section class="closing-cta closing-cta--mosaic" id="closing-cta">
+    <div class="closing-mosaic" id="closing-mosaic" aria-hidden="true">{mosaic_html}</div>
     <div class="closing-overlay" aria-hidden="true"></div>
     <div class="closing-copy">
-      <h2>Your next website<br/>starts with a prompt.</h2>
+      <h2>{close_h2}</h2>
       <p>{total} verified templates and components. 100% Rust. Zero sign-in.</p>
       <div class="closing-actions">
-        <a class="button white" href="/library">Explore the library</a>
-        <a class="button secondary" href="/liked">Liked designs</a>
+        <a class="button white" href="{lib_href}">{cta_lib}</a>
+        <a class="button secondary" href="{liked_href}">{cta_liked}</a>
       </div>
     </div>
+    <button type="button" class="closing-video-toggle" id="closing-motion-toggle" aria-label="Pause background motion" aria-pressed="false">❚❚</button>
   </section>
 </main>"###,
+        hero_cls = if rocks_hero { "hero rocks-hero" } else { "hero" },
+        hero_h1 = say(lang, "Great websites start<br/>with a great prompt.", "Grandes sites começam<br/>com um grande prompt."),
+        hero_p = say(lang, &format!("{} verified website template and UI component prompts.<br/>100% open-source Rust. Zero sign-in. Zero paywall.", stats.total), &format!("{} prompts verificados de sites e componentes.<br/>100% Rust open-source. Zero login. Zero paywall.", stats.total)),
+        cta_lib = say(lang, "Explore the library", "Explorar a biblioteca"),
+        cta_free = say(lang, "Free tier", "Grátis"),
+        cta_liked = say(lang, "Liked designs", "Designs curtidos"),
+        acc_h2 = say(lang, "Everything open. Zero sign-in.", "Tudo aberto. Zero login."),
+        acc_p = say(lang, "Every design ships with a full 8-section verified prompt — tested automatically by Rust unit tests.", "Cada design traz um prompt verificado de 8 seções — testado automaticamente em Rust."),
+        cmp_btn = say(lang, "Compare everything included", "Comparar tudo incluído"),
+        how_kicker = say(lang, "How it Works", "Como funciona"),
+        how_h2 = say(lang, "Find it. Prompt it. Make it yours.", "Encontre. Use o prompt. Dê seu toque."),
+        faq_h2 = say(lang, "A few things to know.", "Algumas dúvidas, respondidas."),
+        close_h2 = say(lang, "Your next website<br/>starts with a prompt.", "Seu próximo site<br/>começa com um prompt."),
+        lib_href = with_lang("/library", lang),
+        free_href = with_lang("/library?access=Free", lang),
+        prem_href = with_lang("/library?access=Premium", lang),
+        liked_href = with_lang("/liked", lang),
+        price_cmp_href = format!("{}#compare", with_lang("/pricing", lang)),
         total = stats.total,
         free = stats.free,
         premium = stats.premium,
@@ -517,6 +667,8 @@ pub fn render_home(
         "home",
         &page_data.state.q,
         explore_links,
+        lang,
+        rocks_hero,
         &body,
     )
 }
@@ -525,110 +677,225 @@ pub fn render_library(
     stats: &CatalogStats,
     page_data: &CatalogPage,
     explore_links: &[String],
+    lang: &str,
 ) -> String {
     let mut hidden_inputs = String::new();
     if page_data.state.item_type != "All" {
-        let _ = write!(
-            hidden_inputs,
-            r###"<input type="hidden" name="type" value="{}" />"###,
-            esc(&page_data.state.item_type)
-        );
+        let _ = write!(hidden_inputs, r###"<input type="hidden" name="type" value="{}" />"###, esc(&page_data.state.item_type));
     }
     if page_data.state.category != "All designs" {
-        let _ = write!(
-            hidden_inputs,
-            r###"<input type="hidden" name="category" value="{}" />"###,
-            esc(&page_data.state.category)
-        );
+        let _ = write!(hidden_inputs, r###"<input type="hidden" name="category" value="{}" />"###, esc(&page_data.state.category));
     }
     if page_data.state.access != "All" {
-        let _ = write!(
-            hidden_inputs,
-            r###"<input type="hidden" name="access" value="{}" />"###,
-            esc(&page_data.state.access)
-        );
+        let _ = write!(hidden_inputs, r###"<input type="hidden" name="access" value="{}" />"###, esc(&page_data.state.access));
     }
     if page_data.state.sort != "Featured" {
-        let _ = write!(
-            hidden_inputs,
-            r###"<input type="hidden" name="sort" value="{}" />"###,
-            esc(&page_data.state.sort)
-        );
+        let _ = write!(hidden_inputs, r###"<input type="hidden" name="sort" value="{}" />"###, esc(&page_data.state.sort));
+    }
+    if lang == "pt" {
+        hidden_inputs.push_str(r###"<input type="hidden" name="lang" value="pt" />"###);
     }
 
-    let toolbar = render_toolbar(page_data, "/library");
-    let grid = render_grid(&page_data.items);
+    let from_url = with_lang(&page_data.state.href("/library"), lang);
+    let toolbar = render_toolbar(page_data, "/library", lang);
+    let grid = render_grid(&page_data.items, &from_url, lang);
     let load_more = if page_data.has_more {
         format!(
-            r###"<div class="catalog-load-more"><a class="button secondary small" href="{}">Load more ({}/{})</a></div>"###,
-            esc(&page_data.state.next_page_href("/library")),
+            r###"<div class="catalog-load-more" id="load-more-wrap" data-next-page="{}" data-total="{}"><a class="button secondary small" id="load-more-btn" href="{}">Load more ({}/{})</a></div>"###,
+            page_data.page + 1,
+            page_data.total,
+            esc(&with_lang(&page_data.state.next_page_href("/library"), lang)),
             page_data.items.len(),
             page_data.total
         )
     } else {
-        String::new()
+        r###"<div class="catalog-load-more" id="load-more-wrap" hidden></div>"###.to_string()
     };
     let empty = if page_data.total == 0 {
-        r###"<div class="empty-state"><h2>No designs found.</h2><p>Try another search or clear your filters.</p><a class="button white" href="/library">Clear all</a></div>"###
+        format!(r###"<div class="empty-state" id="catalog-empty"><h2>No designs found.</h2><p>Try another search or clear your filters.</p><a class="button white" href="{}">Clear all</a></div>"###, with_lang("/library", lang))
     } else {
-        ""
+        r###"<div class="empty-state" id="catalog-empty" hidden><h2>No designs found.</h2><p>Try another search or clear your filters.</p><a class="button white" href="/library">Clear all</a></div>"###.to_string()
     };
 
     let body = format!(
         r###"<main id="main">
   <div id="top"></div>
   <header class="library-hero">
-    <h1>Find your next starting point.</h1>
+    <h1>{h1}</h1>
     <p>{total} verified prompts ({templates} websites, {components} components). Free · Zero sign-in.</p>
   </header>
   <section id="library" class="library-section" aria-label="Prompt library">
-    <form class="library-search" action="/library" method="get">
+    <form class="library-search" action="/library" method="get" data-live-search-form>
       {SEARCH_SVG_18}
       {hidden_inputs}
-      <input id="library-catalog-search" type="search" name="q" value="{q}" maxlength="120" placeholder="Find your next starting point..." aria-label="Search prompts" />
+      <input id="library-catalog-search" type="search" name="q" value="{q}" maxlength="120" placeholder="{ph}" aria-label="Search prompts" />
     </form>
     {toolbar}
-    <div class="catalog-grid">{grid}</div>
+    <div class="catalog-grid" id="catalog-grid" data-infinite="true">{grid}</div>
     {load_more}
     {empty}
   </section>
 </main>"###,
+        h1 = say(lang, "Find your next starting point.", "Encontre seu próximo ponto de partida."),
+        ph = say(lang, "Find your next starting point...", "Encontre seu próximo ponto de partida..."),
         total = stats.total,
         templates = stats.templates,
         components = stats.components,
         q = esc(&page_data.state.q),
     );
 
-    render_layout(
-        "Library | Vantyx",
-        "library",
-        &page_data.state.q,
-        explore_links,
-        &body,
-    )
+    render_layout("Library | Vantyx", "library", &page_data.state.q, explore_links, lang, false, &body)
 }
 
-pub fn render_liked(stats: &CatalogStats, explore_links: &[String]) -> String {
+pub fn render_liked(stats: &CatalogStats, explore_links: &[String], lang: &str) -> String {
     let body = format!(
         r###"<main id="main">
   <div id="top"></div>
   <header class="library-hero">
-    <h1>Your liked designs.</h1>
-    <p>Saved locally in your browser — no account required.</p>
+    <h1>{h1}</h1>
+    <p>{p}</p>
   </header>
   <section class="library-section" aria-label="Liked designs">
     <div id="liked-grid" class="catalog-grid" data-liked-view></div>
     <div id="liked-empty" class="empty-state" hidden>
       <h2>No liked designs yet.</h2>
       <p>Tap the heart on any design to save it here. Browse all {total} prompts anytime.</p>
-      <a class="button white" href="/library">Explore the library</a>
+      <a class="button white" href="{lib_href}">Explore the library</a>
     </div>
   </section>
 </main>"###,
-        total = stats.total
+        h1 = say(lang, "Your liked designs.", "Seus designs curtidos."),
+        p = say(lang, "Saved locally in your browser — no account required.", "Salvos localmente no seu navegador — sem login."),
+        lib_href = with_lang("/library", lang),
+        total = stats.total,
     );
+    render_layout("Liked designs | Vantyx", "liked", "", explore_links, lang, false, &body)
+}
 
-    render_layout("Liked designs | Vantyx", "liked", "", explore_links, &body)
+pub fn render_pricing(stats: &CatalogStats, explore_links: &[String], lang: &str) -> String {
+    let body = format!(
+        r###"<main id="main" class="subpage-main">
+  <div id="top"></div>
+  <header class="library-hero centered-hero">
+    <h1>{h1}</h1>
+    <p>Every feature, template, component, and MCP tool is unlocked locally — $0 forever.</p>
+  </header>
+
+  <section id="compare" class="compare-section section-inset">
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Feature</th><th>Free Tier ({free})</th><th>Premium Tier ({premium})</th><th>Vantyx Local</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Website templates</td><td>✓ Included</td><td>✓ Included</td><td>✓ All {templates}</td></tr>
+          <tr><td>UI components</td><td>✓ Included</td><td>✓ Included</td><td>✓ All {components}</td></tr>
+          <tr><td>Verified 8-section prompts</td><td>✓ 100/100</td><td>✓ 100/100</td><td>✓ {verified}/{total}</td></tr>
+          <tr><td>Daily copy limit</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Download `.txt` spec</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Built-in MCP server (`--mcp`)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Account / sign-in required</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><td>License</td><td>MIT</td><td>MIT</td><td>MIT</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="single-prompt" class="single-offer section-inset">
+    <div>
+      <h3>Need just one prompt in your AI?</h3>
+      <p>Use the MCP tool <code>vantyx_get_prompt</code> with any slug or download directly from <code>/api/items/:slug/download</code>.</p>
+    </div>
+    <a class="button white" href="{lib_href}">Browse all {total} prompts</a>
+  </section>
+</main>"###,
+        h1 = say(lang, "Open access. Everything included.", "Acesso aberto. Tudo incluído."),
+        free = stats.free,
+        premium = stats.premium,
+        templates = stats.templates,
+        components = stats.components,
+        verified = stats.verified,
+        total = stats.total,
+        lib_href = with_lang("/library", lang),
+    );
+    render_layout("Access & Compare | Vantyx", "pricing", "", explore_links, lang, false, &body)
+}
+
+pub fn render_contact(explore_links: &[String], lang: &str) -> String {
+    let body = format!(
+        r###"<main id="main" class="subpage-main">
+  <div id="top"></div>
+  <div class="contact-layout section-inset">
+    <div class="contact-copy">
+      <span class="section-kicker">{kicker}</span>
+      <h1>{h1}</h1>
+      <p>Questions about the catalog, MCP server setup, or contributing new verified prompts? Send a note below.</p>
+      <dl class="contact-facts">
+        <div><dt>MCP Command</dt><dd><code>vantyx --mcp</code></dd></div>
+        <div><dt>License</dt><dd>MIT Open Source</dd></div>
+        <div><dt>Response</dt><dd>Validated via <code>POST /api/contact</code></dd></div>
+      </dl>
+    </div>
+
+    <form class="contact-form" id="contact-form" novalidate>
+      <label>
+        <span>Name <small id="count-name">0/100</small></span>
+        <input type="text" name="name" maxlength="100" required placeholder="Your name" />
+      </label>
+      <label>
+        <span>Email <small id="count-email">0/254</small></span>
+        <input type="email" name="email" maxlength="254" required placeholder="you@example.com" />
+      </label>
+      <label>
+        <span>Topic</span>
+        <select name="topic" class="pill-select full-select" required>
+          <option value="library">Templates and prompts</option>
+          <option value="account">Account and access</option>
+          <option value="billing">Plans and billing</option>
+          <option value="technical">Technical issue</option>
+          <option value="partnership">Partnerships</option>
+          <option value="feedback">Suggestions and feedback</option>
+          <option value="other">Other topic</option>
+        </select>
+      </label>
+      <label>
+        <span>Message <small id="count-message">0/4000</small></span>
+        <textarea name="message" rows="5" maxlength="4000" required placeholder="Tell us how we can help..."></textarea>
+      </label>
+      <button type="submit" class="button white full" id="contact-submit-btn">Send message</button>
+      <p class="contact-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>"###,
+        kicker = say(lang, "Contact", "Contato"),
+        h1 = say(lang, "Let's talk.", "Vamos conversar."),
+    );
+    render_layout("Contact | Vantyx", "contact", "", explore_links, lang, false, &body)
+}
+
+pub fn render_legal(kind: &str, explore_links: &[String], lang: &str) -> String {
+    let (title, h1, sections) = if kind == "privacy" {
+        (
+            "Privacy policy | Vantyx",
+            "Privacy policy",
+            r###"<section><h2>1. Zero Tracking</h2><p>Vantyx runs locally with zero analytics pixels, zero cookies, and zero third-party ad trackers.</p></section>
+<section><h2>2. Local Browser Storage</h2><p>Your liked designs are saved exclusively in your own browser via <code>localStorage</code> (<code>vantyx:liked:v1</code>). Nothing leaves your device.</p></section>
+<section><h2>3. Contact Form</h2><p>The local <code>/api/contact</code> endpoint validates input in memory and does not persist personal information.</p></section>"###,
+        )
+    } else {
+        (
+            "Terms of use | Vantyx",
+            "Terms of use",
+            r###"<section><h2>1. MIT Open-Source License</h2><p>The Vantyx source code and original prompts are provided under the MIT License for personal and commercial projects.</p></section>
+<section><h2>2. Use with AI Workflows</h2><p>Review, adapt, and verify all generated code, accessibility, and branding before deploying to production.</p></section>
+<section><h2>3. No Warranty</h2><p>The software is provided &ldquo;as is&rdquo;, without warranty of any kind.</p></section>"###,
+        )
+    };
+    let body = format!(
+        r###"<main id="main" class="legal-main section-inset"><div id="top"></div><h1>{h1}</h1><p class="legal-updated">Last updated: December 2026</p>{sections}<a class="button secondary small" href="{}">Back to library</a></main>"###,
+        with_lang("/library", lang)
+    );
+    render_layout(title, "", "", explore_links, lang, false, &body)
 }
 
 pub fn render_detail(
@@ -636,6 +903,7 @@ pub fn render_detail(
     related: &[CatalogItem],
     explore_links: &[String],
     return_to: &str,
+    lang: &str,
 ) -> String {
     let title = esc(&item.title);
     let cat = esc(&item.category);
@@ -675,14 +943,14 @@ pub fn render_detail(
         s
     };
 
-    let related_grid = render_grid(related);
+    let related_grid = render_grid(related, return_to, lang);
     let access_cls = if item.is_premium() { "premium" } else { "free" };
 
     let body = format!(
         r###"<main id="main" class="detail-main">
   <div id="top"></div>
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="{return_to}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Library</a>
+    <a href="{return_to}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>{lbl_lib}</a>
     <span>/</span><span>{cat}</span><span>/</span><span>{title}</span>
   </nav>
 
@@ -736,8 +1004,11 @@ pub fn render_detail(
 
       <div class="detail-purchase">
         <div class="detail-price"><span class="unlocked-pill">Free · Unlocked</span><small>No sign-in, no limit</small></div>
-        <button type="button" class="button white full" id="copy-prompt-btn" data-copy-target="full-prompt-text">Copy full prompt</button>
-        <a class="button subtle full" href="/api/items/{id}/download" download="{id}-prompt.txt">Download .txt</a>
+        <button type="button" class="button white full" id="copy-prompt-btn" data-copy-target="full-prompt-text">{lbl_copy}</button>
+        <div class="detail-action-row">
+          <a class="button subtle full" href="/api/items/{id}/download" download="{id}-prompt.txt">{lbl_dl}</a>
+          <button type="button" class="button subtle" id="copy-link-btn" aria-label="Copy link">{LINK_SVG}</button>
+        </div>
         <p class="detail-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
 
@@ -750,10 +1021,11 @@ pub fn render_detail(
         <div><dt>Access</dt><dd>Free · No sign-in</dd></div>
       </dl>
 
-      <button type="button" class="text-link like-design" data-like-btn data-item-id="{item_id}" data-base-likes="{likes}" aria-pressed="false">
+      <button type="button" class="text-link like-design" data-like-btn data-like-variant="detail" data-item-id="{item_id}" data-base-likes="{likes}" aria-pressed="false">
         {HEART_SVG_16}
         <span>Like design (<span data-like-count>{likes}</span>)</span>
       </button>
+      <p class="favorite-feedback" id="favorite-feedback" role="status" aria-live="polite"></p>
 
       <section class="detail-how">
         <h2>Make it your starting point.</h2>
@@ -769,11 +1041,14 @@ pub fn render_detail(
   {line}
 
   <section class="related-section">
-    <div class="related-heading"><h2>More to explore</h2><a class="text-link" href="/library">View library ↗</a></div>
+    <div class="related-heading"><h2>More to explore</h2><a class="text-link" href="{return_to}">View library ↗</a></div>
     <div class="catalog-grid">{related_grid}</div>
   </section>
 </main>"###,
         return_to = esc(return_to),
+        lbl_lib = say(lang, "Library", "Biblioteca"),
+        lbl_copy = say(lang, "Copy full prompt", "Copiar prompt"),
+        lbl_dl = say(lang, "Download .txt", "Baixar .txt"),
         bg = esc(&item.bg_tone),
         surface = esc(&item.surface_tone),
         accent = esc(&item.accent),
@@ -787,12 +1062,13 @@ pub fn render_detail(
         likes = item.likes,
     );
 
-    render_layout(&format!("{} | Vantyx", item.title), "library", "", explore_links, &body)
+    render_layout(&format!("{} | Vantyx", item.title), "library", "", explore_links, lang, false, &body)
 }
 
-pub fn render_not_found(total: usize, explore_links: &[String]) -> String {
+pub fn render_not_found(total: usize, explore_links: &[String], lang: &str) -> String {
     let body = format!(
-        r###"<main id="main" class="empty-state"><h1>Design not found.</h1><p>Explore all {total} verified prompts in the library.</p><a class="button white" href="/library">Back to library</a></main>"###
+        r###"<main id="main" class="empty-state"><h1>Design not found.</h1><p>Explore all {total} verified prompts in the library.</p><a class="button white" href="{}">Back to library</a></main>"###,
+        with_lang("/library", lang)
     );
-    render_layout("Not found | Vantyx", "library", "", explore_links, &body)
+    render_layout("Not found | Vantyx", "library", "", explore_links, lang, false, &body)
 }

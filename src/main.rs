@@ -8,10 +8,11 @@ use axum::{
     extract::{Path, Query, State},
     http::{header, StatusCode},
     response::{Html, IntoResponse, Response},
-    routing::get,
+    routing::{get, post},
     Json, Router,
 };
 use catalog::{CatalogQuery, CatalogStore};
+use serde::Deserialize;
 use serde_json::json;
 use std::net::SocketAddr;
 use std::sync::Arc;
@@ -24,7 +25,57 @@ struct AppState {
     store: Arc<CatalogStore>,
 }
 
+fn resolve_lang(q: &CatalogQuery) -> &'static str {
+    if q.lang.as_deref() == Some("pt") {
+        "pt"
+    } else {
+        "en"
+    }
+}
+
+fn sanitize_return_to(raw: Option<&str>) -> String {
+    match raw {
+        Some(s)
+            if s.len() <= 2000
+                && s.starts_with('/')
+                && !s.starts_with("//")
+                && !s.contains('\\')
+                && !s.chars().any(char::is_control) =>
+        {
+            s.to_string()
+        }
+        _ => "/library".to_string(),
+    }
+}
+
+fn valid_email(email: &str) -> bool {
+    let e = email.trim().to_lowercase();
+    if e.is_empty() || e.len() > 254 || e.contains("..") || e.contains(".@") || e.starts_with('.') {
+        return false;
+    }
+    let Some((local, domain)) = e.split_once('@') else {
+        return false;
+    };
+    !local.is_empty()
+        && local.len() <= 64
+        && domain.contains('.')
+        && !domain.starts_with('.')
+        && !domain.ends_with('.')
+        && !domain.contains('@')
+        && !e.chars().any(char::is_whitespace)
+}
+
+#[derive(Debug, Deserialize)]
+struct ContactPayload {
+    name: String,
+    email: String,
+    topic: String,
+    message: String,
+}
+
 async fn home_handler(State(state): State<AppState>, Query(query): Query<CatalogQuery>) -> Response {
+    let lang = resolve_lang(&query);
+    let rocks_hero = query.hero.as_deref() == Some("rocks");
     let page_data = state.store.query(&query, true);
     let mosaic_urls: Vec<String> = state
         .store
@@ -38,6 +89,8 @@ async fn home_handler(State(state): State<AppState>, Query(query): Query<Catalog
         &page_data,
         &state.store.explore_links(),
         &mosaic_urls,
+        lang,
+        rocks_hero,
     );
     Html(html).into_response()
 }
@@ -46,17 +99,53 @@ async fn library_handler(
     State(state): State<AppState>,
     Query(query): Query<CatalogQuery>,
 ) -> Response {
+    let lang = resolve_lang(&query);
     let page_data = state.store.query(&query, false);
     let html = views::render_library(
         &state.store.stats(),
         &page_data,
         &state.store.explore_links(),
+        lang,
     );
     Html(html).into_response()
 }
 
-async fn liked_handler(State(state): State<AppState>) -> Response {
-    let html = views::render_liked(&state.store.stats(), &state.store.explore_links());
+async fn liked_handler(State(state): State<AppState>, Query(query): Query<CatalogQuery>) -> Response {
+    let lang = resolve_lang(&query);
+    let html = views::render_liked(&state.store.stats(), &state.store.explore_links(), lang);
+    Html(html).into_response()
+}
+
+async fn pricing_handler(
+    State(state): State<AppState>,
+    Query(query): Query<CatalogQuery>,
+) -> Response {
+    let lang = resolve_lang(&query);
+    let html = views::render_pricing(&state.store.stats(), &state.store.explore_links(), lang);
+    Html(html).into_response()
+}
+
+async fn contact_handler(
+    State(state): State<AppState>,
+    Query(query): Query<CatalogQuery>,
+) -> Response {
+    let lang = resolve_lang(&query);
+    let html = views::render_contact(&state.store.explore_links(), lang);
+    Html(html).into_response()
+}
+
+async fn terms_handler(State(state): State<AppState>, Query(query): Query<CatalogQuery>) -> Response {
+    let lang = resolve_lang(&query);
+    let html = views::render_legal("terms", &state.store.explore_links(), lang);
+    Html(html).into_response()
+}
+
+async fn privacy_handler(
+    State(state): State<AppState>,
+    Query(query): Query<CatalogQuery>,
+) -> Response {
+    let lang = resolve_lang(&query);
+    let html = views::render_legal("privacy", &state.store.explore_links(), lang);
     Html(html).into_response()
 }
 
@@ -65,18 +154,15 @@ async fn detail_handler(
     Path(slug): Path<String>,
     Query(query): Query<CatalogQuery>,
 ) -> Response {
+    let lang = resolve_lang(&query);
     let Some(item) = state.store.get_by_slug(&slug) else {
-        let html = views::render_not_found(state.store.items.len(), &state.store.explore_links());
+        let html = views::render_not_found(state.store.items.len(), &state.store.explore_links(), lang);
         return (StatusCode::NOT_FOUND, Html(html)).into_response();
     };
     let related = state.store.related(item, 10);
-    let return_to = query
-        .q
-        .as_deref()
-        .filter(|s| s.starts_with('/') && !s.starts_with("//"))
-        .unwrap_or("/library");
+    let return_to = sanitize_return_to(query.from.as_deref());
 
-    let html = views::render_detail(item, &related, &state.store.explore_links(), return_to);
+    let html = views::render_detail(item, &related, &state.store.explore_links(), &return_to, lang);
     Html(html).into_response()
 }
 
@@ -123,6 +209,58 @@ async fn api_download(State(state): State<AppState>, Path(slug): Path<String>) -
         .into_response()
 }
 
+async fn api_contact(Json(payload): Json<ContactPayload>) -> Response {
+    let name = payload.name.trim();
+    let email = payload.email.trim();
+    let topic = payload.topic.trim();
+    let message = payload.message.trim();
+    let allowed_topics = [
+        "account",
+        "billing",
+        "library",
+        "technical",
+        "partnership",
+        "feedback",
+        "other",
+    ];
+
+    if name.is_empty() || name.chars().count() > 100 {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "ok": false, "field": "name", "error": "Please enter a name (1–100 chars)." })),
+        )
+            .into_response();
+    }
+    if !valid_email(email) {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "ok": false, "field": "email", "error": "Please enter a valid email address." })),
+        )
+            .into_response();
+    }
+    if !allowed_topics.contains(&topic) {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "ok": false, "field": "topic", "error": "Please select a valid topic." })),
+        )
+            .into_response();
+    }
+    if message.is_empty() || message.chars().count() > 4000 {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "ok": false, "field": "message", "error": "Please enter a message (1–4000 chars)." })),
+        )
+            .into_response();
+    }
+
+    Json(json!({
+        "ok": true,
+        "topic": topic,
+        "message": "Message validated and received locally. Thank you for reaching out!"
+    }))
+    .into_response()
+}
+
 async fn styles_handler() -> Response {
     (
         [
@@ -155,7 +293,7 @@ async fn health_handler(State(state): State<AppState>) -> Response {
         "name": state.store.name,
         "version": state.store.version,
         "items": stats.total,
-        "verifiedPrompts": stats.verified,
+        "verifiedPrompts": state.store.all_verified_count(),
         "mcpSupported": true,
     }))
     .into_response()
@@ -167,10 +305,15 @@ fn build_app(store: Arc<CatalogStore>) -> Router {
         .route("/", get(home_handler))
         .route("/library", get(library_handler))
         .route("/liked", get(liked_handler))
+        .route("/pricing", get(pricing_handler))
+        .route("/contact", get(contact_handler))
+        .route("/terms", get(terms_handler))
+        .route("/privacy", get(privacy_handler))
         .route("/templates/:slug", get(detail_handler))
         .route("/api/catalog", get(api_catalog))
         .route("/api/items/:slug/prompt", get(api_prompt))
         .route("/api/items/:slug/download", get(api_download))
+        .route("/api/contact", post(api_contact))
         .route("/static/styles.css", get(styles_handler))
         .route("/static/app.js", get(script_handler))
         .route("/health", get(health_handler))
@@ -233,9 +376,17 @@ mod route_tests {
 
         for path in [
             "/",
+            "/?hero=rocks",
+            "/?lang=pt",
             "/library",
+            "/library?lang=pt&type=Component",
             "/liked",
+            "/pricing",
+            "/contact",
+            "/terms",
+            "/privacy",
             "/templates/midway-mall",
+            "/templates/midway-mall?from=%2Flibrary%3Faccess%3DPremium",
             "/templates/liquid-button",
             "/api/catalog?page=1",
             "/api/items/midway-mall/prompt",
@@ -290,5 +441,40 @@ mod route_tests {
             .to_str()
             .unwrap();
         assert!(disp.contains("drone-ax-724-prompt.txt"));
+    }
+
+    #[tokio::test]
+    async fn contact_api_validates_payload() {
+        let app = test_app();
+        let bad = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/contact")
+                    .header(header::CONTENT_TYPE, "application/json")
+                    .body(Body::from(
+                        r#"{"name":"","email":"bad","topic":"library","message":"hi"}"#,
+                    ))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(bad.status(), StatusCode::BAD_REQUEST);
+
+        let ok = app
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/contact")
+                    .header(header::CONTENT_TYPE, "application/json")
+                    .body(Body::from(
+                        r#"{"name":"Alex","email":"alex@example.com","topic":"feedback","message":"Love this library!"}"#,
+                    ))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(ok.status(), StatusCode::OK);
     }
 }
