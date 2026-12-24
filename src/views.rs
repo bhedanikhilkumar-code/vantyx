@@ -179,7 +179,7 @@ fn render_layout(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=2" />
+  <link rel="stylesheet" href="/static/styles.css?v=3" />
 </head>
 <body>
   <a class="skip-link" href="#main">{skip}</a>
@@ -331,7 +331,7 @@ fn render_layout(
     </div>
   </footer>
 
-  <script src="/static/app.js?v=2" defer></script>
+  <script src="/static/app.js?v=3" defer></script>
 </body>
 </html>"###,
         skip = say(lang, "Skip to content", "Pular para o conteúdo"),
@@ -672,6 +672,7 @@ pub fn render_home(
   <section id="library" class="library-section" aria-label="Prompt library">
     {toolbar}
     <div class="catalog-grid" id="catalog-grid">{grid}</div>
+    <div class="empty-state" id="catalog-empty"{home_empty_hidden}><h2>No designs found.</h2><p>Try another search or clear your filters.</p><button type="button" class="button white" data-empty-clear>Clear all</button></div>
     {more}
   </section>
 
@@ -775,6 +776,7 @@ pub fn render_home(
   </section>
 </main>"###,
         hero_cls = if rocks_hero { "hero rocks-hero" } else { "hero" },
+        home_empty_hidden = if page_data.total == 0 { "" } else { " hidden" },
         hero_h1 = say(lang, "Great websites start<br/>with a great prompt.", "Grandes sites começam<br/>com um grande prompt."),
         hero_p = say(lang, &format!("{} verified website template and UI component prompts.<br/>100% open-source Rust. Zero sign-in. Zero paywall.", stats.total), &format!("{} prompts verificados de sites e componentes.<br/>100% Rust open-source. Zero login. Zero paywall.", stats.total)),
         cta_lib = say(lang, "Explore the library", "Explorar a biblioteca"),
@@ -912,8 +914,8 @@ pub fn render_pricing(stats: &CatalogStats, explore_links: &[String], lang: &str
           <tr><td>UI components</td><td>✓ Included</td><td>✓ Included</td><td>✓ All {components}</td></tr>
           <tr><td>Verified 8-section prompts</td><td>✓ 100/100</td><td>✓ 100/100</td><td>✓ {verified}/{total}</td></tr>
           <tr><td>Daily copy limit</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
-          <tr><td>Download `.txt` spec</td><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><td>Built-in MCP server (`--mcp`)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Download <code>.txt</code> spec</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Built-in MCP server (<code>--mcp</code>)</td><td>✓</td><td>✓</td><td>✓</td></tr>
           <tr><td>Account / sign-in required</td><td>No</td><td>No</td><td>No</td></tr>
           <tr><td>License</td><td>MIT</td><td>MIT</td><td>MIT</td></tr>
         </tbody>
@@ -1127,7 +1129,7 @@ pub fn render_detail(
 
       <button type="button" class="text-link like-design" data-like-btn data-like-variant="detail" data-item-id="{item_id}" data-base-likes="{likes}" aria-pressed="false">
         {HEART_SVG_16}
-        <span>Like design (<span data-like-count>{likes}</span>)</span>
+        <span><span data-like-label>{lbl_like}</span> (<span data-like-count>{likes}</span>)</span>
       </button>
       <p class="favorite-feedback" id="favorite-feedback" role="status" aria-live="polite"></p>
 
@@ -1153,6 +1155,7 @@ pub fn render_detail(
         lbl_lib = say(lang, "Library", "Biblioteca"),
         lbl_copy = say(lang, "Copy full prompt", "Copiar prompt"),
         lbl_dl = say(lang, "Download .txt", "Baixar .txt"),
+        lbl_like = say(lang, "Like design", "Curtir design"),
         lbl_workflow = say(lang, "Your AI workflow", "Seu fluxo com IA"),
         bg = esc(&item.bg_tone),
         surface = esc(&item.surface_tone),

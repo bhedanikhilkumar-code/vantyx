@@ -69,8 +69,27 @@ pub const APP_JS: &str = r####"(() => {
       btn.setAttribute("aria-pressed", String(on));
       const countEl = btn.querySelector("[data-like-count]");
       if (countEl) countEl.textContent = String(base + (on ? 1 : 0));
+      const lblEl = btn.querySelector("[data-like-label]");
+      if (lblEl) {
+        lblEl.textContent = on
+          ? say("Liked", "Curtido")
+          : say("Like design", "Curtir design");
+      }
     });
   }
+
+  // Keep active query parameters & hash when switching EN/PT language
+  function syncLangLinks() {
+    document.querySelectorAll('a[href="?lang=pt"], a[href="?lang=en"]').forEach((a) => {
+      const target = a.getAttribute("href") === "?lang=pt" ? "pt" : "en";
+      const p = new URLSearchParams(location.search);
+      if (target === "pt") p.set("lang", "pt");
+      else p.delete("lang");
+      const qs = p.toString();
+      a.setAttribute("href", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    });
+  }
+  syncLangLinks();
 
   document.addEventListener("click", (e) => {
     const rememberLink = e.target.closest("[data-remember-card]");
@@ -684,6 +703,7 @@ pub const APP_JS: &str = r####"(() => {
 
         grid.innerHTML = data.items.map((it, i) => renderCardHtml(it, i, nextUrl)).join("");
         syncToolbarUI(data.category_list);
+        syncLangLinks();
         syncLikesUI();
         observeVideos(grid);
         measureHeaderBounds();
@@ -729,13 +749,17 @@ pub const APP_JS: &str = r####"(() => {
 
     window.addEventListener("popstate", () => {
       clearTimeout(debounceTimer);
+      closeAllComboboxes();
+      setOverflowOpen(false);
       state = parseCatalogState(location.search);
+      syncLangLinks();
       refreshCatalog("none");
       restoreReturnScroll();
     });
 
     toolbar.addEventListener("submit", (e) => {
       e.preventDefault();
+      clearTimeout(debounceTimer);
       const submitter = e.submitter;
       if (submitter?.name === "type") state.type = submitter.value;
       if (submitter?.name === "category") state.category = submitter.value;
@@ -744,12 +768,28 @@ pub const APP_JS: &str = r####"(() => {
       refreshCatalog("push");
     });
 
-    document.getElementById("clear-filters-btn")?.addEventListener("click", (e) => {
+    document.querySelector("[data-live-search-form]")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      clearTimeout(debounceTimer);
+      state.q = normalizeQuery(libSearchInput?.value || "");
+      state.page = 1;
+      closeAllComboboxes();
+      refreshCatalog("push");
+    });
+
+    const clearAllFilters = (e) => {
+      e?.preventDefault();
+      clearTimeout(debounceTimer);
       state = { q: "", type: "All", category: "All designs", access: "All", sort: "Featured", page: 1 };
+      if (libSearchInput) libSearchInput.value = "";
+      if (navSearch) navSearch.value = "";
       closeAllComboboxes();
       setOverflowOpen(false);
       refreshCatalog("push");
+    };
+    document.getElementById("clear-filters-btn")?.addEventListener("click", clearAllFilters);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-empty-clear]")) clearAllFilters(e);
     });
 
     window.__vantyxCloseComboboxes = closeAllComboboxes;
@@ -922,11 +962,33 @@ pub const APP_JS: &str = r####"(() => {
 
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileNav = document.getElementById("mobile-navigation");
+  const positionMobileNav = () => {
+    if (!mobileNav || mobileNav.hidden || !header) return;
+    const bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    mobileNav.style.top = `${bottom + 8}px`;
+  };
   mobileMenuBtn?.addEventListener("click", (e) => {
     e.stopPropagation();
     const open = mobileNav.hidden;
     mobileNav.hidden = !open;
     mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      window.__vantyxCloseComboboxes?.();
+      setOverflowOpen(false);
+      positionMobileNav();
+    }
+  });
+  window.addEventListener("scroll", positionMobileNav, { passive: true });
+  window.addEventListener("resize", () => {
+    positionMobileNav();
+    if (overflowMenu && !overflowMenu.hidden) {
+      overflowMenu.style.transform = "";
+      const mr = overflowMenu.getBoundingClientRect();
+      let mdx = 0;
+      if (mr.left < 12) mdx = 12 - mr.left;
+      else if (mr.right > window.innerWidth - 12) mdx = (window.innerWidth - 12) - mr.right;
+      if (mdx !== 0) overflowMenu.style.transform = `translateX(${mdx.toFixed(1)}px)`;
+    }
   });
 
   document.addEventListener("keydown", (e) => {
@@ -1110,7 +1172,10 @@ pub const APP_JS: &str = r####"(() => {
   copyLinkBtn?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(location.href);
+      const orig = copyLinkBtn.innerHTML;
+      copyLinkBtn.textContent = say("Copied!", "Copiado!");
       if (copyStatus) copyStatus.textContent = say("Direct link copied!", "Link direto copiado!");
+      setTimeout(() => (copyLinkBtn.innerHTML = orig), 2000);
     } catch {
       if (copyStatus) copyStatus.textContent = say("Could not copy link.", "Não foi possível copiar o link.");
     }
