@@ -933,7 +933,7 @@ pub const APP_JS: &str = r####"(() => {
     }
   });
 
-  // Interactive pointer parallax on chrome cubes
+  // Interactive pointer parallax on true 3D isometric chrome cubes
   const heroEl = document.getElementById("hero");
   const cubes = Array.from(document.querySelectorAll("#chrome-stage .css-cube"));
   if (heroEl && cubes.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -943,8 +943,11 @@ pub const APP_JS: &str = r####"(() => {
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
       cubes.forEach((cube, i) => {
-        const depth = ((i % 4) + 1) * 9;
-        cube.style.transform = `translate(calc(-50% + ${(-nx * depth).toFixed(1)}px), calc(-50% + ${(-ny * depth).toFixed(1)}px)) rotate(${((i * 19) % 45) - 20}deg)`;
+        const depth = ((i % 4) + 1) * 10;
+        const rx = 24 - ny * (10 + (i % 3) * 4);
+        const ry = -34 + nx * (14 + (i % 3) * 4);
+        const rz = 12 + (i % 5) * 3 - 6;
+        cube.style.transform = `translate3d(${(-nx * depth).toFixed(1)}px, ${(-ny * depth).toFixed(1)}px, 0) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotate(${rz.toFixed(1)}deg)`;
       });
     });
   }
@@ -1038,11 +1041,13 @@ pub const APP_JS: &str = r####"(() => {
   // Closing CTA ambient motion toggle
   const motionToggle = document.getElementById("closing-motion-toggle");
   const mosaic = document.getElementById("closing-mosaic");
+  const pauseSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>`;
+  const playSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
   motionToggle?.addEventListener("click", () => {
     const paused = mosaic?.classList.toggle("is-paused") || false;
     motionToggle.setAttribute("aria-pressed", String(paused));
     motionToggle.setAttribute("aria-label", paused ? "Play background motion" : "Pause background motion");
-    motionToggle.textContent = paused ? "▶" : "❚❚";
+    motionToggle.innerHTML = paused ? playSvg : pauseSvg;
   });
 
   // Wordmark spotlight tracking

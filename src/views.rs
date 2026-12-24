@@ -40,6 +40,13 @@ const HEART_SVG_16: &str = r###"<svg width="16" height="16" viewBox="0 0 24 24" 
 const CROWN_SVG: &str = r###"<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3L21.18 5.5a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3Z"/><path d="M5 21h14"/></svg>"###;
 const PLUS_SVG: &str = r###"<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>"###;
 const LINK_SVG: &str = r###"<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>"###;
+const SPARKLE_SEP_SVG: &str = r###"<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="promo-sep"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg>"###;
+const CHECK_14_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>"###;
+const LAYERS_24_SVG: &str = r###"<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>"###;
+const COPY_24_SVG: &str = r###"<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>"###;
+const CODE_XML_24_SVG: &str = r###"<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>"###;
+const MONITOR_24_SVG: &str = r###"<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>"###;
+const PAUSE_SVG: &str = r###"<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>"###;
 const LAYERS_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12.8 2.2-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8Z"/><path d="M2 12a1 1 0 0 0 .6.9l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .6.9l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9A1 1 0 0 0 22 17"/></svg>"###;
 const GLOBE_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>"###;
 const PUZZLE_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19.4 14.9c.7-1.1 1.6-.9 1.6-2.9s-.9-1.8-1.6-2.9a2 2 0 0 1 0-2.6l-1.9-1.9a2 2 0 0 1-2.6 0c-1.1-.7-.9-1.6-2.9-1.6s-1.8.9-2.9 1.6a2 2 0 0 1-2.6 0L4.6 6.5a2 2 0 0 1 0 2.6C3.9 10.2 3 10 3 12s.9 1.8 1.6 2.9a2 2 0 0 1 0 2.6l1.9 1.9a2 2 0 0 1 2.6 0c1.1.7.9 1.6 2.9 1.6s1.8-.9 2.9-1.6a2 2 0 0 1 2.6 0l1.9-1.9a2 2 0 0 1 0-2.6Z"/></svg>"###;
@@ -96,13 +103,17 @@ fn brand_lockup() -> String {
 }
 
 fn render_marquee(lang: &str) -> String {
-    let items = if lang == "pt" {
-        "<span><b>100% Gratuito</b> · 85 prompts verificados</span><span>Servidor MCP integrado (<code>vantyx --mcp</code>)</span><span>Zero login · Zero paywall</span><span>Código aberto MIT em Rust</span>"
+    let group = if lang == "pt" {
+        format!(
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Gratuito · 85 prompts verificados</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Servidor MCP integrado (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero login · Zero paywall</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Código aberto MIT em Rust</span>{SPARKLE_SEP_SVG}</div>"###
+        )
     } else {
-        "<span><b>100% Free &amp; Open-Source</b> · 85 verified prompts</span><span>Built-in MCP server (<code>vantyx --mcp</code>)</span><span>Zero sign-in · Zero paywall</span><span>MIT Licensed · Pure Rust</span>"
+        format!(
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 85 verified prompts</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · Zero paywall</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">MIT Licensed · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
+        )
     };
     format!(
-        r###"<div class="announcement-bar" id="announcement-bar" role="region" aria-label="Announcement"><div class="announcement-track">{items}{items}{items}</div><button type="button" class="announcement-close" id="announcement-close" aria-label="Dismiss banner">×</button></div>"###
+        r###"<div class="announcement-bar promo-banner" id="announcement-bar" role="region" aria-label="Announcement"><div class="promo-banner-viewport"><div class="announcement-track promo-banner-track">{group}{group}{group}{group}</div></div><button type="button" class="announcement-close" id="announcement-close" aria-label="Dismiss banner">×</button></div>"###
     )
 }
 
@@ -252,6 +263,7 @@ fn render_layout(
   <div class="wordmark-stage" id="wordmark-stage" aria-hidden="true">
     <span class="wordmark-text wordmark-base">VANTYX</span>
     <span class="wordmark-text wordmark-shine">VANTYX</span>
+    <span class="wordmark-text wordmark-outline">VANTYX</span>
   </div>
 
   {line}
@@ -617,12 +629,20 @@ pub fn render_home(
     let hero_stage = if rocks_hero {
         r###"<div class="rocks-stage" aria-hidden="true"><canvas id="rocks-canvas"></canvas></div>"###
     } else {
-        r###"<div class="chrome-stage" id="chrome-stage" aria-hidden="true">
-      <span class="css-cube cube-0"></span><span class="css-cube cube-1"></span><span class="css-cube cube-2"></span>
-      <span class="css-cube cube-3"></span><span class="css-cube cube-4"></span><span class="css-cube cube-5"></span>
-      <span class="css-cube cube-6"></span><span class="css-cube cube-7"></span><span class="css-cube cube-8"></span>
-      <span class="css-cube cube-9"></span><span class="css-cube cube-10"></span><span class="css-cube cube-11"></span>
-    </div>"###
+        r###"<div class="chrome-stage" id="chrome-stage" aria-hidden="true"><div class="chrome-fallback">
+      <span class="css-cube cube-0"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-1"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-2"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-3"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-4"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-5"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-6"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-7"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-8"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-9"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-10"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="css-cube cube-11"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div></div>"###
     };
     let rocks_toggle = if rocks_hero {
         format!(r###"<a class="rocks-exit" href="{}">{}</a>"###, with_lang("/", lang), say(lang, "Back to original", "Voltar ao original"))
@@ -717,10 +737,10 @@ pub fn render_home(
       <h2>{how_h2}</h2>
     </div>
     <div class="process-list">
-      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">01</span></div><h3>Find your starting point</h3><p>Browse full website directions or isolated interactive components by category, type, and tier.</p><ul><li>Filter with live cross-counts</li><li>Preview desktop &amp; mobile</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
-      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">02</span></div><h3>Get the full prompt</h3><p>Every entry ships with an 8-section verified prompt: layout, hex palette, typography, motion, and acceptance checks.</p><ul><li>One-click copy to clipboard</li><li>Download clean .txt spec</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
-      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">03</span></div><h3>Bring it to your AI</h3><p>Paste directly into Claude, Cursor, Codex, Lovable, Bolt, or v0 — or connect via built-in MCP.</p><ul><li>Structured 8-part instructions</li><li>Built-in self-test checklist</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
-      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">04</span></div><h3>Make it yours</h3><p>Swap copy, imagery, brand colors, and interactive polish before shipping to production.</p><ul><li>Your brand, your content</li><li>Zero vendor lock-in</li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
+      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">{LAYERS_24_SVG}</span></div><h3>Find your starting point</h3><p>Browse full website directions or isolated interactive components by category, type, and tier.</p><ul><li>{CHECK_14_SVG}<span>Filter with live cross-counts</span></li><li>{CHECK_14_SVG}<span>Preview desktop &amp; mobile</span></li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
+      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">{COPY_24_SVG}</span></div><h3>Get the full prompt</h3><p>Every entry ships with an 8-section verified prompt: layout, hex palette, typography, motion, and acceptance checks.</p><ul><li>{CHECK_14_SVG}<span>One-click copy to clipboard</span></li><li>{CHECK_14_SVG}<span>Download clean .txt spec</span></li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
+      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">{CODE_XML_24_SVG}</span></div><h3>Bring it to your AI</h3><p>Paste directly into Claude, Cursor, Codex, Lovable, Bolt, or v0 — or connect via built-in MCP.</p><ul><li>{CHECK_14_SVG}<span>Structured 8-part instructions</span></li><li>{CHECK_14_SVG}<span>Built-in self-test checklist</span></li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
+      <article class="highlight-card-group"><div class="highlight-card"><div class="highlight-card-atmosphere"><div class="highlight-card-wash"></div><div class="highlight-card-orb highlight-card-orb-primary"></div><div class="highlight-card-orb highlight-card-orb-secondary"></div></div><div class="highlight-card-content"><div class="highlight-card-icon"><span class="highlight-card-icon-ring"></span><span class="highlight-card-icon-ring highlight-card-icon-ring-delayed"></span><span class="highlight-card-icon-core">{MONITOR_24_SVG}</span></div><h3>Make it yours</h3><p>Swap copy, imagery, brand colors, and interactive polish before shipping to production.</p><ul><li>{CHECK_14_SVG}<span>Your brand, your content</span></li><li>{CHECK_14_SVG}<span>Zero vendor lock-in</span></li></ul><div class="highlight-card-divider"></div><div class="highlight-card-dots"><span></span><span></span><span></span></div></div></div></article>
     </div>
   </section>
 
@@ -751,7 +771,7 @@ pub fn render_home(
         <a class="button secondary" href="{liked_href}">{cta_liked}</a>
       </div>
     </div>
-    <button type="button" class="closing-video-toggle" id="closing-motion-toggle" aria-label="Pause background motion" aria-pressed="false">❚❚</button>
+    <button type="button" class="closing-video-toggle" id="closing-motion-toggle" aria-label="Pause background motion" aria-pressed="false">{PAUSE_SVG}</button>
   </section>
 </main>"###,
         hero_cls = if rocks_hero { "hero rocks-hero" } else { "hero" },
