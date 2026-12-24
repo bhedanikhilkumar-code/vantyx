@@ -40,6 +40,50 @@ const HEART_SVG_16: &str = r###"<svg width="16" height="16" viewBox="0 0 24 24" 
 const CROWN_SVG: &str = r###"<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3L21.18 5.5a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3Z"/><path d="M5 21h14"/></svg>"###;
 const PLUS_SVG: &str = r###"<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>"###;
 const LINK_SVG: &str = r###"<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>"###;
+const LAYERS_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12.8 2.2-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8Z"/><path d="M2 12a1 1 0 0 0 .6.9l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .6.9l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9A1 1 0 0 0 22 17"/></svg>"###;
+const GLOBE_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>"###;
+const PUZZLE_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19.4 14.9c.7-1.1 1.6-.9 1.6-2.9s-.9-1.8-1.6-2.9a2 2 0 0 1 0-2.6l-1.9-1.9a2 2 0 0 1-2.6 0c-1.1-.7-.9-1.6-2.9-1.6s-1.8.9-2.9 1.6a2 2 0 0 1-2.6 0L4.6 6.5a2 2 0 0 1 0 2.6C3.9 10.2 3 10 3 12s.9 1.8 1.6 2.9a2 2 0 0 1 0 2.6l1.9 1.9a2 2 0 0 1 2.6 0c1.1.7.9 1.6 2.9 1.6s1.8-.9 2.9-1.6a2 2 0 0 1 2.6 0l1.9-1.9a2 2 0 0 1 0-2.6Z"/></svg>"###;
+const CHEVRON_SVG: &str = r###"<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>"###;
+const CLEAR_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>"###;
+const STAR_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg>"###;
+const CLOCK_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>"###;
+const FLAME_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>"###;
+const SLIDERS_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/></svg>"###;
+const GIFT_SVG: &str = r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>"###;
+
+fn category_icon_svg(name: &str) -> &'static str {
+    match name.trim().to_lowercase().as_str() {
+        "all designs" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>"###,
+        "saas" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>"###,
+        "portfolio" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>"###,
+        "creative" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.3a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8Z"/></svg>"###,
+        "agency" | "hospitality" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/></svg>"###,
+        "e-commerce" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>"###,
+        "technology" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>"###,
+        "3d" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>"###,
+        "buttons" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 9 11 4.5-4.3 1-1 4.3Z"/></svg>"###,
+        "navigation" => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>"###,
+        _ => r###"<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4Z"/></svg>"###,
+    }
+}
+
+fn tool_strip_html(variant: &str) -> String {
+    let cls = if variant == "stack" {
+        "tool-strip hero-tools"
+    } else {
+        "tool-strip"
+    };
+    format!(
+        r###"<div class="{cls}" aria-label="AI workflow tools">
+  <span class="tool-icon" tabindex="0" style="color:#d97757" aria-label="Claude"><span class="tool-tooltip" role="tooltip">Claude</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+  <span class="tool-icon" tabindex="0" style="color:#f2f2f2" aria-label="Cursor"><span class="tool-tooltip" role="tooltip">Cursor</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.4v9.2L12 21.5 3.5 16.6V7.4L12 2.5Zm0 0v9.5m0 0 8.5-4.6M12 12 3.5 7.4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/></svg></span>
+  <span class="tool-icon" tabindex="0" style="color:#7dd3fc" aria-label="Codex"><span class="tool-tooltip" role="tooltip">Codex</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+  <span class="tool-icon" tabindex="0" style="color:#f472b6" aria-label="Lovable"><span class="tool-tooltip" role="tooltip">Lovable</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-7-10a4.2 4.2 0 0 1 7-3.1A4.2 4.2 0 0 1 19 10.5c0 5.6-7 10-7 10Z" fill="currentColor"/></svg></span>
+  <span class="tool-icon" tabindex="0" style="color:#9bff59" aria-label="Bolt"><span class="tool-tooltip" role="tooltip">Bolt</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z" fill="currentColor"/></svg></span>
+  <span class="tool-icon" tabindex="0" style="color:#e5e5e5" aria-label="v0"><span class="tool-tooltip" role="tooltip">v0</span><svg width="18" height="18" viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">v0</text></svg></span>
+</div>"###
+    )
+}
 
 fn section_line() -> &'static str {
     r###"<div class="section-line" aria-hidden="true"><span class="divider-highlight"></span><span class="divider-light"></span></div>"###
@@ -91,6 +135,12 @@ fn render_layout(
             esc(cat)
         );
     }
+    let _ = write!(
+        explore_html,
+        r###"<li><a href="{}">{}</a></li>"###,
+        with_lang("/library?access=All", lang),
+        say(lang, "View all", "Ver todas")
+    );
 
     let lockup = brand_lockup();
     let title_e = esc(page_title);
@@ -127,11 +177,11 @@ fn render_layout(
   <header class="{header_cls}" id="site-header">
     <a class="brand" id="site-brand" href="{home_href}" aria-label="Vantyx Home">{lockup}</a>
 
-    <nav class="nav-pill" aria-label="{nav_aria}">
-      <a href="{lib_href}" class="{lib_cls}">{lbl_lib}</a>
-      <a href="{how_href}">{lbl_how}</a>
-      <a href="{price_href}" class="{price_cls}">{lbl_price}</a>
-      <a href="{contact_href}" class="{contact_cls}">{lbl_contact}</a>
+    <nav class="nav-pill" id="main-nav" aria-label="{nav_aria}">
+      <a href="{lib_href}" data-nav="library" class="{lib_cls}">{lbl_lib}</a>
+      <a href="{how_href}" data-nav="how-it-works">{lbl_how}</a>
+      <a href="{price_href}" data-nav="pricing" class="{price_cls}">{lbl_price}</a>
+      <a href="{contact_href}" data-nav="contact" class="{contact_cls}">{lbl_contact}</a>
     </nav>
 
     <div class="header-actions">
@@ -184,6 +234,19 @@ fn render_layout(
     </form>
   </dialog>
 
+  <dialog id="privacy-dialog" class="notice-dialog privacy-dialog" aria-labelledby="privacy-dialog-title" closedby="any">
+    <button type="button" class="icon-button close-dialog" id="privacy-dialog-close" aria-label="Close privacy choices">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h2 id="privacy-dialog-title">{priv_title}</h2>
+    <p class="privacy-desc">{priv_desc}</p>
+    <div class="privacy-actions">
+      <button type="button" class="button white full" id="privacy-clear-likes">{priv_clear_likes}</button>
+      <button type="button" class="button secondary full" id="privacy-reset-banner">{priv_reset_banner}</button>
+    </div>
+    <p class="detail-status" id="privacy-status" role="status" aria-live="polite"></p>
+  </dialog>
+
   {body_html}
 
   <div class="wordmark-stage" id="wordmark-stage" aria-hidden="true">
@@ -198,6 +261,20 @@ fn render_layout(
       <div class="footer-intro">
         <a href="{home_href}" aria-label="Vantyx">{lockup}</a>
         <p>{foot_desc}</p>
+        <div class="social-links" aria-label="Project links">
+          <a href="https://github.com/bhedanikhilkumar-code/vantyx" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+          <a href="/health" aria-label="API health">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </a>
+          <a href="/pricing#single-prompt" aria-label="MCP Server info">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>
+          </a>
+          <a href="/terms" aria-label="MIT License">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="footer-link-columns">
@@ -221,11 +298,11 @@ fn render_layout(
           <h3>{foot_links}</h3>
           <ul>
             <li><a href="{how_href}">{lbl_how}</a></li>
+            <li><a href="{faq_href}">{foot_faq}</a></li>
             <li><a href="{price_cmp_href}">{foot_compare}</a></li>
+            <li><a href="{single_href}">{foot_single}</a></li>
             <li><a href="{contact_href}">{lbl_contact}</a></li>
-            <li><a href="{liked_href}">{lbl_liked}</a></li>
             <li><a href="/?hero=rocks">{foot_rocks}</a></li>
-            <li><a href="/health">API health</a></li>
           </ul>
         </div>
       </div>
@@ -236,6 +313,7 @@ fn render_layout(
       <div class="footer-legal">
         <a href="{terms_href}">{foot_terms}</a>
         <a href="{privacy_href}">{foot_privacy}</a>
+        <button type="button" class="footer-privacy" id="privacy-open-btn">{foot_priv_choices}</button>
         <a href="{next_lang_href}">{next_lang_label}</a>
       </div>
     </div>
@@ -249,8 +327,10 @@ fn render_layout(
         nav_aria = say(lang, "Main navigation", "Navegação principal"),
         lib_href = with_lang("/library", lang),
         how_href = format!("{}#how-it-works", with_lang("/", lang)),
+        faq_href = format!("{}#faq", with_lang("/", lang)),
         price_href = with_lang("/pricing", lang),
         price_cmp_href = format!("{}#compare", with_lang("/pricing", lang)),
+        single_href = format!("{}#single-prompt", with_lang("/pricing", lang)),
         contact_href = with_lang("/contact", lang),
         liked_href = with_lang("/liked", lang),
         terms_href = with_lang("/terms", lang),
@@ -270,6 +350,10 @@ fn render_layout(
         dialog_title = say(lang, "Find your next prompt.", "Encontre seu próximo prompt."),
         dialog_ph = say(lang, "Search templates and components", "Buscar templates e componentes"),
         dialog_btn = say(lang, "Search library", "Buscar na biblioteca"),
+        priv_title = say(lang, "Your privacy choices", "Preferências de privacidade"),
+        priv_desc = say(lang, "Vantyx uses zero analytics, cookies, or third-party trackers. Only your liked designs and dismissed banner are stored locally in your browser.", "O Vantyx não usa cookies, analytics nem rastreadores. Apenas seus designs curtidos ficam salvos localmente."),
+        priv_clear_likes = say(lang, "Clear saved liked designs", "Limpar designs curtidos"),
+        priv_reset_banner = say(lang, "Restore announcement banner", "Mostrar banner novamente"),
         foot_desc = say(lang, "Website templates and components.<br/>Verified prompts for your AI workflow.<br/>100% open-source Rust · Zero sign-in.", "Templates e componentes de sites.<br/>Prompts verificados para seu fluxo com IA.<br/>100% Rust open-source · Zero login."),
         foot_all = say(lang, "All prompts", "Todos os prompts"),
         foot_web = say(lang, "Websites", "Sites"),
@@ -278,10 +362,13 @@ fn render_layout(
         foot_prem = say(lang, "Premium tier", "Premium"),
         foot_exp = say(lang, "Explore", "Explorar"),
         foot_links = say(lang, "Useful links", "Links úteis"),
+        foot_faq = say(lang, "Questions &amp; answers", "Perguntas e respostas"),
         foot_compare = say(lang, "Compare access", "Comparar acesso"),
+        foot_single = say(lang, "Single prompts", "Prompts avulsos"),
         foot_rocks = say(lang, "Interactive rocks hero", "Hero interativo rocks"),
         foot_terms = say(lang, "Terms of use", "Termos de uso"),
         foot_privacy = say(lang, "Privacy policy", "Política de privacidade"),
+        foot_priv_choices = say(lang, "Privacy choices", "Preferências de privacidade"),
     )
 }
 
@@ -312,11 +399,7 @@ fn render_card(item: &CatalogItem, idx: usize, from_url: &str, lang: &str) -> St
         ),
         None => String::new(),
     };
-    let new_badge = if item.is_new {
-        r###"<span class="card-new-badge">New</span>"###
-    } else {
-        ""
-    };
+    let new_badge = if item.is_new { r###"<span class="card-new-badge">New</span>"### } else { "" };
     let access_html = if item.is_premium() {
         format!(r###"<span class="access-badge premium">{CROWN_SVG}<span>Premium</span></span>"###)
     } else {
@@ -356,27 +439,42 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> Strin
     } else {
         format!(r###"<input type="hidden" name="q" value="{}" />"###, esc(&page_data.state.q))
     };
-    let lang_hidden = if lang == "pt" {
-        r###"<input type="hidden" name="lang" value="pt" />"###
-    } else {
-        ""
-    };
+    let lang_hidden = if lang == "pt" { r###"<input type="hidden" name="lang" value="pt" />"### } else { "" };
 
     let t = &page_data.state.item_type;
     let s = &page_data.state.sort;
     let a = &page_data.state.access;
 
+    let sort_icon = match s.as_str() { "Recent" => CLOCK_SVG, "Popular" => FLAME_SVG, _ => STAR_SVG };
+    let sort_label = match s.as_str() {
+        "Recent" => say(lang, "Recent", "Recentes"),
+        "Popular" => say(lang, "Popular", "Populares"),
+        _ => say(lang, "Featured", "Destaques"),
+    };
+    let acc_icon = match a.as_str() { "Free" => GIFT_SVG, "Premium" => CROWN_SVG, _ => SLIDERS_SVG };
+    let acc_label = match a.as_str() {
+        "Free" => say(lang, "Free", "Grátis"),
+        "Premium" => "Premium",
+        _ => say(lang, "All access", "Todos os acessos"),
+    };
+
     let mut cats_html = String::new();
+    let mut mobile_opts = String::new();
     for c in &page_data.category_list {
-        let lbl = if c.name == "All designs" {
-            say(lang, "All", "Todas")
-        } else {
-            &c.label
-        };
+        let lbl = if c.name == "All designs" { say(lang, "All", "Todas") } else { &c.label };
+        let icon = category_icon_svg(&c.name);
         let _ = write!(
             cats_html,
-            r###"<button type="submit" name="category" value="{}" data-filter-cat="{}" aria-pressed="{}"><span>{}</span><small class="category-count">{}</small></button>"###,
+            r###"<button type="submit" name="category" value="{}" data-filter-cat="{}" aria-pressed="{}">{icon}<span>{}</span><small class="category-count">{}</small></button>"###,
             esc(&c.name),
+            esc(&c.name),
+            c.selected,
+            esc(lbl),
+            c.count
+        );
+        let _ = write!(
+            mobile_opts,
+            r###"<button type="button" class="select-option" role="option" data-combo-value="{}" aria-selected="{}"><span class="select-option-icon">{icon}</span><span>{}</span><small class="category-count">{}</small></button>"###,
             esc(&c.name),
             c.selected,
             esc(lbl),
@@ -384,22 +482,32 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> Strin
         );
     }
 
+    let cur_cat_icon = category_icon_svg(&page_data.state.category);
+    let cur_cat_lbl = esc(if page_data.state.category == "All designs" {
+        say(lang, "All", "Todas")
+    } else {
+        &page_data.state.category
+    });
+
     format!(
         r###"<form class="catalog-toolbar" id="catalog-toolbar" action="{base_path}" method="get" data-base-path="{base_path}" data-live-catalog="true" data-home="{is_home}">
   {q_hidden}{lang_hidden}
   <div class="type-pills" role="group" aria-label="{aria_type}">
-    <button type="submit" name="type" value="All" data-filter-type="All" aria-pressed="{t_all}">{lbl_all}</button>
-    <button type="submit" name="type" value="Template" data-filter-type="Template" aria-pressed="{t_tpl}">{lbl_web}</button>
-    <button type="submit" name="type" value="Component" data-filter-type="Component" aria-pressed="{t_cmp}">{lbl_cmp}</button>
+    <button type="submit" name="type" value="All" data-filter-type="All" aria-pressed="{t_all}">{LAYERS_SVG}<span>{lbl_all}</span></button>
+    <button type="submit" name="type" value="Template" data-filter-type="Template" aria-pressed="{t_tpl}">{GLOBE_SVG}<span>{lbl_web}</span></button>
+    <button type="submit" name="type" value="Component" data-filter-type="Component" aria-pressed="{t_cmp}">{PUZZLE_SVG}<span>{lbl_cmp}</span></button>
   </div>
 
   <div class="toolbar-center">
-    <div class="select-wrap">
-      <select name="sort" class="pill-select" id="sort-select" aria-label="{aria_sort}">
-        <option value="Featured"{s_feat}>{lbl_feat}</option>
-        <option value="Recent"{s_rec}>{lbl_rec}</option>
-        <option value="Popular"{s_pop}>{lbl_pop}</option>
-      </select>
+    <div class="select-control" data-combobox="sort">
+      <button type="button" class="select-trigger" role="combobox" aria-label="{aria_sort}" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-listbox" id="sort-trigger">
+        <span data-combo-icon>{sort_icon}</span><span data-combo-label>{sort_label}</span>{CHEVRON_SVG}
+      </button>
+      <div class="select-popover" id="sort-listbox" role="listbox" aria-label="{aria_sort}" hidden>
+        <button type="button" class="select-option" role="option" data-combo-value="Featured" aria-selected="{s_feat}"><span class="select-option-icon">{STAR_SVG}</span><span>{lbl_feat}</span></button>
+        <button type="button" class="select-option" role="option" data-combo-value="Recent" aria-selected="{s_rec}"><span class="select-option-icon">{CLOCK_SVG}</span><span>{lbl_rec}</span></button>
+        <button type="button" class="select-option" role="option" data-combo-value="Popular" aria-selected="{s_pop}"><span class="select-option-icon">{FLAME_SVG}</span><span>{lbl_pop}</span></button>
+      </div>
     </div>
 
     <div class="category-zone" id="category-zone">
@@ -409,17 +517,27 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> Strin
         <div class="category-overflow-menu select-popover" id="category-overflow-menu" role="listbox" aria-label="{aria_more}" hidden></div>
       </div>
     </div>
+
+    <div class="select-control category-mobile" data-combobox="category">
+      <button type="button" class="select-trigger" role="combobox" aria-label="{aria_cat}" aria-haspopup="listbox" aria-expanded="false" aria-controls="mobile-cat-listbox" id="mobile-cat-trigger">
+        <span data-combo-icon>{cur_cat_icon}</span><span data-combo-label>{cur_cat_lbl}</span>{CHEVRON_SVG}
+      </button>
+      <div class="select-popover" id="mobile-cat-listbox" role="listbox" aria-label="{aria_cat}" hidden>{mobile_opts}</div>
+    </div>
   </div>
 
   <div class="access-actions">
-    <div class="select-wrap">
-      <select name="access" class="pill-select" id="access-select" aria-label="{aria_access}">
-        <option value="All"{a_all}>{lbl_acc_all}</option>
-        <option value="Free"{a_free}>{lbl_free}</option>
-        <option value="Premium"{a_prem}>Premium</option>
-      </select>
+    <div class="select-control" data-combobox="access">
+      <button type="button" class="select-trigger" role="combobox" aria-label="{aria_access}" aria-haspopup="listbox" aria-expanded="false" aria-controls="access-listbox" id="access-trigger">
+        <span data-combo-icon>{acc_icon}</span><span data-combo-label>{acc_label}</span>{CHEVRON_SVG}
+      </button>
+      <div class="select-popover" id="access-listbox" role="listbox" aria-label="{aria_access}" hidden>
+        <button type="button" class="select-option" role="option" data-combo-value="All" aria-selected="{a_all}"><span class="select-option-icon">{SLIDERS_SVG}</span><span>{lbl_acc_all}</span></button>
+        <button type="button" class="select-option" role="option" data-combo-value="Free" aria-selected="{a_free}"><span class="select-option-icon">{GIFT_SVG}</span><span>{lbl_free}</span></button>
+        <button type="button" class="select-option" role="option" data-combo-value="Premium" aria-selected="{a_prem}"><span class="select-option-icon">{CROWN_SVG}</span><span>Premium</span></button>
+      </div>
     </div>
-    <a class="clear-filters" id="clear-filters-btn" href="{clear_href}">{lbl_clear}</a>
+    <button type="button" class="clear-filters" id="clear-filters-btn">{CLEAR_SVG}<span>{lbl_clear}</span></button>
   </div>
 </form>
 <div id="catalog-summary" class="sr-only" role="status" aria-live="polite" aria-atomic="true">{loaded} items loaded, {total} matching.</div>
@@ -432,12 +550,12 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> Strin
         t_all = t == "All",
         t_tpl = t == "Template",
         t_cmp = t == "Component",
-        s_feat = if s == "Featured" { " selected" } else { "" },
-        s_rec = if s == "Recent" { " selected" } else { "" },
-        s_pop = if s == "Popular" { " selected" } else { "" },
-        a_all = if a == "All" { " selected" } else { "" },
-        a_free = if a == "Free" { " selected" } else { "" },
-        a_prem = if a == "Premium" { " selected" } else { "" },
+        s_feat = s == "Featured",
+        s_rec = s == "Recent",
+        s_pop = s == "Popular",
+        a_all = a == "All",
+        a_free = a == "Free",
+        a_prem = a == "Premium",
         aria_type = say(lang, "Resource type", "Tipo de recurso"),
         aria_sort = say(lang, "Sort by", "Ordenar por"),
         aria_cat = say(lang, "Categories", "Categorias"),
@@ -452,7 +570,6 @@ fn render_toolbar(page_data: &CatalogPage, base_path: &str, lang: &str) -> Strin
         lbl_acc_all = say(lang, "All access", "Todos os acessos"),
         lbl_free = say(lang, "Free", "Grátis"),
         lbl_clear = say(lang, "Clear all", "Limpar tudo"),
-        clear_href = with_lang(base_path, lang),
         loaded = page_data.items.len(),
         total = page_data.total,
         err_title = say(lang, "Library unavailable", "Biblioteca indisponível"),
@@ -481,6 +598,7 @@ pub fn render_home(
     let toolbar = render_toolbar(page_data, "/", lang);
     let grid = render_grid(&page_data.items, &from_url, lang);
     let line = section_line();
+    let tools = tool_strip_html("stack");
     let more = if page_data.total > page_data.items.len() {
         format!(
             r###"<div class="catalog-more" id="catalog-more"><a class="button secondary" href="{}">{}</a></div>"###,
@@ -518,14 +636,7 @@ pub fn render_home(
   <section class="{hero_cls}" id="hero">
     {hero_stage}
     <div class="hero-content">
-      <div class="tool-strip hero-tools" aria-label="AI workflow tools">
-        <span class="tool-icon" style="color:#d97757" aria-label="Claude"><span class="tool-tooltip">Claude</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
-        <span class="tool-icon" style="color:#f2f2f2" aria-label="Cursor"><span class="tool-tooltip">Cursor</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.4v9.2L12 21.5 3.5 16.6V7.4L12 2.5Zm0 0v9.5m0 0 8.5-4.6M12 12 3.5 7.4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/></svg></span>
-        <span class="tool-icon" style="color:#7dd3fc" aria-label="Codex"><span class="tool-tooltip">Codex</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
-        <span class="tool-icon" style="color:#f472b6" aria-label="Lovable"><span class="tool-tooltip">Lovable</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-7-10a4.2 4.2 0 0 1 7-3.1A4.2 4.2 0 0 1 19 10.5c0 5.6-7 10-7 10Z" fill="currentColor"/></svg></span>
-        <span class="tool-icon" style="color:#9bff59" aria-label="Bolt"><span class="tool-tooltip">Bolt</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z" fill="currentColor"/></svg></span>
-        <span class="tool-icon" style="color:#e5e5e5" aria-label="v0"><span class="tool-tooltip">v0</span><svg width="18" height="18" viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">v0</text></svg></span>
-      </div>
+      {tools}
       <h1>{hero_h1}</h1>
       <p>{hero_p}</p>
       <div class="hero-actions">
@@ -670,23 +781,10 @@ pub fn render_home(
         verified = stats.verified,
     );
 
-    render_layout(
-        "Vantyx | A better place to start",
-        "home",
-        &page_data.state.q,
-        explore_links,
-        lang,
-        rocks_hero,
-        &body,
-    )
+    render_layout("Vantyx | A better place to start", "home", &page_data.state.q, explore_links, lang, rocks_hero, &body)
 }
 
-pub fn render_library(
-    stats: &CatalogStats,
-    page_data: &CatalogPage,
-    explore_links: &[String],
-    lang: &str,
-) -> String {
+pub fn render_library(stats: &CatalogStats, page_data: &CatalogPage, explore_links: &[String], lang: &str) -> String {
     let mut hidden_inputs = String::new();
     if page_data.state.item_type != "All" {
         let _ = write!(hidden_inputs, r###"<input type="hidden" name="type" value="{}" />"###, esc(&page_data.state.item_type));
@@ -759,10 +857,7 @@ pub fn render_liked(stats: &CatalogStats, explore_links: &[String], lang: &str) 
     let body = format!(
         r###"<main id="main">
   <div id="top"></div>
-  <header class="library-hero">
-    <h1>{h1}</h1>
-    <p>{p}</p>
-  </header>
+  <header class="library-hero"><h1>{h1}</h1><p>{p}</p></header>
   <section class="library-section" aria-label="Liked designs">
     <div id="liked-grid" class="catalog-grid" data-liked-view></div>
     <div id="liked-empty" class="empty-state" hidden>
@@ -788,13 +883,10 @@ pub fn render_pricing(stats: &CatalogStats, explore_links: &[String], lang: &str
     <h1>{h1}</h1>
     <p>Every feature, template, component, and MCP tool is unlocked locally — $0 forever.</p>
   </header>
-
   <section id="compare" class="compare-section section-inset">
     <div class="compare-table-wrap">
       <table class="compare-table">
-        <thead>
-          <tr><th>Feature</th><th>Free Tier ({free})</th><th>Premium Tier ({premium})</th><th>Vantyx Local</th></tr>
-        </thead>
+        <thead><tr><th>Feature</th><th>Free Tier ({free})</th><th>Premium Tier ({premium})</th><th>Vantyx Local</th></tr></thead>
         <tbody>
           <tr><td>Website templates</td><td>✓ Included</td><td>✓ Included</td><td>✓ All {templates}</td></tr>
           <tr><td>UI components</td><td>✓ Included</td><td>✓ Included</td><td>✓ All {components}</td></tr>
@@ -808,7 +900,6 @@ pub fn render_pricing(stats: &CatalogStats, explore_links: &[String], lang: &str
       </table>
     </div>
   </section>
-
   <section id="single-prompt" class="single-offer section-inset">
     <div>
       <h3>Need just one prompt in your AI?</h3>
@@ -844,18 +935,10 @@ pub fn render_contact(explore_links: &[String], lang: &str) -> String {
         <div><dt>Response</dt><dd>Validated via <code>POST /api/contact</code></dd></div>
       </dl>
     </div>
-
     <form class="contact-form" id="contact-form" novalidate>
-      <label>
-        <span>Name <small id="count-name">0/100</small></span>
-        <input type="text" name="name" maxlength="100" required placeholder="Your name" />
-      </label>
-      <label>
-        <span>Email <small id="count-email">0/254</small></span>
-        <input type="email" name="email" maxlength="254" required placeholder="you@example.com" />
-      </label>
-      <label>
-        <span>Topic</span>
+      <label><span>Name <small id="count-name">0/100</small></span><input type="text" name="name" maxlength="100" required placeholder="Your name" /></label>
+      <label><span>Email <small id="count-email">0/254</small></span><input type="email" name="email" maxlength="254" required placeholder="you@example.com" /></label>
+      <label><span>Topic</span>
         <select name="topic" class="pill-select full-select" required>
           <option value="library">Templates and prompts</option>
           <option value="account">Account and access</option>
@@ -866,10 +949,7 @@ pub fn render_contact(explore_links: &[String], lang: &str) -> String {
           <option value="other">Other topic</option>
         </select>
       </label>
-      <label>
-        <span>Message <small id="count-message">0/4000</small></span>
-        <textarea name="message" rows="5" maxlength="4000" required placeholder="Tell us how we can help..."></textarea>
-      </label>
+      <label><span>Message <small id="count-message">0/4000</small></span><textarea name="message" rows="5" maxlength="4000" required placeholder="Tell us how we can help..."></textarea></label>
       <button type="submit" class="button white full" id="contact-submit-btn">Send message</button>
       <p class="contact-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
     </form>
@@ -920,26 +1000,17 @@ pub fn render_detail(
     let desc = esc(&item.description);
     let prompt = esc(&item.prompt);
     let line = section_line();
+    let tools = tool_strip_html("default");
 
     let img_html = match item.image_url() {
-        Some(url) => format!(
-            r###"<img class="catalog-media" src="{}" alt="{title} preview" loading="eager" width="1600" height="900" onerror="this.style.display='none'" />"###,
-            esc(url)
-        ),
+        Some(url) => format!(r###"<img class="catalog-media" src="{}" alt="{title} preview" loading="eager" width="1600" height="900" onerror="this.style.display='none'" />"###, esc(url)),
         None => String::new(),
     };
     let vid_html = match item.video_url() {
-        Some(url) => format!(
-            r###"<video class="catalog-media catalog-media-video" muted playsinline autoplay loop preload="metadata" width="1600" height="900" src="{}" aria-hidden="true"></video>"###,
-            esc(url)
-        ),
+        Some(url) => format!(r###"<video class="catalog-media catalog-media-video" muted playsinline autoplay loop preload="metadata" width="1600" height="900" src="{}" aria-hidden="true"></video>"###, esc(url)),
         None => String::new(),
     };
-    let new_badge = if item.is_new {
-        r###"<span class="card-new-badge">New</span>"###
-    } else {
-        ""
-    };
+    let new_badge = if item.is_new { r###"<span class="card-new-badge">New</span>"### } else { "" };
     let tags_html = if item.tags.is_empty() {
         String::new()
     } else {
@@ -1020,6 +1091,11 @@ pub fn render_detail(
         <p class="detail-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
 
+      <div class="detail-tools">
+        <span>{lbl_workflow}</span>
+        {tools}
+      </div>
+
       <dl class="detail-facts">
         <div><dt>Format</dt><dd>Structured Markdown Prompt</dd></div>
         <div><dt>Type</dt><dd>{itype}</dd></div>
@@ -1057,6 +1133,7 @@ pub fn render_detail(
         lbl_lib = say(lang, "Library", "Biblioteca"),
         lbl_copy = say(lang, "Copy full prompt", "Copiar prompt"),
         lbl_dl = say(lang, "Download .txt", "Baixar .txt"),
+        lbl_workflow = say(lang, "Your AI workflow", "Seu fluxo com IA"),
         bg = esc(&item.bg_tone),
         surface = esc(&item.surface_tone),
         accent = esc(&item.accent),

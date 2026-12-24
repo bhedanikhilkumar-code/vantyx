@@ -327,7 +327,7 @@ pub const APP_JS: &str = r####"(() => {
     moreWrap.hidden = true;
 
     const toolbarCenter = zone.parentElement;
-    const sortWrap = toolbarCenter?.querySelector(".select-wrap");
+    const sortWrap = toolbarCenter?.querySelector(".select-control");
     const sortW = sortWrap ? sortWrap.getBoundingClientRect().width + 14 : 130;
     const available = Math.max(120, (toolbarCenter?.clientWidth || 640) - sortW - 18);
     const moreBtnW = 42;
@@ -433,6 +433,160 @@ pub const APP_JS: &str = r####"(() => {
     let loadingMore = false;
     let reqSeq = 0;
 
+    // Cache category icon SVGs from SSR strip so live updates preserve every icon
+    const categoryIcons = new Map();
+    const captureCategoryIcons = (root) => {
+      root?.querySelectorAll("[data-filter-cat]").forEach((btn) => {
+        const name = btn.getAttribute("data-filter-cat");
+        const svg = btn.querySelector("svg");
+        if (name && svg && !categoryIcons.has(name)) {
+          categoryIcons.set(name, svg.outerHTML);
+        }
+      });
+    };
+    const defaultCatIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4Z"/></svg>`;
+    const getCatIcon = (name) => categoryIcons.get(name) || defaultCatIcon;
+    captureCategoryIcons(document.getElementById("category-strip"));
+
+    // Custom accessible combobox controller for Sort, Access, and mobile Category
+    const comboboxes = Array.from(toolbar.querySelectorAll("[data-combobox]"));
+    const closeAllComboboxes = (except = null) => {
+      comboboxes.forEach((box) => {
+        if (box === except) return;
+        const trig = box.querySelector('[role="combobox"]');
+        const list = box.querySelector('[role="listbox"]');
+        trig?.setAttribute("aria-expanded", "false");
+        if (list) list.hidden = true;
+      });
+    };
+
+    const setComboActive = (list, idx) => {
+      const opts = Array.from(list.querySelectorAll('[role="option"]'));
+      opts.forEach((o, i) => o.classList.toggle("option-active", i === idx));
+      const cur = opts[idx];
+      if (cur) {
+        if (cur.offsetTop < list.scrollTop) list.scrollTop = cur.offsetTop;
+        else if (cur.offsetTop + cur.offsetHeight > list.scrollTop + list.clientHeight) {
+          list.scrollTop = cur.offsetTop + cur.offsetHeight - list.clientHeight;
+        }
+      }
+    };
+
+    const syncComboboxValue = (box, value) => {
+      if (!box) return;
+      const trig = box.querySelector('[role="combobox"]');
+      const list = box.querySelector('[role="listbox"]');
+      if (!trig || !list) return;
+      const opts = Array.from(list.querySelectorAll('[role="option"]'));
+      let matched = null;
+      opts.forEach((opt) => {
+        const isSel = opt.getAttribute("data-combo-value") === value;
+        opt.setAttribute("aria-selected", String(isSel));
+        if (isSel) matched = opt;
+      });
+      if (matched) {
+        const iconSlot = trig.querySelector("[data-combo-icon]");
+        const labelSlot = trig.querySelector("[data-combo-label]");
+        const optIcon = matched.querySelector(".select-option-icon");
+        const optLabel = matched.children[1]?.textContent || value;
+        if (iconSlot && optIcon) iconSlot.innerHTML = optIcon.innerHTML;
+        if (labelSlot) labelSlot.textContent = optLabel;
+      }
+    };
+
+    const applyComboSelection = (name, value) => {
+      if (name === "sort") state.sort = value;
+      else if (name === "access") state.access = value;
+      else if (name === "category") state.category = value;
+      state.page = 1;
+      closeAllComboboxes();
+      setOverflowOpen(false);
+      refreshCatalog("push");
+    };
+
+    comboboxes.forEach((box) => {
+      const name = box.getAttribute("data-combobox");
+      const trig = box.querySelector('[role="combobox"]');
+      const list = box.querySelector('[role="listbox"]');
+      if (!trig || !list) return;
+      let activeIdx = 0;
+
+      const openList = (open) => {
+        if (open) {
+          closeAllComboboxes(box);
+          setOverflowOpen(false);
+        }
+        list.hidden = !open;
+        trig.setAttribute("aria-expanded", String(open));
+        if (open) {
+          const opts = Array.from(list.querySelectorAll('[role="option"]'));
+          activeIdx = Math.max(0, opts.findIndex((o) => o.getAttribute("aria-selected") === "true"));
+          setComboActive(list, activeIdx);
+        }
+      };
+
+      trig.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openList(list.hidden);
+      });
+
+      trig.addEventListener("keydown", (e) => {
+        const opts = Array.from(list.querySelectorAll('[role="option"]'));
+        const isOpen = !list.hidden;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          if (!isOpen) openList(true);
+          else if (opts.length) {
+            activeIdx = (activeIdx + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+            setComboActive(list, activeIdx);
+          }
+        } else if (isOpen && (e.key === "Home" || e.key === "End")) {
+          e.preventDefault();
+          activeIdx = e.key === "Home" ? 0 : Math.max(0, opts.length - 1);
+          setComboActive(list, activeIdx);
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (isOpen && opts[activeIdx]) {
+            applyComboSelection(name, opts[activeIdx].getAttribute("data-combo-value"));
+          } else {
+            openList(true);
+          }
+        } else if (e.key === "Escape" && isOpen) {
+          e.preventDefault();
+          openList(false);
+        } else if (e.key === "Tab" && isOpen) {
+          openList(false);
+        } else if (isOpen && e.key.length === 1) {
+          const ch = e.key.toLowerCase();
+          const found = opts.findIndex((o) => (o.children[1]?.textContent || "").trim().toLowerCase().startsWith(ch));
+          if (found >= 0) {
+            e.preventDefault();
+            activeIdx = found;
+            setComboActive(list, activeIdx);
+          }
+        }
+      });
+
+      list.addEventListener("pointermove", (e) => {
+        const opt = e.target.closest('[role="option"]');
+        if (!opt) return;
+        const opts = Array.from(list.querySelectorAll('[role="option"]'));
+        const idx = opts.indexOf(opt);
+        if (idx >= 0) {
+          activeIdx = idx;
+          setComboActive(list, idx);
+        }
+      });
+
+      list.addEventListener("click", (e) => {
+        const opt = e.target.closest('[role="option"]');
+        if (!opt) return;
+        e.stopPropagation();
+        applyComboSelection(name, opt.getAttribute("data-combo-value"));
+        trig.focus();
+      });
+    });
+
     function buildQs(includePage = true) {
       const p = new URLSearchParams();
       if (lang === "pt") p.set("lang", "pt");
@@ -450,23 +604,35 @@ pub const APP_JS: &str = r####"(() => {
       toolbar.querySelectorAll("[data-filter-type]").forEach((b) => {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-filter-type") === state.type));
       });
-      const sortSel = document.getElementById("sort-select");
-      if (sortSel) sortSel.value = state.sort;
-      const accSel = document.getElementById("access-select");
-      if (accSel) accSel.value = state.access;
+      syncComboboxValue(toolbar.querySelector('[data-combobox="sort"]'), state.sort);
+      syncComboboxValue(toolbar.querySelector('[data-combobox="access"]'), state.access);
       if (libSearchInput && libSearchInput.value !== state.q) libSearchInput.value = state.q;
       if (navSearch && navSearch.value !== state.q) navSearch.value = state.q;
 
       const strip = document.getElementById("category-strip");
-      if (strip && Array.isArray(categoryList)) {
-        strip.innerHTML = categoryList
-          .map(
-            (c) =>
-              `<button type="submit" name="category" value="${escapeHtml(c.name)}" data-filter-cat="${escapeHtml(c.name)}" aria-pressed="${c.selected}"><span>${escapeHtml(c.name === "All designs" ? say("All", "Todas") : c.label)}</span><small class="category-count">${c.count}</small></button>`
-          )
-          .join("");
-        layoutCategoryStrip();
+      const mobileList = document.getElementById("mobile-cat-listbox");
+      if (Array.isArray(categoryList)) {
+        if (strip) {
+          strip.innerHTML = categoryList
+            .map((c) => {
+              const lbl = c.name === "All designs" ? say("All", "Todas") : c.label;
+              const icon = getCatIcon(c.name);
+              return `<button type="submit" name="category" value="${escapeHtml(c.name)}" data-filter-cat="${escapeHtml(c.name)}" aria-pressed="${c.selected}">${icon}<span>${escapeHtml(lbl)}</span><small class="category-count">${c.count}</small></button>`;
+            })
+            .join("");
+          layoutCategoryStrip();
+        }
+        if (mobileList) {
+          mobileList.innerHTML = categoryList
+            .map((c) => {
+              const lbl = c.name === "All designs" ? say("All", "Todas") : c.label;
+              const icon = getCatIcon(c.name);
+              return `<button type="button" class="select-option" role="option" data-combo-value="${escapeHtml(c.name)}" aria-selected="${c.selected}"><span class="select-option-icon">${icon}</span><span>${escapeHtml(lbl)}</span><small class="category-count">${c.count}</small></button>`;
+            })
+            .join("");
+        }
       }
+      syncComboboxValue(toolbar.querySelector('[data-combobox="category"]'), state.category);
     }
 
     async function refreshCatalog(historyMode = "push") {
@@ -553,24 +719,19 @@ pub const APP_JS: &str = r####"(() => {
       if (submitter?.name === "type") state.type = submitter.value;
       if (submitter?.name === "category") state.category = submitter.value;
       state.page = 1;
+      closeAllComboboxes();
       refreshCatalog("push");
     });
 
-    document.getElementById("sort-select")?.addEventListener("change", (e) => {
-      state.sort = e.target.value;
-      state.page = 1;
-      refreshCatalog("push");
-    });
-    document.getElementById("access-select")?.addEventListener("change", (e) => {
-      state.access = e.target.value;
-      state.page = 1;
-      refreshCatalog("push");
-    });
     document.getElementById("clear-filters-btn")?.addEventListener("click", (e) => {
       e.preventDefault();
       state = { q: "", type: "All", category: "All designs", access: "All", sort: "Featured", page: 1 };
+      closeAllComboboxes();
+      setOverflowOpen(false);
       refreshCatalog("push");
     });
+
+    window.__vantyxCloseComboboxes = closeAllComboboxes;
 
     // Save focus key before navigating from nav search bar
     document.querySelector("[data-nav-search-form]")?.addEventListener("submit", () => {
@@ -661,20 +822,80 @@ pub const APP_JS: &str = r####"(() => {
   }
 
   // Cmd/Ctrl+K search shortcut & native dialog light-dismiss fallback
+  const bindDialogLightDismiss = (dlg) => {
+    if (!dlg || "closedBy" in HTMLDialogElement.prototype) return;
+    const outside = (e) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let downOut = false;
+    dlg.addEventListener("pointerdown", (e) => (downOut = outside(e)));
+    dlg.addEventListener("pointerup", (e) => {
+      if (downOut && outside(e)) dlg.close();
+    });
+  };
+
   const searchDialog = document.getElementById("search-dialog");
   const mobileSearchBtn = document.getElementById("mobile-search-btn");
   const searchDialogClose = document.getElementById("search-dialog-close");
   mobileSearchBtn?.addEventListener("click", () => searchDialog?.showModal());
   searchDialogClose?.addEventListener("click", () => searchDialog?.close());
-  if (searchDialog && !("closedBy" in HTMLDialogElement.prototype)) {
-    const outside = (e) => {
-      const r = searchDialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  bindDialogLightDismiss(searchDialog);
+
+  // Privacy choices dialog
+  const privacyDialog = document.getElementById("privacy-dialog");
+  const privacyOpenBtn = document.getElementById("privacy-open-btn");
+  const privacyCloseBtn = document.getElementById("privacy-dialog-close");
+  const privacyStatus = document.getElementById("privacy-status");
+  privacyOpenBtn?.addEventListener("click", () => {
+    if (privacyStatus) privacyStatus.textContent = "";
+    privacyDialog?.showModal();
+  });
+  privacyCloseBtn?.addEventListener("click", () => privacyDialog?.close());
+  bindDialogLightDismiss(privacyDialog);
+
+  document.getElementById("privacy-clear-likes")?.addEventListener("click", () => {
+    try { localStorage.removeItem(LIKES_KEY); } catch {}
+    syncLikesUI();
+    const lg = document.getElementById("liked-grid");
+    const le = document.getElementById("liked-empty");
+    if (lg && le) {
+      lg.innerHTML = "";
+      le.hidden = false;
+    }
+    if (privacyStatus) {
+      privacyStatus.textContent = say("Saved liked designs cleared.", "Designs curtidos removidos.");
+    }
+  });
+  document.getElementById("privacy-reset-banner")?.addEventListener("click", () => {
+    try { sessionStorage.removeItem(BANNER_KEY); } catch {}
+    if (banner) banner.hidden = false;
+    measureHeaderBounds();
+    if (privacyStatus) {
+      privacyStatus.textContent = say("Announcement banner restored.", "Banner restaurado.");
+    }
+  });
+
+  // Live .nav-current highlight for #how-it-works links
+  const mainNav = document.getElementById("main-nav");
+  if (mainNav) {
+    const syncHashNav = () => {
+      if (location.pathname === "/" && location.hash === "#how-it-works") {
+        mainNav.querySelectorAll("a[data-nav]").forEach((a) => {
+          a.classList.toggle("nav-current", a.getAttribute("data-nav") === "how-it-works");
+        });
+      }
     };
-    let downOut = false;
-    searchDialog.addEventListener("pointerdown", (e) => (downOut = outside(e)));
-    searchDialog.addEventListener("pointerup", (e) => {
-      if (downOut && outside(e)) searchDialog.close();
+    syncHashNav();
+    window.addEventListener("hashchange", syncHashNav);
+    document.querySelectorAll('a[href$="#how-it-works"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        if (location.pathname === "/") {
+          mainNav.querySelectorAll("a[data-nav]").forEach((a) => {
+            a.classList.toggle("nav-current", a.getAttribute("data-nav") === "how-it-works");
+          });
+        }
+      });
     });
   }
 
@@ -695,6 +916,7 @@ pub const APP_JS: &str = r####"(() => {
     }
     if (e.key === "Escape") {
       setOverflowOpen(false);
+      window.__vantyxCloseComboboxes?.();
       if (mobileNav) mobileNav.hidden = true;
       mobileMenuBtn?.setAttribute("aria-expanded", "false");
     }
@@ -704,6 +926,7 @@ pub const APP_JS: &str = r####"(() => {
   });
   document.addEventListener("click", (e) => {
     if (moreWrap && !moreWrap.contains(e.target)) setOverflowOpen(false);
+    if (!e.target.closest("[data-combobox]")) window.__vantyxCloseComboboxes?.();
     if (mobileNav && !mobileNav.contains(e.target) && e.target !== mobileMenuBtn) {
       mobileNav.hidden = true;
       mobileMenuBtn?.setAttribute("aria-expanded", "false");

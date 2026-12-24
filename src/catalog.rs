@@ -481,7 +481,6 @@ impl CatalogStore {
         self.base_categories
             .iter()
             .skip(1)
-            .take(12)
             .cloned()
             .collect()
     }
