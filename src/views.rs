@@ -105,11 +105,11 @@ fn brand_lockup() -> String {
 fn render_marquee(lang: &str) -> String {
     let group = if lang == "pt" {
         format!(
-            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Gratuito · 85 prompts verificados</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Servidor MCP integrado (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero login · Zero paywall</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Código aberto MIT em Rust</span>{SPARKLE_SEP_SVG}</div>"###
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Gratuito · 91 prompts verificados</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Servidor MCP integrado (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero login · Zero paywall</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Código aberto MIT em Rust</span>{SPARKLE_SEP_SVG}</div>"###
         )
     } else {
         format!(
-            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 85 verified prompts</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · Zero paywall</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">MIT Licensed · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 91 verified prompts</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · Zero paywall</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">MIT Licensed · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
         )
     };
     format!(
@@ -173,13 +173,13 @@ fn render_layout(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title_e}</title>
-  <meta name="description" content="Open-source Rust library of 85 verified website templates and interactive UI component prompts — 100% free, zero sign-in." />
+  <meta name="description" content="Open-source Rust library of 91 verified website templates and interactive UI component prompts — 100% free, zero sign-in." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath d='M16 1 30 10 26 29 16 35 3 26 2 10Z' fill='%23f2f2f2'/%3E%3Cpath d='m16 1-5 15 5 19 4-19Z' fill='%235c5c5c'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=3" />
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
 </head>
 <body>
   <a class="skip-link" href="#main">{skip}</a>
@@ -331,7 +331,7 @@ fn render_layout(
     </div>
   </footer>
 
-  <script src="/static/app.js?v=3" defer></script>
+  <script src="/static/app.js?v=4" defer></script>
 </body>
 </html>"###,
         skip = say(lang, "Skip to content", "Pular para o conteúdo"),
@@ -691,10 +691,10 @@ pub fn render_home(
         <p class="plan-period">prompts · $0 forever</p>
         <a class="button secondary full" href="{free_href}">Browse Free tier</a>
         <ul>
-          <li><div><span class="chk">✓</span><span>Full 8-section structured prompt</span></div></li>
-          <li><div><span class="chk">✓</span><span>Concrete hex palette &amp; font pairing</span></div></li>
-          <li><div><span class="chk">✓</span><span>Instant copy &amp; .txt download</span></div></li>
-          <li><div><span class="chk">✓</span><span>No account or cookies required</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Full 8-section structured prompt</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Concrete hex palette &amp; font pairing</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Instant copy &amp; .txt download</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>No account or cookies required</span></div></li>
         </ul>
       </article>
       <article class="price-card lifetime">
@@ -705,12 +705,12 @@ pub fn render_home(
         <p class="plan-period">{verified}/{total} verified · 100% Rust</p>
         <a class="button white full" href="{lib_href}">Explore all prompts</a>
         <ul>
-          <li><div><span class="chk">✓</span><span>{templates} Website Templates</span></div></li>
-          <li><div><span class="chk">✓</span><span>{components} Interactive UI Components</span></div></li>
-          <li><div><span class="chk">✓</span><span>{categories} cross-filtered categories</span></div></li>
-          <li><div><span class="chk">✓</span><span>Exact Featured / Recent / Popular sorts</span></div></li>
-          <li><div><span class="chk">✓</span><span>Built-in MCP server (<code>vantyx --mcp</code>)</span></div></li>
-          <li><div><span class="chk">✓</span><span>Zero daily copy limits · MIT License</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>{templates} Website Templates</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>{components} Interactive UI Components</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>{categories} cross-filtered categories</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Exact Featured / Recent / Popular sorts</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Built-in MCP server (<code>vantyx --mcp</code>)</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Zero daily copy limits · MIT License</span></div></li>
         </ul>
       </article>
       <article class="price-card">
@@ -720,10 +720,10 @@ pub fn render_home(
         <p class="plan-period">prompts · $0 forever</p>
         <a class="button secondary full" href="{prem_href}">Browse Premium tier</a>
         <ul>
-          <li><div><span class="chk">✓</span><span>Full 8-section architectural blueprint</span></div></li>
-          <li><div><span class="chk">✓</span><span>Motion &amp; reduced-motion rules</span></div></li>
-          <li><div><span class="chk">✓</span><span>Responsive 1440px → 390px specs</span></div></li>
-          <li><div><span class="chk">✓</span><span>WCAG keyboard &amp; focus checks</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Full 8-section architectural blueprint</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Motion &amp; reduced-motion rules</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>Responsive 1440px → 390px specs</span></div></li>
+          <li><div><span class="chk">{CHECK_14_SVG}</span><span>WCAG keyboard &amp; focus checks</span></div></li>
         </ul>
       </article>
     </div>

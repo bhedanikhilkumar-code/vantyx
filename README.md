@@ -2,13 +2,13 @@
 
 # Vantyx
 
-**A free, open-source library of 85 verified website template & interactive UI component prompts — written 100% in Rust.**  
+**A free, open-source library of 91 verified website template & interactive UI component prompts — written 100% in Rust.**  
 Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI assistants.
 
 [![Language: 100% Rust](https://img.shields.io/badge/Language-100%25%20Rust-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
 [![Tests](https://img.shields.io/badge/tests-11%2F11%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![Prompts](https://img.shields.io/badge/prompts-85%2F85%20verified-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Prompts](https://img.shields.io/badge/prompts-91%2F91%20verified-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
 
 [**Open the Website**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
@@ -40,7 +40,7 @@ vantyx
 Then open your browser at:
 
 - **Home & Featured Grid**: `http://127.0.0.1:4188/`
-- **Full Library (85 designs)**: `http://127.0.0.1:4188/library`
+- **Full Library (91 designs)**: `http://127.0.0.1:4188/library`
 - **Interactive Rocks Hero**: `http://127.0.0.1:4188/?hero=rocks`
 - **Portuguese UI**: `http://127.0.0.1:4188/?lang=pt`
 - **Access & Compare**: `http://127.0.0.1:4188/pricing`
@@ -107,8 +107,8 @@ Every release runs automated Rust tests covering catalog logic, HTTP routes, MCP
 | Check | Result |
 | :--- | :--- |
 | Rust unit, route & MCP tests (`cargo test`) | **11 / 11 passed** (0 failed, 0 warnings) |
-| Verified prompts (`100/100` score) | **85 / 85** (`66` Templates · `19` Components · `31` Categories) |
-| Unique SHA-256 prompt hashes | **85 / 85** |
+| Verified prompts (`100/100` score) | **91 / 91** (`71` Templates · `20` Components · `31` Categories) |
+| Unique SHA-256 prompt hashes | **91 / 91** |
 | Prompt length (min / avg / max) | **5,016** / **6,094** / **6,736** characters |
 | Sections per prompt | **8 / 8** (Role, Layout, Hex Palette, Typography, Media, Motion, A11y/Responsive, Self-Test) |
 | Responsive & accessibility rules | `1440px` + `390px`, `prefers-reduced-motion`, `focus-visible`, `aria-label` |

@@ -1,6 +1,6 @@
 {
   "name": "Vantyx",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "baseCategories": [
     "All designs",
     "SaaS",
@@ -104,9 +104,21 @@
       "kimpo-footer",
       "casko",
       "the-perfect-store",
-      "alma"
+      "alma",
+      "mofit",
+      "prism",
+      "fold",
+      "hood",
+      "luna-harper",
+      "pixel-button"
     ],
     "Recent": [
+      "pixel-button",
+      "luna-harper",
+      "hood",
+      "fold",
+      "prism",
+      "mofit",
       "blue-sea",
       "alma",
       "the-perfect-store",
@@ -207,6 +219,7 @@
       "frost",
       "vr",
       "cycle",
+      "rose-gard",
       "signalport",
       "heaven",
       "formae",
@@ -235,7 +248,6 @@
       "shaky",
       "password",
       "rocky",
-      "rose-gard",
       "dorsal",
       "scroll-me",
       "minute",
@@ -278,7 +290,13 @@
       "kimpo-footer",
       "casko",
       "the-perfect-store",
-      "alma"
+      "alma",
+      "mofit",
+      "prism",
+      "fold",
+      "hood",
+      "luna-harper",
+      "pixel-button"
     ]
   },
   "items": [
@@ -3608,6 +3626,230 @@
       "promptScore": 100,
       "promptVerified": true,
       "promptHash": "c41d44baea32"
+    },
+    {
+      "id": "mofit",
+      "itemId": "be38cf9d-250f-4126-89b8-5ad62260e947",
+      "title": "MOFIT",
+      "description": "MOTIF is an immersive, motion-driven visual archive that transforms editorial photography into a tactile digital experience.",
+      "type": "Template",
+      "category": "3D",
+      "categories": [
+        "3D"
+      ],
+      "access": "Premium",
+      "isNew": true,
+      "tags": [],
+      "editorialOrder": 85,
+      "media": [
+        {
+          "url": "https://obsydian.website/media/30ccc08f-cfef-4628-a888-f36ae839a081",
+          "mime": "image/webp"
+        },
+        {
+          "url": "https://obsydian.website/media/4c89062f-c59c-4b53-a42c-a2975e1051a4",
+          "mime": "video/webm"
+        }
+      ],
+      "likes": 0,
+      "accent": "#E5E7EB",
+      "bgTone": "#060607",
+      "surfaceTone": "#121215",
+      "headingFont": "Bricolage Grotesque",
+      "bodyFont": "Hanken Grotesk",
+      "prompt": "Build **MOFIT**, a production-ready, high-craft 3d website template with crisp dark-mode polish, strong visual hierarchy, and smooth 60fps interaction.\n\n### 1. Role & Creative Direction\nDesign and implement `mofit` as a cohesive, gallery-grade digital experience (Categories: 3D).\nCore visual concept to execute faithfully:\n> MOTIF is an immersive, motion-driven visual archive that transforms editorial photography into a tactile digital experience.\n\nAvoid generic boilerplate SaaS layouts or stock unstyled cards. Every pixel — spacing rhythm, border contrast, typography tracking, and media framing — should feel intentional and art-directed.\n\n### 2. Layout & Section Architecture\n- **Minimal Archive Header**: Floating monochrome header with crisp wordmark on the left, compact index counter (`01 / 24`) centered, and drawer trigger on the right.\n- **Fullscreen 3D Editorial Stage**: Centered sculptural photography stack rendered inside a perspective-transformed viewport (`perspective: 1200px`) where scrolling and cursor movement smoothly tilt, peel, and advance tactile glossy plates.\n- **Interactive Plate Inspector**: Clicking any archival frame expands a split-screen detail sheet with crisp camera metadata, paper-stock notes, date stamp, and keyboard `ArrowLeft`/`ArrowRight` scrubbing.\n- **Tactile Contact Sheet Grid**: Alternating asymmetric 2-column and 3-column index grid with crisp `4 / 5` aspect frames, subtle grain overlay (`opacity: 0.04`), and index tags aligned strictly on a `tabular-nums` baseline.\n- **Curator Note & Specs Strip**: Calm single-column editorial statement (`max-width: 60ch`) above a 4-column hairline specification strip (`Edition`, `Format`, `Archive`, `Year`).\n- **Closing CTA & Footer**: High-contrast centered closing band inviting visitors to explore the full archive index, followed by a subtle etched wordmark with mouse spotlight and minimal 4-column footer.\n- Maintain balanced vertical breathing room using consistent hairline dividers (`1px solid rgba(255,255,255,0.08)`), clear focal hierarchy, and disciplined grid alignment across every band.\n\n### 3. Color Palette & Surface System\nDefine these CSS custom properties at `:root` and use them consistently across every element:\n- `--bg`: `#060607` (primary canvas background)\n- `--surface`: `#121215` (elevated cards, nav pills, panels)\n- `--ink`: `#F4F4F5` (primary high-contrast headline & body ink)\n- `--accent`: `#E5E7EB` (focal highlights, active pills, badges, key CTAs)\n- `--muted`: `#9CA3AF` (secondary copy, metadata, hairline icons)\n- `--border`: `rgba(255, 255, 255, 0.10)` (primary hairline borders)\n- `--line`: `rgba(255, 255, 255, 0.06)` (section dividers & internal card rules)\nUse subtle layered depth (`inset 0 1px 0 rgba(255,255,255,0.08)` top edge + soft ambient drop shadow) rather than heavy opaque drop shadows.\n\n### 4. Typography System\n- **Display / Headings**: `Bricolage Grotesque`, fallback sans-serif — weights `500–600`, tight display tracking (`-0.03em` to `-0.055em`), crisp leading (`0.98–1.08`).\n- **Body / UI Controls**: `Hanken Grotesk`, system-ui fallback — weights `400–500`, comfortable measure (`max-width: 62ch`), `line-height: 1.55–1.7`.\n- **Fluid Scale**:\n  - Hero `h1`: `clamp(2.5rem, 5.8vw, 5.8rem)`\n  - Section `h2`: `clamp(1.85rem, 3.4vw, 3rem)`\n  - Card `h3`: `clamp(1rem, 1.25vw, 1.2rem)`\n  - Meta / Badges: `0.75rem–0.85rem` with `font-variant-numeric: tabular-nums` on numbers, counters, and indexes.\n\n### 5. Visual, Media & Depth Direction\n- Lock media containers to explicit aspect ratios (`16 / 9` for wide previews, `4 / 5` or `3 / 4` for editorial cards) with `object-fit: cover` and zero layout shift (`CLS = 0`).\n- Provide dark gradient fallback frames (`radial-gradient` tinted with `--surface` and `--accent`) if external images or videos fail to load.\n- Layer thin atmospheric scrims (`linear-gradient(to top, rgba(0,0,0,0.68), transparent 55%)`) behind any text placed over imagery to guarantee WCAG AA contrast (`>= 4.5:1`).\n- Keep interactive controls visually unified with consistent corner radii (`999px` pills, `16px–22px` cards, `10px` thumbnails) and subtle top specular highlights.\n\n### 6. Motion & Micro-Interactions\n- **Choreography**: Staggered entrance (`opacity: 0 → 1`, `translateY: 18px → 0`, `60ms` delay steps) above the fold; scroll-triggered reveals via `IntersectionObserver` below the fold; smooth hover elevation and border brightening on interactive cards.\n- **Signature Effects**: spring-damped 3D perspective plate tilt (`rotateX`/`rotateY` clamped to ±8deg), staggered plate unmasking via `clip-path`, and smooth velocity-linked scroll parallax.\n- **Performance**: Animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`) targeting steady 60fps.\n- **Reduced Motion**: Wrap all continuous loops, parallax shifts, and hover transforms in `@media (prefers-reduced-motion: reduce)` so users receive a calm static presentation.\n\n### 7. Responsive & Accessibility Rules\n- **Breakpoints**: Design fluidly from `1440px` desktop (`max-width` container + balanced `28px` gutters), `1024px` laptop, `768px` tablet (2-column grid), down to `390px` mobile (`18px` gutters, compact grid/stack, zero horizontal overflow).\n- **Semantics**: Use native `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<button>`, and `<dialog>` elements (no clickable `<div>`s).\n- **Keyboard & Focus**: Visible `:focus-visible` ring tinted with `--accent`, `Escape` closes menus/modals, full `Tab` order, descriptive `aria-label` on icon-only buttons, and meaningful `alt` text on all content images.\n- **Touch Ergonomics**: Maintain `>= 40px` comfortable tap targets on mobile buttons and ensure popovers stay clamped inside the viewport with zero edge clipping.\n\n### 8. Implementation Requirements & Acceptance Checks\n- Write clean, modular, semantic HTML5 + modern CSS (custom properties, CSS Grid, Flexbox, `clamp()`) + minimal dependency-free TypeScript/JavaScript where interactivity is needed.\n- Real domain-authentic copy only, complete implementation (no unfinished stubs), zero broken asset links, and zero console errors.\n- **Self-Test Before Finishing**:\n  1. Render and inspect at `1440px` desktop and `390px` mobile — confirm zero horizontal scroll and crisp typography hierarchy.\n  2. Verify WCAG contrast on all hero copy, badges, muted labels, and buttons against their actual rendered backgrounds.\n  3. Test keyboard navigation (`Tab`, `Enter`, `Escape`, arrow keys where applicable) and verify reduced-motion mode pauses non-essential animation.\n  4. Confirm every image/video gracefully degrades to its tinted fallback surface if offline.",
+      "promptScore": 100,
+      "promptVerified": true,
+      "promptHash": "8dfcb617acee"
+    },
+    {
+      "id": "prism",
+      "itemId": "a9b3f435-7529-40d2-a107-3a3de500dc7d",
+      "title": "Prism",
+      "description": "PRISM is an immersive, motion-led digital showcase that pairs minimalist editorial typography with a sculptural, interactive WebGL helix. A luminous lavender atmosphere, frosted iridescent glass, staggered imagery and a floating translucent navigation create a premium, futuristic gallery that feels tactile, responsive and alive.",
+      "type": "Template",
+      "category": "SaaS",
+      "categories": [
+        "SaaS",
+        "Services"
+      ],
+      "access": "Premium",
+      "isNew": true,
+      "tags": [],
+      "editorialOrder": 86,
+      "media": [
+        {
+          "url": "https://obsydian.website/media/c7015fb4-7462-4518-9c3f-ea4945cc887d",
+          "mime": "image/webp"
+        },
+        {
+          "url": "https://obsydian.website/media/ced2df5b-6c43-4118-8790-0f33e74d70a4",
+          "mime": "video/webm"
+        }
+      ],
+      "likes": 0,
+      "accent": "#C084FC",
+      "bgTone": "#07040E",
+      "surfaceTone": "#130D22",
+      "headingFont": "Bricolage Grotesque",
+      "bodyFont": "Hanken Grotesk",
+      "prompt": "Build **Prism**, a production-ready, high-craft saas website template with crisp dark-mode polish, strong visual hierarchy, and smooth 60fps interaction.\n\n### 1. Role & Creative Direction\nDesign and implement `prism` as a cohesive, gallery-grade digital experience (Categories: SaaS, Services).\nCore visual concept to execute faithfully:\n> PRISM is an immersive, motion-led digital showcase that pairs minimalist editorial typography with a sculptural, interactive WebGL helix. A luminous lavender atmosphere, frosted iridescent glass, staggered imagery and a floating translucent navigation create a premium, futuristic gallery that feels tactile, responsive and alive.\n\nAvoid generic boilerplate SaaS layouts or stock unstyled cards. Every pixel — spacing rhythm, border contrast, typography tracking, and media framing — should feel intentional and art-directed.\n\n### 2. Layout & Section Architecture\n- **Floating Iridescent Pill Nav**: Translucent frosted navigation capsule (`backdrop-filter: blur(20px)`, `border: 1px solid rgba(255,255,255,0.16)`) with brand mark, 4 concise links, and glowing pill CTA.\n- **Luminous Helix Hero**: Full-viewport atmospheric hero pairing razor-sharp editorial display typography with a sculptural, slowly rotating interactive helix / prism ribbon (canvas or layered CSS 3D fallback) cast in soft lavender and cyan specular light.\n- **Staggered Gallery Showcase**: Asymmetrical masonry-like showcase pairing frosted iridescent glass caption panels with high-resolution `4 / 3` and `16 / 9` product visuals floating at subtly staggered scroll offsets.\n- **Feature & Capability Matrix**: 3-column frosted glass cards featuring subtle top-edge prismatic sheen (`inset 0 1px 0 rgba(255,255,255,0.22)`), crisp hairline dividers, and concrete SaaS platform metrics.\n- **Interactive Workflow Strip**: Horizontal 4-step segmented selector letting visitors step through architecture highlights with smooth crossfade transitions.\n- **Closing CTA & Footer**: Radiant centered closing section over subtle ambient lavender mist, etched monumental wordmark with radial cursor spotlight, and balanced 4-column footer.\n- Maintain balanced vertical breathing room using consistent hairline dividers (`1px solid rgba(255,255,255,0.08)`), clear focal hierarchy, and disciplined grid alignment across every band.\n\n### 3. Color Palette & Surface System\nDefine these CSS custom properties at `:root` and use them consistently across every element:\n- `--bg`: `#07040E` (primary canvas background)\n- `--surface`: `#130D22` (elevated cards, nav pills, panels)\n- `--ink`: `#F6F2FF` (primary high-contrast headline & body ink)\n- `--accent`: `#C084FC` (focal highlights, active pills, badges, key CTAs)\n- `--muted`: `#A698C2` (secondary copy, metadata, hairline icons)\n- `--border`: `rgba(255, 255, 255, 0.10)` (primary hairline borders)\n- `--line`: `rgba(255, 255, 255, 0.06)` (section dividers & internal card rules)\nUse subtle layered depth (`inset 0 1px 0 rgba(255,255,255,0.08)` top edge + soft ambient drop shadow) rather than heavy opaque drop shadows.\n\n### 4. Typography System\n- **Display / Headings**: `Bricolage Grotesque`, fallback sans-serif — weights `500–600`, tight display tracking (`-0.03em` to `-0.055em`), crisp leading (`0.98–1.08`).\n- **Body / UI Controls**: `Hanken Grotesk`, system-ui fallback — weights `400–500`, comfortable measure (`max-width: 62ch`), `line-height: 1.55–1.7`.\n- **Fluid Scale**:\n  - Hero `h1`: `clamp(2.5rem, 5.8vw, 5.8rem)`\n  - Section `h2`: `clamp(1.85rem, 3.4vw, 3rem)`\n  - Card `h3`: `clamp(1rem, 1.25vw, 1.2rem)`\n  - Meta / Badges: `0.75rem–0.85rem` with `font-variant-numeric: tabular-nums` on numbers, counters, and indexes.\n\n### 5. Visual, Media & Depth Direction\n- Lock media containers to explicit aspect ratios (`16 / 9` for wide previews, `4 / 5` or `3 / 4` for editorial cards) with `object-fit: cover` and zero layout shift (`CLS = 0`).\n- Provide dark gradient fallback frames (`radial-gradient` tinted with `--surface` and `--accent`) if external images or videos fail to load.\n- Layer thin atmospheric scrims (`linear-gradient(to top, rgba(0,0,0,0.68), transparent 55%)`) behind any text placed over imagery to guarantee WCAG AA contrast (`>= 4.5:1`).\n- Keep interactive controls visually unified with consistent corner radii (`999px` pills, `16px–22px` cards, `10px` thumbnails) and subtle top specular highlights.\n\n### 6. Motion & Micro-Interactions\n- **Choreography**: Staggered entrance (`opacity: 0 → 1`, `translateY: 18px → 0`, `60ms` delay steps) above the fold; scroll-triggered reveals via `IntersectionObserver` below the fold; smooth hover elevation and border brightening on interactive cards.\n- **Signature Effects**: continuous gentle helix rotation with pointer parallax tilt, iridescent glass shimmer sweep on card hover, and smooth cubic-bezier entrance reveals.\n- **Performance**: Animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`) targeting steady 60fps.\n- **Reduced Motion**: Wrap all continuous loops, parallax shifts, and hover transforms in `@media (prefers-reduced-motion: reduce)` so users receive a calm static presentation.\n\n### 7. Responsive & Accessibility Rules\n- **Breakpoints**: Design fluidly from `1440px` desktop (`max-width` container + balanced `28px` gutters), `1024px` laptop, `768px` tablet (2-column grid), down to `390px` mobile (`18px` gutters, compact grid/stack, zero horizontal overflow).\n- **Semantics**: Use native `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<button>`, and `<dialog>` elements (no clickable `<div>`s).\n- **Keyboard & Focus**: Visible `:focus-visible` ring tinted with `--accent`, `Escape` closes menus/modals, full `Tab` order, descriptive `aria-label` on icon-only buttons, and meaningful `alt` text on all content images.\n- **Touch Ergonomics**: Maintain `>= 40px` comfortable tap targets on mobile buttons and ensure popovers stay clamped inside the viewport with zero edge clipping.\n\n### 8. Implementation Requirements & Acceptance Checks\n- Write clean, modular, semantic HTML5 + modern CSS (custom properties, CSS Grid, Flexbox, `clamp()`) + minimal dependency-free TypeScript/JavaScript where interactivity is needed.\n- Real domain-authentic copy only, complete implementation (no unfinished stubs), zero broken asset links, and zero console errors.\n- **Self-Test Before Finishing**:\n  1. Render and inspect at `1440px` desktop and `390px` mobile — confirm zero horizontal scroll and crisp typography hierarchy.\n  2. Verify WCAG contrast on all hero copy, badges, muted labels, and buttons against their actual rendered backgrounds.\n  3. Test keyboard navigation (`Tab`, `Enter`, `Escape`, arrow keys where applicable) and verify reduced-motion mode pauses non-essential animation.\n  4. Confirm every image/video gracefully degrades to its tinted fallback surface if offline.",
+      "promptScore": 100,
+      "promptVerified": true,
+      "promptHash": "5949c421945b"
+    },
+    {
+      "id": "fold",
+      "itemId": "9eaf8612-0d94-4ae3-a4c2-98ebeeb08469",
+      "title": "Fold",
+      "description": "FOLD is a minimal fashion storefront that turns an everyday T-shirt into the centerpiece of a tactile digital shopping experience.",
+      "type": "Template",
+      "category": "3D",
+      "categories": [
+        "3D",
+        "E-commerce"
+      ],
+      "access": "Free",
+      "isNew": true,
+      "tags": [
+        "T-shirt",
+        "perspective"
+      ],
+      "editorialOrder": 87,
+      "media": [
+        {
+          "url": "https://obsydian.website/media/9355b8f9-9f17-4d53-a051-fa1712e429e6",
+          "mime": "video/webm"
+        },
+        {
+          "url": "https://obsydian.website/media/ca4d86d8-d3fb-4987-87d7-54912f6327a7",
+          "mime": "image/webp"
+        }
+      ],
+      "likes": 0,
+      "accent": "#F5F5F4",
+      "bgTone": "#0A0A09",
+      "surfaceTone": "#171715",
+      "headingFont": "Bricolage Grotesque",
+      "bodyFont": "Hanken Grotesk",
+      "prompt": "Build **Fold**, a production-ready, high-craft 3d website template with crisp dark-mode polish, strong visual hierarchy, and smooth 60fps interaction.\n\n### 1. Role & Creative Direction\nDesign and implement `fold` as a cohesive, gallery-grade digital experience (Categories: 3D, E-commerce) (Tags: T-shirt, perspective).\nCore visual concept to execute faithfully:\n> FOLD is a minimal fashion storefront that turns an everyday T-shirt into the centerpiece of a tactile digital shopping experience.\n\nAvoid generic boilerplate SaaS layouts or stock unstyled cards. Every pixel — spacing rhythm, border contrast, typography tracking, and media framing — should feel intentional and art-directed.\n\n### 2. Layout & Section Architecture\n- **Minimal Storefront Bar**: Ultra-clean sticky header with uppercase tracking brand mark, `Shop`, `Materials`, `Lookbook` links, and crisp slide-over cart drawer trigger displaying live item count.\n- **Interactive 3D Garment Hero**: Full-height studio stage showcasing the flagship heavyweight T-shirt centered with subtle perspective drag-rotation, fabric fold shadows, front/back view switcher, and instant colorway swatches.\n- **Product Specification Grid**: Hairline-divided 2-column split pairing macro cotton weave photography with crisp GSM weight, fit measurements, size selector (`XS`–`XL`), and sticky add-to-bag button.\n- **Colorway & Lookbook Carousel**: Smooth snap-scroll horizontal lookbook strip framed in sharp `3 / 4` editorial cards with hover quick-size pills and subtle price alignment (`tabular-nums`).\n- **Craft & Care Accordion**: Clean single-column native `<details>` accordions covering fabric sourcing, wash instructions, shipping times, and returns.\n- **Minimal Closing Band & Footer**: Grounded monochromatic closing CTA inviting visitors to reserve the drop, followed by a subtle monumental wordmark and structured 4-column storefront footer.\n- Maintain balanced vertical breathing room using consistent hairline dividers (`1px solid rgba(255,255,255,0.08)`), clear focal hierarchy, and disciplined grid alignment across every band.\n\n### 3. Color Palette & Surface System\nDefine these CSS custom properties at `:root` and use them consistently across every element:\n- `--bg`: `#0A0A09` (primary canvas background)\n- `--surface`: `#171715` (elevated cards, nav pills, panels)\n- `--ink`: `#FAFAF9` (primary high-contrast headline & body ink)\n- `--accent`: `#F5F5F4` (focal highlights, active pills, badges, key CTAs)\n- `--muted`: `#A8A29E` (secondary copy, metadata, hairline icons)\n- `--border`: `rgba(255, 255, 255, 0.10)` (primary hairline borders)\n- `--line`: `rgba(255, 255, 255, 0.06)` (section dividers & internal card rules)\nUse subtle layered depth (`inset 0 1px 0 rgba(255,255,255,0.08)` top edge + soft ambient drop shadow) rather than heavy opaque drop shadows.\n\n### 4. Typography System\n- **Display / Headings**: `Bricolage Grotesque`, fallback sans-serif — weights `500–600`, tight display tracking (`-0.03em` to `-0.055em`), crisp leading (`0.98–1.08`).\n- **Body / UI Controls**: `Hanken Grotesk`, system-ui fallback — weights `400–500`, comfortable measure (`max-width: 62ch`), `line-height: 1.55–1.7`.\n- **Fluid Scale**:\n  - Hero `h1`: `clamp(2.5rem, 5.8vw, 5.8rem)`\n  - Section `h2`: `clamp(1.85rem, 3.4vw, 3rem)`\n  - Card `h3`: `clamp(1rem, 1.25vw, 1.2rem)`\n  - Meta / Badges: `0.75rem–0.85rem` with `font-variant-numeric: tabular-nums` on numbers, counters, and indexes.\n\n### 5. Visual, Media & Depth Direction\n- Lock media containers to explicit aspect ratios (`16 / 9` for wide previews, `4 / 5` or `3 / 4` for editorial cards) with `object-fit: cover` and zero layout shift (`CLS = 0`).\n- Provide dark gradient fallback frames (`radial-gradient` tinted with `--surface` and `--accent`) if external images or videos fail to load.\n- Layer thin atmospheric scrims (`linear-gradient(to top, rgba(0,0,0,0.68), transparent 55%)`) behind any text placed over imagery to guarantee WCAG AA contrast (`>= 4.5:1`).\n- Keep interactive controls visually unified with consistent corner radii (`999px` pills, `16px–22px` cards, `10px` thumbnails) and subtle top specular highlights.\n\n### 6. Motion & Micro-Interactions\n- **Choreography**: Staggered entrance (`opacity: 0 → 1`, `translateY: 18px → 0`, `60ms` delay steps) above the fold; scroll-triggered reveals via `IntersectionObserver` below the fold; smooth hover elevation and border brightening on interactive cards.\n- **Signature Effects**: smooth drag-to-tilt garment perspective (`rotateY`), crisp fabric-swatch crossfade transitions, and native damped slide-over cart drawer animation.\n- **Performance**: Animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`) targeting steady 60fps.\n- **Reduced Motion**: Wrap all continuous loops, parallax shifts, and hover transforms in `@media (prefers-reduced-motion: reduce)` so users receive a calm static presentation.\n\n### 7. Responsive & Accessibility Rules\n- **Breakpoints**: Design fluidly from `1440px` desktop (`max-width` container + balanced `28px` gutters), `1024px` laptop, `768px` tablet (2-column grid), down to `390px` mobile (`18px` gutters, compact grid/stack, zero horizontal overflow).\n- **Semantics**: Use native `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<button>`, and `<dialog>` elements (no clickable `<div>`s).\n- **Keyboard & Focus**: Visible `:focus-visible` ring tinted with `--accent`, `Escape` closes menus/modals, full `Tab` order, descriptive `aria-label` on icon-only buttons, and meaningful `alt` text on all content images.\n- **Touch Ergonomics**: Maintain `>= 40px` comfortable tap targets on mobile buttons and ensure popovers stay clamped inside the viewport with zero edge clipping.\n\n### 8. Implementation Requirements & Acceptance Checks\n- Write clean, modular, semantic HTML5 + modern CSS (custom properties, CSS Grid, Flexbox, `clamp()`) + minimal dependency-free TypeScript/JavaScript where interactivity is needed.\n- Real domain-authentic copy only, complete implementation (no unfinished stubs), zero broken asset links, and zero console errors.\n- **Self-Test Before Finishing**:\n  1. Render and inspect at `1440px` desktop and `390px` mobile — confirm zero horizontal scroll and crisp typography hierarchy.\n  2. Verify WCAG contrast on all hero copy, badges, muted labels, and buttons against their actual rendered backgrounds.\n  3. Test keyboard navigation (`Tab`, `Enter`, `Escape`, arrow keys where applicable) and verify reduced-motion mode pauses non-essential animation.\n  4. Confirm every image/video gracefully degrades to its tinted fallback surface if offline.",
+      "promptScore": 100,
+      "promptVerified": true,
+      "promptHash": "806b5694de83"
+    },
+    {
+      "id": "hood",
+      "itemId": "a9e6b680-cdf0-4217-8edb-bb3385a36518",
+      "title": "Hood",
+      "description": "Hood is an immersive botanical experience that transforms a fullscreen field of lush greenery into a living, interactive editorial canvas.",
+      "type": "Template",
+      "category": "Garden",
+      "categories": [
+        "Garden",
+        "Services"
+      ],
+      "access": "Premium",
+      "isNew": true,
+      "tags": [
+        "Nature",
+        "Flowers"
+      ],
+      "editorialOrder": 88,
+      "media": [
+        {
+          "url": "https://obsydian.website/media/5dac8b60-b5c7-4816-b637-1521341916fb",
+          "mime": "video/webm"
+        },
+        {
+          "url": "https://obsydian.website/media/8aaf101f-1bc8-4784-9336-dfe4a41ffed4",
+          "mime": "image/webp"
+        }
+      ],
+      "likes": 0,
+      "accent": "#86EFAC",
+      "bgTone": "#050A06",
+      "surfaceTone": "#0E1810",
+      "headingFont": "Bricolage Grotesque",
+      "bodyFont": "Hanken Grotesk",
+      "prompt": "Build **Hood**, a production-ready, high-craft garden website template with crisp dark-mode polish, strong visual hierarchy, and smooth 60fps interaction.\n\n### 1. Role & Creative Direction\nDesign and implement `hood` as a cohesive, gallery-grade digital experience (Categories: Garden, Services) (Tags: Nature, Flowers).\nCore visual concept to execute faithfully:\n> Hood is an immersive botanical experience that transforms a fullscreen field of lush greenery into a living, interactive editorial canvas.\n\nAvoid generic boilerplate SaaS layouts or stock unstyled cards. Every pixel — spacing rhythm, border contrast, typography tracking, and media framing — should feel intentional and art-directed.\n\n### 2. Layout & Section Architecture\n- **Organic Floating Header**: Airy transparent-to-frosted top bar with understated serif/sans brand mark, botanical section links (`Journal`, `Spaces`, `Services`, `Visit`), and subtle consultation pill.\n- **Fullscreen Botanical Canvas Hero**: Edge-to-edge living greenery composition with soft directional sunbeams, gentle layered foliage parallax responding to pointer drift, crisp foreground editorial headline, and smooth scroll cue.\n- **Seasonal Specimen Index**: Clean editorial 3-column botanical showcase with `4 / 5` frames, Latin + common names, light/soil care icons, and calm hover caption reveals.\n- **Landscape Services Split**: Alternating full-bleed photography and calm text columns (`max-width: 58ch`) detailing residential garden architecture, native planting, and seasonal maintenance.\n- **Field Notes & Journal Strip**: Horizontal 4-card editorial strip with date stamps, concise reading-time badges, and soft dark scrims guaranteeing high legibility over leafy imagery.\n- **Closing CTA & Footer**: Serene centered consultation band framed inside soft botanical darkness, monumental muted brand wordmark with subtle light reveal, and crisp 4-column footer.\n- Maintain balanced vertical breathing room using consistent hairline dividers (`1px solid rgba(255,255,255,0.08)`), clear focal hierarchy, and disciplined grid alignment across every band.\n\n### 3. Color Palette & Surface System\nDefine these CSS custom properties at `:root` and use them consistently across every element:\n- `--bg`: `#050A06` (primary canvas background)\n- `--surface`: `#0E1810` (elevated cards, nav pills, panels)\n- `--ink`: `#F0FDF4` (primary high-contrast headline & body ink)\n- `--accent`: `#86EFAC` (focal highlights, active pills, badges, key CTAs)\n- `--muted`: `#8DA894` (secondary copy, metadata, hairline icons)\n- `--border`: `rgba(255, 255, 255, 0.10)` (primary hairline borders)\n- `--line`: `rgba(255, 255, 255, 0.06)` (section dividers & internal card rules)\nUse subtle layered depth (`inset 0 1px 0 rgba(255,255,255,0.08)` top edge + soft ambient drop shadow) rather than heavy opaque drop shadows.\n\n### 4. Typography System\n- **Display / Headings**: `Bricolage Grotesque`, fallback sans-serif — weights `500–600`, tight display tracking (`-0.03em` to `-0.055em`), crisp leading (`0.98–1.08`).\n- **Body / UI Controls**: `Hanken Grotesk`, system-ui fallback — weights `400–500`, comfortable measure (`max-width: 62ch`), `line-height: 1.55–1.7`.\n- **Fluid Scale**:\n  - Hero `h1`: `clamp(2.5rem, 5.8vw, 5.8rem)`\n  - Section `h2`: `clamp(1.85rem, 3.4vw, 3rem)`\n  - Card `h3`: `clamp(1rem, 1.25vw, 1.2rem)`\n  - Meta / Badges: `0.75rem–0.85rem` with `font-variant-numeric: tabular-nums` on numbers, counters, and indexes.\n\n### 5. Visual, Media & Depth Direction\n- Lock media containers to explicit aspect ratios (`16 / 9` for wide previews, `4 / 5` or `3 / 4` for editorial cards) with `object-fit: cover` and zero layout shift (`CLS = 0`).\n- Provide dark gradient fallback frames (`radial-gradient` tinted with `--surface` and `--accent`) if external images or videos fail to load.\n- Layer thin atmospheric scrims (`linear-gradient(to top, rgba(0,0,0,0.68), transparent 55%)`) behind any text placed over imagery to guarantee WCAG AA contrast (`>= 4.5:1`).\n- Keep interactive controls visually unified with consistent corner radii (`999px` pills, `16px–22px` cards, `10px` thumbnails) and subtle top specular highlights.\n\n### 6. Motion & Micro-Interactions\n- **Choreography**: Staggered entrance (`opacity: 0 → 1`, `translateY: 18px → 0`, `60ms` delay steps) above the fold; scroll-triggered reveals via `IntersectionObserver` below the fold; smooth hover elevation and border brightening on interactive cards.\n- **Signature Effects**: gentle breeze-like foliage parallax drift on pointer move, soft vertical scroll unmasking (`opacity` + `translateY`), and unhurried easing curves matching natural botanical motion.\n- **Performance**: Animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`) targeting steady 60fps.\n- **Reduced Motion**: Wrap all continuous loops, parallax shifts, and hover transforms in `@media (prefers-reduced-motion: reduce)` so users receive a calm static presentation.\n\n### 7. Responsive & Accessibility Rules\n- **Breakpoints**: Design fluidly from `1440px` desktop (`max-width` container + balanced `28px` gutters), `1024px` laptop, `768px` tablet (2-column grid), down to `390px` mobile (`18px` gutters, compact grid/stack, zero horizontal overflow).\n- **Semantics**: Use native `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<button>`, and `<dialog>` elements (no clickable `<div>`s).\n- **Keyboard & Focus**: Visible `:focus-visible` ring tinted with `--accent`, `Escape` closes menus/modals, full `Tab` order, descriptive `aria-label` on icon-only buttons, and meaningful `alt` text on all content images.\n- **Touch Ergonomics**: Maintain `>= 40px` comfortable tap targets on mobile buttons and ensure popovers stay clamped inside the viewport with zero edge clipping.\n\n### 8. Implementation Requirements & Acceptance Checks\n- Write clean, modular, semantic HTML5 + modern CSS (custom properties, CSS Grid, Flexbox, `clamp()`) + minimal dependency-free TypeScript/JavaScript where interactivity is needed.\n- Real domain-authentic copy only, complete implementation (no unfinished stubs), zero broken asset links, and zero console errors.\n- **Self-Test Before Finishing**:\n  1. Render and inspect at `1440px` desktop and `390px` mobile — confirm zero horizontal scroll and crisp typography hierarchy.\n  2. Verify WCAG contrast on all hero copy, badges, muted labels, and buttons against their actual rendered backgrounds.\n  3. Test keyboard navigation (`Tab`, `Enter`, `Escape`, arrow keys where applicable) and verify reduced-motion mode pauses non-essential animation.\n  4. Confirm every image/video gracefully degrades to its tinted fallback surface if offline.",
+      "promptScore": 100,
+      "promptVerified": true,
+      "promptHash": "3d8dbc537621"
+    },
+    {
+      "id": "luna-harper",
+      "itemId": "b08495c3-beea-47a1-b3e3-f5477c52bd15",
+      "title": "Luna Harper",
+      "description": "This is an immersive, editorial digital portfolio that combines expressive typography, cinematic portrait photography, an interactive 3D credential badge and a carefully paced selection of creative work. Its striking hot-pink identity, dark minimal composition and oversized vector lettering create a confident, contemporary atmosphere.",
+      "type": "Template",
+      "category": "Portfolio",
+      "categories": [
+        "Portfolio"
+      ],
+      "access": "Free",
+      "isNew": true,
+      "tags": [
+        "Personal website"
+      ],
+      "editorialOrder": 89,
+      "media": [
+        {
+          "url": "https://obsydian.website/media/5ce3e006-d788-4b96-8a64-89353384267c",
+          "mime": "video/webm"
+        },
+        {
+          "url": "https://obsydian.website/media/a31be206-ff88-4ad8-a775-c6d65f025528",
+          "mime": "image/webp"
+        }
+      ],
+      "likes": 0,
+      "accent": "#FF2E93",
+      "bgTone": "#050507",
+      "surfaceTone": "#111116",
+      "headingFont": "Bricolage Grotesque",
+      "bodyFont": "Hanken Grotesk",
+      "prompt": "Build **Luna Harper**, a production-ready, high-craft portfolio website template with crisp dark-mode polish, strong visual hierarchy, and smooth 60fps interaction.\n\n### 1. Role & Creative Direction\nDesign and implement `luna-harper` as a cohesive, gallery-grade digital experience (Categories: Portfolio) (Tags: Personal website).\nCore visual concept to execute faithfully:\n> This is an immersive, editorial digital portfolio that combines expressive typography, cinematic portrait photography, an interactive 3D credential badge and a carefully paced selection of creative work. Its striking hot-pink identity, dark minimal composition and oversized vector lettering create a confident, contemporary atmosphere.\n\nAvoid generic boilerplate SaaS layouts or stock unstyled cards. Every pixel — spacing rhythm, border contrast, typography tracking, and media framing — should feel intentional and art-directed.\n\n### 2. Layout & Section Architecture\n- **Editorial Portfolio Topbar**: Razor-clean fixed header with compact monogram, `Work`, `About`, `Press`, `Contact` links, and hot-pink availability status indicator dot.\n- **Cinematic Hero with 3D Credential Badge**: High-contrast dark hero combining oversized vector display lettering, dramatic portrait framing, and an interactive hanging/tiltable 3D lanyard credential badge that swings subtly on drag and pointer movement.\n- **Selected Work Index**: Curated vertical case-study sequence pairing oversized index numerals (`01`–`06`), bold hot-pink hover accent reveals, concise discipline tags, and crisp `16 / 10` project previews.\n- **About & Capabilities Split**: Two-column editorial biography with crisp pull-quote typography, compact awards list (`tabular-nums` years), and clean hairline dividers.\n- **Press & Contact Band**: Bold typographic CTA inviting commissions with one-click copy-email button and subtle toast feedback.\n- **Closing Wordmark & Footer**: Oversized hot-pink-tinted hover spotlight wordmark across the bottom edge above a clean minimal 4-column portfolio footer.\n- Maintain balanced vertical breathing room using consistent hairline dividers (`1px solid rgba(255,255,255,0.08)`), clear focal hierarchy, and disciplined grid alignment across every band.\n\n### 3. Color Palette & Surface System\nDefine these CSS custom properties at `:root` and use them consistently across every element:\n- `--bg`: `#050507` (primary canvas background)\n- `--surface`: `#111116` (elevated cards, nav pills, panels)\n- `--ink`: `#F7F7FA` (primary high-contrast headline & body ink)\n- `--accent`: `#FF2E93` (focal highlights, active pills, badges, key CTAs)\n- `--muted`: `#9E9EB0` (secondary copy, metadata, hairline icons)\n- `--border`: `rgba(255, 255, 255, 0.10)` (primary hairline borders)\n- `--line`: `rgba(255, 255, 255, 0.06)` (section dividers & internal card rules)\nUse subtle layered depth (`inset 0 1px 0 rgba(255,255,255,0.08)` top edge + soft ambient drop shadow) rather than heavy opaque drop shadows.\n\n### 4. Typography System\n- **Display / Headings**: `Bricolage Grotesque`, fallback sans-serif — weights `500–600`, tight display tracking (`-0.03em` to `-0.055em`), crisp leading (`0.98–1.08`).\n- **Body / UI Controls**: `Hanken Grotesk`, system-ui fallback — weights `400–500`, comfortable measure (`max-width: 62ch`), `line-height: 1.55–1.7`.\n- **Fluid Scale**:\n  - Hero `h1`: `clamp(2.5rem, 5.8vw, 5.8rem)`\n  - Section `h2`: `clamp(1.85rem, 3.4vw, 3rem)`\n  - Card `h3`: `clamp(1rem, 1.25vw, 1.2rem)`\n  - Meta / Badges: `0.75rem–0.85rem` with `font-variant-numeric: tabular-nums` on numbers, counters, and indexes.\n\n### 5. Visual, Media & Depth Direction\n- Lock media containers to explicit aspect ratios (`16 / 9` for wide previews, `4 / 5` or `3 / 4` for editorial cards) with `object-fit: cover` and zero layout shift (`CLS = 0`).\n- Provide dark gradient fallback frames (`radial-gradient` tinted with `--surface` and `--accent`) if external images or videos fail to load.\n- Layer thin atmospheric scrims (`linear-gradient(to top, rgba(0,0,0,0.68), transparent 55%)`) behind any text placed over imagery to guarantee WCAG AA contrast (`>= 4.5:1`).\n- Keep interactive controls visually unified with consistent corner radii (`999px` pills, `16px–22px` cards, `10px` thumbnails) and subtle top specular highlights.\n\n### 6. Motion & Micro-Interactions\n- **Choreography**: Staggered entrance (`opacity: 0 → 1`, `translateY: 18px → 0`, `60ms` delay steps) above the fold; scroll-triggered reveals via `IntersectionObserver` below the fold; smooth hover elevation and border brightening on interactive cards.\n- **Signature Effects**: physics-inspired pendulum tilt on the 3D credential badge, razor-crisp hot-pink cursor accent transitions on work rows, and staggered editorial headline entrances.\n- **Performance**: Animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`) targeting steady 60fps.\n- **Reduced Motion**: Wrap all continuous loops, parallax shifts, and hover transforms in `@media (prefers-reduced-motion: reduce)` so users receive a calm static presentation.\n\n### 7. Responsive & Accessibility Rules\n- **Breakpoints**: Design fluidly from `1440px` desktop (`max-width` container + balanced `28px` gutters), `1024px` laptop, `768px` tablet (2-column grid), down to `390px` mobile (`18px` gutters, compact grid/stack, zero horizontal overflow).\n- **Semantics**: Use native `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<button>`, and `<dialog>` elements (no clickable `<div>`s).\n- **Keyboard & Focus**: Visible `:focus-visible` ring tinted with `--accent`, `Escape` closes menus/modals, full `Tab` order, descriptive `aria-label` on icon-only buttons, and meaningful `alt` text on all content images.\n- **Touch Ergonomics**: Maintain `>= 40px` comfortable tap targets on mobile buttons and ensure popovers stay clamped inside the viewport with zero edge clipping.\n\n### 8. Implementation Requirements & Acceptance Checks\n- Write clean, modular, semantic HTML5 + modern CSS (custom properties, CSS Grid, Flexbox, `clamp()`) + minimal dependency-free TypeScript/JavaScript where interactivity is needed.\n- Real domain-authentic copy only, complete implementation (no unfinished stubs), zero broken asset links, and zero console errors.\n- **Self-Test Before Finishing**:\n  1. Render and inspect at `1440px` desktop and `390px` mobile — confirm zero horizontal scroll and crisp typography hierarchy.\n  2. Verify WCAG contrast on all hero copy, badges, muted labels, and buttons against their actual rendered backgrounds.\n  3. Test keyboard navigation (`Tab`, `Enter`, `Escape`, arrow keys where applicable) and verify reduced-motion mode pauses non-essential animation.\n  4. Confirm every image/video gracefully degrades to its tinted fallback surface if offline.",
+      "promptScore": 100,
+      "promptVerified": true,
+      "promptHash": "77a6abbadfad"
+    },
+    {
+      "id": "pixel-button",
+      "itemId": "0a60d5ed-5fa1-4ad0-bc71-3c804f770908",
+      "title": "Pixel Button",
+      "description": "Pixel Buttons is a refined collection of twelve interactive, pixel-powered button effects.",
+      "type": "Component",
+      "category": "Buttons",
+      "categories": [
+        "Buttons"
+      ],
+      "access": "Free",
+      "isNew": true,
+      "tags": [
+        "pixels",
+        "Hover"
+      ],
+      "editorialOrder": 90,
+      "media": [
+        {
+          "url": "https://obsydian.website/media/99fb4d8c-92ef-4464-816a-6b418aa98a5f",
+          "mime": "video/webm"
+        },
+        {
+          "url": "https://obsydian.website/media/9b99ccec-7f8b-4f13-a04f-d810ec588c35",
+          "mime": "image/webp"
+        }
+      ],
+      "likes": 0,
+      "accent": "#4ADE80",
+      "bgTone": "#060708",
+      "surfaceTone": "#111316",
+      "headingFont": "Bricolage Grotesque",
+      "bodyFont": "Hanken Grotesk",
+      "prompt": "Build **Pixel Button**, a production-ready, high-craft interactive UI component with crisp dark-mode polish, strong visual hierarchy, and smooth 60fps interaction.\n\n### 1. Role & Creative Direction\nDesign and implement `pixel-button` as a cohesive, gallery-grade digital experience (Categories: Buttons) (Tags: pixels, Hover).\nCore visual concept to execute faithfully:\n> Pixel Buttons is a refined collection of twelve interactive, pixel-powered button effects.\n\nAvoid generic boilerplate SaaS layouts or stock unstyled cards. Every pixel — spacing rhythm, border contrast, typography tracking, and media framing — should feel intentional and art-directed.\n\n### 2. Layout & Section Architecture\n- **Isolated Component Showcase Header**: Minimal dark studio header with component title, live variant count (`12 Effects`), and crisp toggle for background contrast mode (`Dark` / `Grid`).\n- **12-Effect Pixel Button Matrix**: Balanced 4×3 desktop / 2×6 tablet / 1-column mobile gallery displaying all 12 distinct interactive pixel-powered button hover effects (`Scanline`, `Dissolve`, `Matrix Rain`, `Corner Burst`, `Glitch Slice`, `Checker Reveal`, `Retro Pulse`, `Ripple Grid`, `Shimmer Bits`, `Border Chase`, `Pixel Wipe`, `Sparkle Scatter`).\n- **Interactive Button Anatomy**: Each card renders a crisp native `<button>` inside a `1px` framed stage cell with effect label, subtle pixel grid overlay rendered via crisp CSS/canvas cells, and snappy `<= 260ms` hover/focus response.\n- **Live Inspector Bar**: Clicking any button copies its clean CSS/JS snippet or selects it in a bottom dock letting developers adjust pixel size (`2px`, `4px`, `6px`), accent color swatch, and animation speed.\n- **Usage & Keyboard Spec**: Compact 3-column developer spec strip detailing zero-dependency CSS integration, `:focus-visible` parity with `:hover`, and `prefers-reduced-motion` static fallback.\n- **Minimal Studio Footer**: Clean copyright line, quick copy-all-tokens action, and concise links to related interactive UI components.\n- Maintain balanced vertical breathing room using consistent hairline dividers (`1px solid rgba(255,255,255,0.08)`), clear focal hierarchy, and disciplined grid alignment across every band.\n\n### 3. Color Palette & Surface System\nDefine these CSS custom properties at `:root` and use them consistently across every element:\n- `--bg`: `#060708` (primary canvas background)\n- `--surface`: `#111316` (elevated cards, nav pills, panels)\n- `--ink`: `#F4F6F8` (primary high-contrast headline & body ink)\n- `--accent`: `#4ADE80` (focal highlights, active pills, badges, key CTAs)\n- `--muted`: `#949CA6` (secondary copy, metadata, hairline icons)\n- `--border`: `rgba(255, 255, 255, 0.10)` (primary hairline borders)\n- `--line`: `rgba(255, 255, 255, 0.06)` (section dividers & internal card rules)\nUse subtle layered depth (`inset 0 1px 0 rgba(255,255,255,0.08)` top edge + soft ambient drop shadow) rather than heavy opaque drop shadows.\n\n### 4. Typography System\n- **Display / Headings**: `Bricolage Grotesque`, fallback sans-serif — weights `500–600`, tight display tracking (`-0.03em` to `-0.055em`), crisp leading (`0.98–1.08`).\n- **Body / UI Controls**: `Hanken Grotesk`, system-ui fallback — weights `400–500`, comfortable measure (`max-width: 62ch`), `line-height: 1.55–1.7`.\n- **Fluid Scale**:\n  - Hero `h1`: `clamp(2.5rem, 5.8vw, 5.8rem)`\n  - Section `h2`: `clamp(1.85rem, 3.4vw, 3rem)`\n  - Card `h3`: `clamp(1rem, 1.25vw, 1.2rem)`\n  - Meta / Badges: `0.75rem–0.85rem` with `font-variant-numeric: tabular-nums` on numbers, counters, and indexes.\n\n### 5. Visual, Media & Depth Direction\n- Lock media containers to explicit aspect ratios (`16 / 9` for wide previews, `4 / 5` or `3 / 4` for editorial cards) with `object-fit: cover` and zero layout shift (`CLS = 0`).\n- Provide dark gradient fallback frames (`radial-gradient` tinted with `--surface` and `--accent`) if external images or videos fail to load.\n- Layer thin atmospheric scrims (`linear-gradient(to top, rgba(0,0,0,0.68), transparent 55%)`) behind any text placed over imagery to guarantee WCAG AA contrast (`>= 4.5:1`).\n- Keep interactive controls visually unified with consistent corner radii (`999px` pills, `16px–22px` cards, `10px` thumbnails) and subtle top specular highlights.\n\n### 6. Motion & Micro-Interactions\n- **Choreography**: Staggered entrance (`opacity: 0 → 1`, `translateY: 18px → 0`, `60ms` delay steps) above the fold; scroll-triggered reveals via `IntersectionObserver` below the fold; smooth hover elevation and border brightening on interactive cards.\n- **Signature Effects**: crisp stepped pixel-grid reveals (`steps()` / GPU `transform` + `opacity`) synchronized to hover and `:focus-visible` states with zero layout shift.\n- **Performance**: Animate strictly GPU-composited properties (`transform`, `opacity`, `clip-path`) targeting steady 60fps.\n- **Reduced Motion**: Wrap all continuous loops, parallax shifts, and hover transforms in `@media (prefers-reduced-motion: reduce)` so users receive a calm static presentation.\n\n### 7. Responsive & Accessibility Rules\n- **Breakpoints**: Design fluidly from `1440px` desktop (`max-width` container + balanced `28px` gutters), `1024px` laptop, `768px` tablet (2-column grid), down to `390px` mobile (`18px` gutters, compact grid/stack, zero horizontal overflow).\n- **Semantics**: Use native `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<button>`, and `<dialog>` elements (no clickable `<div>`s).\n- **Keyboard & Focus**: Visible `:focus-visible` ring tinted with `--accent`, `Escape` closes menus/modals, full `Tab` order, descriptive `aria-label` on icon-only buttons, and meaningful `alt` text on all content images.\n- **Touch Ergonomics**: Maintain `>= 40px` comfortable tap targets on mobile buttons and ensure popovers stay clamped inside the viewport with zero edge clipping.\n\n### 8. Implementation Requirements & Acceptance Checks\n- Write clean, modular, semantic HTML5 + modern CSS (custom properties, CSS Grid, Flexbox, `clamp()`) + minimal dependency-free TypeScript/JavaScript where interactivity is needed.\n- Real domain-authentic copy only, complete implementation (no unfinished stubs), zero broken asset links, and zero console errors.\n- **Self-Test Before Finishing**:\n  1. Render and inspect at `1440px` desktop and `390px` mobile — confirm zero horizontal scroll and crisp typography hierarchy.\n  2. Verify WCAG contrast on all hero copy, badges, muted labels, and buttons against their actual rendered backgrounds.\n  3. Test keyboard navigation (`Tab`, `Enter`, `Escape`, arrow keys where applicable) and verify reduced-motion mode pauses non-essential animation.\n  4. Confirm every image/video gracefully degrades to its tinted fallback surface if offline.",
+      "promptScore": 100,
+      "promptVerified": true,
+      "promptHash": "8a86f2bb5d70"
     }
   ]
 }
