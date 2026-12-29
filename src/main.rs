@@ -159,7 +159,7 @@ async fn detail_handler(
         let html = views::render_not_found(state.store.items.len(), &state.store.explore_links(), lang);
         return (StatusCode::NOT_FOUND, Html(html)).into_response();
     };
-    let related = state.store.related(item, 10);
+    let related = state.store.related(item, 8);
     let return_to = sanitize_return_to(query.from.as_deref());
 
     let html = views::render_detail(item, &related, &state.store.explore_links(), &return_to, lang);
