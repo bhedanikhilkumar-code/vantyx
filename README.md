@@ -9,7 +9,7 @@ Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI 
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
 [![Tests](https://img.shields.io/badge/tests-11%2F11%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![Prompts](https://img.shields.io/badge/prompts-1061%20total-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![Visual QA](https://img.shields.io/badge/visually%20tested-13%20Chrome%20QA-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Visual QA](https://img.shields.io/badge/visually%20tested-24%20Chrome%20QA-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
 
 [**Open the Website**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
@@ -112,9 +112,9 @@ Vantyx uses **honest two-tier QA** rather than claiming every entry is visually 
 | Tier / Check | Result |
 | :--- | :--- |
 | Rust unit, route & MCP tests (`cargo test`) | **11 / 11 passed** (0 failed, 0 warnings) |
-| **Tier 1 — Visually Tested (Live Chrome QA)** | **13 flagship designs** built into standalone prototypes, screenshotted in headless Chrome (`1440px` + `390px`), visually compared, bugs fixed & re-checked (`91–93/100`) |
-| **Tier 2 — Reference-Rebuilt (Render Pending)** | **7 flagship designs** redesigned from live previews (exact polarity, layout & tokens), pending Chrome prototype render |
-| **Tier 3 — Structural Checks Only** | **1,041 entries** verified automatically by Rust tests (`8` sections, breakpoints, reduced-motion, a11y, zero stubs, unique SHA-256) |
+| **Tier 1 — Visually Tested (Live Chrome QA)** | **24 flagship designs** (`#1–#20` + 4 `#21–#40` archetypes) built into standalone prototypes, screenshotted in headless Chrome (`1440px` + `390px` = **48 screenshots**), visually compared, bugs fixed & re-checked (`91–93/100`) |
+| **Tier 2 — Reference-Rebuilt (Render Pending)** | **16 flagship designs** (`#21–#40`) redesigned from live previews (exact polarity, layout & tokens), pending Chrome prototype render |
+| **Tier 3 — Structural Checks Only** | **1,021 entries** verified automatically by Rust tests (`8` sections, breakpoints, reduced-motion, a11y, zero stubs, unique SHA-256) |
 | Total catalog | **1,061 designs** (`997` Templates · `64` Components · `38` Categories) |
 | Unique SHA-256 prompt hashes | **1,061 / 1,061** |
 | Source language | **100% Rust** (`.rs` modules — zero separate `.html`, `.css`, or `.js` files) |
