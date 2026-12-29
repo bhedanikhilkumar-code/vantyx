@@ -9,7 +9,7 @@ Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI 
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
 [![Tests](https://img.shields.io/badge/tests-11%2F11%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![Prompts](https://img.shields.io/badge/prompts-1061%20total-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![Visual QA](https://img.shields.io/badge/visually%20tested-40%20Chrome%20QA-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Visual QA](https://img.shields.io/badge/visually%20tested-60%20Chrome%20QA-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
 
 [**Open the Website**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
@@ -107,14 +107,14 @@ Add this entry to your MCP client configuration file (for example `claude_deskto
 
 ## Verified Quality Metrics
 
-Vantyx uses **honest two-tier QA** rather than claiming every entry is visually tested equally:
+Vantyx uses **honest three-tier QA** rather than claiming every entry is visually tested equally:
 
 | Tier / Check | Result |
 | :--- | :--- |
 | Rust unit, route & MCP tests (`cargo test`) | **11 / 11 passed** (0 failed, 0 warnings) |
-| **Tier 1 — Visually Tested (Live Chrome QA)** | **40 flagship designs** (`#1–#40` in `Featured`) built into standalone prototypes, screenshotted in headless Chrome (`1440px` + `390px` = **80 screenshots**), visually compared, bugs fixed & re-checked (`91–93/100`) |
-| **Tier 2 — Reference-Rebuilt (Render Pending)** | **20 flagship designs** (`#41–#60` in `Featured`) redesigned from live previews (exact polarity, layout & tokens), pending Chrome prototype render |
-| **Tier 3 — Structural Checks Only** | **1,001 entries** verified automatically by Rust tests (`8` sections, breakpoints, reduced-motion, a11y, zero stubs, unique SHA-256) |
+| **Tier 1 — Visually Tested (Live Chrome QA)** | **60 flagship designs** (`#1–#60` in `Featured`) built into standalone prototypes, screenshotted in headless Chrome (`1440px` + `390px` = **120 screenshots**), visually compared, bugs fixed & re-checked (`90–93/100`) |
+| **Tier 2 — Reference-Rebuilt (Render Pending)** | **31 core designs** (`#61–#91`) rebuilt from live reference previews (exact polarity, layout, typography & tokens), pending Chrome prototype render |
+| **Tier 3 — Structural Checks Only** | **970 entries** verified automatically by Rust tests (`8` sections, breakpoints, reduced-motion, a11y, zero stubs, unique SHA-256) |
 | Total catalog | **1,061 designs** (`997` Templates · `64` Components · `38` Categories) |
 | Unique SHA-256 prompt hashes | **1,061 / 1,061** |
 | Source language | **100% Rust** (`.rs` modules — zero separate `.html`, `.css`, or `.js` files) |
