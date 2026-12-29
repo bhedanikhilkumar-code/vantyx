@@ -1,6 +1,7 @@
 mod catalog;
 mod client;
 mod mcp;
+mod studio;
 mod styles;
 mod views;
 
@@ -179,15 +180,71 @@ async fn api_prompt(State(state): State<AppState>, Path(slug): Path<String>) -> 
     Json(json!({
         "id": item.id,
         "title": item.title,
+        "description": item.description,
         "type": item.item_type,
         "category": item.category,
         "access": item.access,
+        "accent": item.accent,
+        "bgTone": item.bg_tone,
+        "surfaceTone": item.surface_tone,
+        "headingFont": item.heading_font,
+        "bodyFont": item.body_font,
         "prompt": item.prompt,
         "promptScore": item.prompt_score,
         "promptVerified": item.prompt_verified,
         "promptHash": item.prompt_hash,
     }))
     .into_response()
+}
+
+#[derive(Deserialize)]
+struct RestyleQuery {
+    slug: Option<String>,
+    lang: Option<String>,
+}
+
+async fn restyle_handler(State(state): State<AppState>, Query(q): Query<RestyleQuery>) -> Response {
+    let lang = if q.lang.as_deref() == Some("pt") { "pt" } else { "en" };
+    Html(studio::render_restyle(&state.store, q.slug.as_deref(), &state.store.explore_links(), lang)).into_response()
+}
+
+async fn backgrounds_handler(State(state): State<AppState>, Query(q): Query<CatalogQuery>) -> Response {
+    Html(studio::render_backgrounds(&state.store.explore_links(), resolve_lang(&q))).into_response()
+}
+
+async fn mcp_hub_handler(State(state): State<AppState>, Query(q): Query<CatalogQuery>) -> Response {
+    Html(studio::render_mcp_hub(&state.store.stats(), &state.store.explore_links(), resolve_lang(&q))).into_response()
+}
+
+async fn studio_3d_handler(State(state): State<AppState>, Query(q): Query<CatalogQuery>) -> Response {
+    Html(studio::render_3d_studio(&state.store.explore_links(), resolve_lang(&q))).into_response()
+}
+
+async fn api_design_md(State(state): State<AppState>, Path(slug): Path<String>) -> Response {
+    let Some(item) = state.store.get_by_slug(&slug) else {
+        return (StatusCode::NOT_FOUND, "Not found").into_response();
+    };
+    let doc = studio::render_design_md(item);
+    let filename = format!("{}-DESIGN.md", item.id);
+    (
+        [
+            (header::CONTENT_TYPE, "text/markdown; charset=utf-8".to_string()),
+            (header::CONTENT_DISPOSITION, format!("attachment; filename=\"{filename}\"")),
+        ],
+        doc,
+    )
+        .into_response()
+}
+
+async fn studio_script_handler() -> Response {
+    (
+        [
+            (header::CONTENT_TYPE, "application/javascript; charset=utf-8"),
+            (header::CACHE_CONTROL, "no-cache"),
+        ],
+        studio::STUDIO_JS,
+    )
+        .into_response()
 }
 
 async fn api_download(State(state): State<AppState>, Path(slug): Path<String>) -> Response {
@@ -309,13 +366,19 @@ fn build_app(store: Arc<CatalogStore>) -> Router {
         .route("/contact", get(contact_handler))
         .route("/terms", get(terms_handler))
         .route("/privacy", get(privacy_handler))
+        .route("/restyle", get(restyle_handler))
+        .route("/backgrounds", get(backgrounds_handler))
+        .route("/mcp", get(mcp_hub_handler))
+        .route("/3d-studio", get(studio_3d_handler))
         .route("/templates/:slug", get(detail_handler))
         .route("/api/catalog", get(api_catalog))
         .route("/api/items/:slug/prompt", get(api_prompt))
+        .route("/api/items/:slug/design-md", get(api_design_md))
         .route("/api/items/:slug/download", get(api_download))
         .route("/api/contact", post(api_contact))
         .route("/static/styles.css", get(styles_handler))
         .route("/static/app.js", get(script_handler))
+        .route("/static/studio.js", get(studio_script_handler))
         .route("/health", get(health_handler))
         .layer(CompressionLayer::new())
         .with_state(state)
@@ -393,6 +456,12 @@ mod route_tests {
             "/api/items/midway-mall/download",
             "/static/styles.css",
             "/static/app.js",
+            "/static/studio.js",
+            "/restyle",
+            "/backgrounds",
+            "/mcp",
+            "/3d-studio",
+            "/api/items/midway-mall/design-md",
             "/health",
         ] {
             let res = app

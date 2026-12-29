@@ -117,6 +117,10 @@ fn render_marquee(lang: &str) -> String {
     )
 }
 
+pub fn section_line_pub() -> &'static str {
+    section_line()
+}
+
 fn render_layout(
     page_title: &str,
     active_nav: &str,
@@ -126,6 +130,20 @@ fn render_layout(
     liquid_glass: bool,
     body_html: &str,
 ) -> String {
+    render_layout_ext(page_title, active_nav, q_value, explore_links, lang, liquid_glass, true, body_html)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn render_layout_ext(
+    page_title: &str,
+    active_nav: &str,
+    q_value: &str,
+    explore_links: &[String],
+    lang: &str,
+    liquid_glass: bool,
+    include_studio_js: bool,
+    body_html: &str,
+) -> String {
     let html_lang = if lang == "pt" { "pt-BR" } else { "en" };
     let header_cls = format!(
         "site-header{}{}",
@@ -133,9 +151,15 @@ fn render_layout(
         if liquid_glass { " rocks-glass-header" } else { "" }
     );
     let lib_cls = if active_nav == "library" { "nav-current" } else { "" };
+    let studio_cls = if active_nav == "studio" { "nav-current" } else { "" };
+    let mcp_cls = if active_nav == "mcp" { "nav-current" } else { "" };
     let price_cls = if active_nav == "pricing" { "nav-current" } else { "" };
-    let contact_cls = if active_nav == "contact" { "nav-current" } else { "" };
     let liked_cls = if active_nav == "liked" { " is-active" } else { "" };
+    let studio_script = if include_studio_js {
+        r###"<script src="/static/studio.js?v=6" defer></script>"###
+    } else {
+        ""
+    };
 
     let mut explore_html = String::new();
     for cat in explore_links {
@@ -179,7 +203,7 @@ fn render_layout(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=5" />
+  <link rel="stylesheet" href="/static/styles.css?v=6" />
 </head>
 <body>
   <a class="skip-link" href="#main">{skip}</a>
@@ -190,9 +214,10 @@ fn render_layout(
 
     <nav class="nav-pill" id="main-nav" aria-label="{nav_aria}">
       <a href="{lib_href}" data-nav="library" class="{lib_cls}">{lbl_lib}</a>
-      <a href="{how_href}" data-nav="how-it-works">{lbl_how}</a>
+      <a href="/restyle" data-nav="studio" class="{studio_cls}">Studio</a>
+      <a href="/3d-studio" data-nav="3d">3D Lab</a>
+      <a href="/mcp" data-nav="mcp" class="{mcp_cls}">MCP</a>
       <a href="{price_href}" data-nav="pricing" class="{price_cls}">{lbl_price}</a>
-      <a href="{contact_href}" data-nav="contact" class="{contact_cls}">{lbl_contact}</a>
     </nav>
 
     <div class="header-actions">
@@ -220,7 +245,10 @@ fn render_layout(
         </button>
         <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" hidden>
           <a href="{lib_href}">{lbl_lib}</a>
-          <a href="{how_href}">{lbl_how}</a>
+          <a href="/restyle">Prompt Restyle Studio</a>
+          <a href="/3d-studio">3D Mesh Studio</a>
+          <a href="/backgrounds">Motion Backgrounds</a>
+          <a href="/mcp">MCP &amp; Skills</a>
           <a href="{price_href}">{lbl_price}</a>
           <a href="{contact_href}">{lbl_contact}</a>
           <a href="{liked_href}">{lbl_liked}</a>
@@ -256,6 +284,24 @@ fn render_layout(
       <button type="button" class="button secondary full" id="privacy-reset-banner">{priv_reset_banner}</button>
     </div>
     <p class="detail-status" id="privacy-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog id="quick-preview-dialog" class="notice-dialog quick-preview-dialog" aria-labelledby="qv-title" closedby="any">
+    <button type="button" class="icon-button close-dialog" id="qv-close" aria-label="Close preview">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="qv-media"><img id="qv-img" alt="Prompt preview" hidden /></div>
+    <h2 id="qv-title">Preview</h2>
+    <p class="qv-meta" id="qv-meta"></p>
+    <p class="qv-desc" id="qv-desc"></p>
+    <pre class="prompt-pre qv-prompt" id="qv-prompt"></pre>
+    <div class="qv-actions">
+      <button type="button" class="button white small" id="qv-copy-btn">Copy prompt</button>
+      <a class="button secondary small" id="qv-restyle-link" href="/restyle">Restyle</a>
+      <a class="button secondary small" id="qv-designmd-link" href="#">DESIGN.md</a>
+      <a class="button subtle small" id="qv-open-link" href="/library">Open page</a>
+    </div>
+    <p class="detail-status" id="qv-status" role="status" aria-live="polite"></p>
   </dialog>
 
   {body_html}
@@ -309,10 +355,12 @@ fn render_layout(
         <div>
           <h3>{foot_links}</h3>
           <ul>
+            <li><a href="/restyle">Prompt Restyle Studio</a></li>
+            <li><a href="/3d-studio">3D Mesh Studio</a></li>
+            <li><a href="/backgrounds">Motion Backgrounds</a></li>
+            <li><a href="/mcp">MCP &amp; Skills Setup</a></li>
             <li><a href="{how_href}">{lbl_how}</a></li>
             <li><a href="{faq_href}">{foot_faq}</a></li>
-            <li><a href="{price_cmp_href}">{foot_compare}</a></li>
-            <li><a href="{single_href}">{foot_single}</a></li>
             <li><a href="{contact_href}">{lbl_contact}</a></li>
             <li><a href="/?hero=rocks">{foot_rocks}</a></li>
           </ul>
@@ -331,7 +379,8 @@ fn render_layout(
     </div>
   </footer>
 
-  <script src="/static/app.js?v=5" defer></script>
+  <script src="/static/app.js?v=6" defer></script>
+  {studio_script}
 </body>
 </html>"###,
         skip = say(lang, "Skip to content", "Pular para o conteúdo"),
@@ -341,8 +390,6 @@ fn render_layout(
         how_href = format!("{}#how-it-works", with_lang("/", lang)),
         faq_href = format!("{}#faq", with_lang("/", lang)),
         price_href = with_lang("/pricing", lang),
-        price_cmp_href = format!("{}#compare", with_lang("/pricing", lang)),
-        single_href = format!("{}#single-prompt", with_lang("/pricing", lang)),
         contact_href = with_lang("/contact", lang),
         liked_href = with_lang("/liked", lang),
         terms_href = with_lang("/terms", lang),
@@ -375,8 +422,6 @@ fn render_layout(
         foot_exp = say(lang, "Explore", "Explorar"),
         foot_links = say(lang, "Useful links", "Links úteis"),
         foot_faq = say(lang, "Questions &amp; answers", "Perguntas e respostas"),
-        foot_compare = say(lang, "Compare access", "Comparar acesso"),
-        foot_single = say(lang, "Single prompts", "Prompts avulsos"),
         foot_rocks = say(lang, "Interactive rocks hero", "Hero interativo rocks"),
         foot_terms = say(lang, "Terms of use", "Termos de uso"),
         foot_privacy = say(lang, "Privacy policy", "Política de privacidade"),
@@ -437,6 +482,7 @@ fn render_card(item: &CatalogItem, idx: usize, from_url: &str, lang: &str) -> St
     {HEART_SVG_14}
     <span data-like-count>{likes}</span>
   </button>
+  <button type="button" class="card-quick-view" data-quick-view data-slug="{id}" data-title="{title}" aria-label="Quick view {title}">Quick view</button>
 </article>"###,
         shape = item.card_shape(&idx),
         bg = esc(&item.bg_tone),
@@ -888,6 +934,10 @@ pub fn render_liked(stats: &CatalogStats, explore_links: &[String], lang: &str) 
       <a class="button white" href="{lib_href}">Explore the library</a>
     </div>
   </section>
+  <section class="library-section" aria-label="Recent copy history">
+    <div class="related-heading"><h2>Recently copied</h2><a class="text-link" href="/restyle">Open Restyle Studio ↗</a></div>
+    <div id="copy-history-list" class="history-grid"><p class="studio-muted">Prompts you copy will appear here locally.</p></div>
+  </section>
 </main>"###,
         h1 = say(lang, "Your liked designs.", "Seus designs curtidos."),
         p = say(lang, "Saved locally in your browser — no account required.", "Salvos localmente no seu navegador — sem login."),
@@ -1109,6 +1159,10 @@ pub fn render_detail(
         <div class="detail-action-row">
           <a class="button subtle full" href="/api/items/{id}/download" download="{id}-prompt.txt">{lbl_dl}</a>
           <button type="button" class="button subtle" id="copy-link-btn" aria-label="Copy link">{LINK_SVG}</button>
+        </div>
+        <div class="detail-action-row detail-studio-row">
+          <a class="button secondary small full" href="/restyle?slug={id}">Restyle prompt</a>
+          <a class="button secondary small full" href="/api/items/{id}/design-md" download="{id}-DESIGN.md">DESIGN.md</a>
         </div>
         <p class="detail-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
