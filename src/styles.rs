@@ -261,6 +261,9 @@ dialog::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(8p
 .prompt-panel-head small { color: #8e8e8e; font-size: .78rem; }
 .prompt-panel-head code { color: #cfcfcf; font-family: ui-monospace, monospace; }
 .verified-pill { padding: 4px 10px; border-radius: 999px; background: rgba(155,255,89,.14); border: 1px solid rgba(155,255,89,.35); color: var(--accent); font-size: .76rem; font-weight: 600; white-space: nowrap; }
+.verified-pill.structural { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: #b7b7b7; }
+.visual-notes-bar { margin: 0; padding: 10px 20px; border-bottom: 1px solid #1e1e1e; background: rgba(155,255,89,.04); color: #b9d7a8; font-size: .78rem; line-height: 1.5; }
+.visual-notes-bar.pending { background: rgba(255,255,255,.02); color: #8c8c8c; }
 .prompt-pre { margin: 0; padding: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .82rem; line-height: 1.65; color: #e6e6e6; white-space: pre-wrap; word-break: break-word; max-height: 620px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #444 transparent; }
 
 .detail-info { position: sticky; top: 106px; display: flex; flex-direction: column; gap: 18px; }

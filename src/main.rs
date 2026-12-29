@@ -193,6 +193,9 @@ async fn api_prompt(State(state): State<AppState>, Path(slug): Path<String>) -> 
         "promptScore": item.prompt_score,
         "promptVerified": item.prompt_verified,
         "promptHash": item.prompt_hash,
+        "visualVerified": item.visual_verified,
+        "visualScore": item.visual_score,
+        "visualNotes": item.visual_notes,
     }))
     .into_response()
 }
@@ -351,6 +354,7 @@ async fn health_handler(State(state): State<AppState>) -> Response {
         "version": state.store.version,
         "items": stats.total,
         "verifiedPrompts": state.store.all_verified_count(),
+        "visuallyVerifiedPrompts": state.store.all_visual_verified_count(),
         "mcpSupported": true,
     }))
     .into_response()

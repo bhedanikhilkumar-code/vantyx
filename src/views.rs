@@ -109,7 +109,7 @@ fn render_marquee(lang: &str) -> String {
         )
     } else {
         format!(
-            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 1,061 verified prompts</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Restyle Studio &amp; 3D Mesh Lab</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · MIT · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 1,061 prompts · Honest 2-tier QA</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Restyle Studio &amp; 3D Mesh Lab</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · MIT · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
         )
     };
     format!(
@@ -768,7 +768,7 @@ pub fn render_home(
         <div class="plan-heading"><h3>Full Open Library</h3><span class="lifetime-label">All Unlocked</span></div>
         <p class="plan-intro">Every single template and component unlocked locally.</p>
         <div class="price">{total}</div>
-        <p class="plan-period">{verified}/{total} verified · 100% Rust</p>
+        <p class="plan-period">{vis_verified} visually tested · {verified} structural</p>
         <a class="button white full" href="{lib_href}">Explore all prompts</a>
         <ul>
           <li><div><span class="chk">{CHECK_14_SVG}</span><span>{templates} Website Templates</span></div></li>
@@ -821,7 +821,7 @@ pub fn render_home(
     <div class="faq-list">
       <details><summary>What is Vantyx?{PLUS_SVG}</summary><p>An open-source, 100% Rust prompt catalog built with Axum. It serves {total} website template and UI component blueprints with instant search, cross-filtered categories, and zero login walls.</p></details>
       <details><summary>Can I use Vantyx through MCP?{PLUS_SVG}</summary><p>Yes! Run <code>vantyx --mcp</code> to launch the built-in stdio MCP server so AI assistants can search prompts, list categories, inspect stats, and fetch full verified prompts directly.</p></details>
-      <details><summary>How are the prompts verified?{PLUS_SVG}</summary><p>Every single prompt runs through automated Rust unit tests (<code>cargo test</code>) confirming minimum length, all 8 architectural sections, valid hex palette tokens, responsive breakpoints (1440px and 390px), reduced-motion rules, accessibility requirements, zero dummy stubs, and unique SHA-256 hashes.</p></details>
+      <details><summary>How are the prompts verified?{PLUS_SVG}</summary><p>We use honest two-tier verification: <strong>Structural Checks</strong> run automatically on all {total} prompts via <code>cargo test</code> (8 sections, hex palette tokens, 1440px/390px breakpoints, reduced-motion, a11y, zero stubs, unique SHA-256 hash). <strong>Visually Tested</strong> prompts ({vis_verified} flagship designs so far) are additionally built into live prototypes, screenshotted in headless Chrome at desktop &amp; mobile widths, visually compared against the reference preview, and iterated until layout, colors, and UI details match.</p></details>
       <details><summary>Do I need an account or API key?{PLUS_SVG}</summary><p>No. Every prompt is free to view, copy, and download with no sign-in, no subscription, and no daily copy limit. Liked designs are saved locally in your browser.</p></details>
       <details><summary>Can I run Vantyx locally?{PLUS_SVG}</summary><p>Yes — just run <code>cargo run --release</code>. Everything is compiled directly into one single native Rust binary.</p></details>
     </div>
@@ -850,7 +850,7 @@ pub fn render_home(
         cta_free = say(lang, "Free tier", "Grátis"),
         cta_liked = say(lang, "Liked designs", "Designs curtidos"),
         acc_h2 = say(lang, "Everything open. Zero sign-in.", "Tudo aberto. Zero login."),
-        acc_p = say(lang, "Every design ships with a full 8-section verified prompt — tested automatically by Rust unit tests.", "Cada design traz um prompt verificado de 8 seções — testado automaticamente em Rust."),
+        acc_p = say(lang, "Honest two-tier QA: flagship prompts are visually built, screenshotted, and iterated in Chrome; all others pass automated Rust structural checks.", "QA honesto em duas camadas: prompts principais são testados visualmente no Chrome; os demais passam por checagens estruturais em Rust."),
         cmp_btn = say(lang, "Compare everything included", "Comparar tudo incluído"),
         how_kicker = say(lang, "How it Works", "Como funciona"),
         how_h2 = say(lang, "Find it. Prompt it. Make it yours.", "Encontre. Use o prompt. Dê seu toque."),
@@ -868,6 +868,7 @@ pub fn render_home(
         components = stats.components,
         categories = stats.categories,
         verified = stats.verified,
+        vis_verified = stats.visual_verified,
     );
 
     render_layout("Vantyx | A better place to start", "home", &page_data.state.q, explore_links, lang, rocks_hero, &body)
@@ -917,7 +918,7 @@ pub fn render_library(stats: &CatalogStats, page_data: &CatalogPage, explore_lin
   <div id="top"></div>
   <header class="library-hero">
     <h1>{h1}</h1>
-    <p>{total} verified prompts ({templates} websites, {components} components). Free · Zero sign-in.</p>
+    <p>{vis_verified} visually tested · {total} total ({templates} websites, {components} components). Free · Zero sign-in.</p>
   </header>
   <section id="library" class="library-section" aria-label="Prompt library">
     <form class="library-search" action="/library" method="get" data-live-search-form>
@@ -935,6 +936,7 @@ pub fn render_library(stats: &CatalogStats, page_data: &CatalogPage, explore_lin
         h1 = say(lang, "Find your next starting point.", "Encontre seu próximo ponto de partida."),
         ph = say(lang, "Find your next starting point...", "Encontre seu próximo ponto de partida..."),
         total = stats.total,
+        vis_verified = stats.visual_verified,
         templates = stats.templates,
         components = stats.components,
         q = esc(&page_data.state.q),
@@ -985,7 +987,8 @@ pub fn render_pricing(stats: &CatalogStats, explore_links: &[String], lang: &str
         <tbody>
           <tr><td>Website templates</td><td>✓ Included</td><td>✓ Included</td><td>✓ All {templates}</td></tr>
           <tr><td>UI components</td><td>✓ Included</td><td>✓ Included</td><td>✓ All {components}</td></tr>
-          <tr><td>Verified 8-section prompts</td><td>✓ 100/100</td><td>✓ 100/100</td><td>✓ {verified}/{total}</td></tr>
+          <tr><td>Structural 8-section checks</td><td>✓ Passed</td><td>✓ Passed</td><td>✓ {verified}/{total}</td></tr>
+          <tr><td>Visual build + screenshot QA</td><td>Core set</td><td>Core set</td><td>✓ {vis_verified} tested</td></tr>
           <tr><td>Daily copy limit</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
           <tr><td>Download <code>.txt</code> spec</td><td>✓</td><td>✓</td><td>✓</td></tr>
           <tr><td>Built-in MCP server (<code>--mcp</code>)</td><td>✓</td><td>✓</td><td>✓</td></tr>
@@ -1009,6 +1012,7 @@ pub fn render_pricing(stats: &CatalogStats, explore_links: &[String], lang: &str
         templates = stats.templates,
         components = stats.components,
         verified = stats.verified,
+        vis_verified = stats.visual_verified,
         total = stats.total,
         lib_href = with_lang("/library", lang),
     );
@@ -1119,6 +1123,23 @@ pub fn render_detail(
 
     let related_grid = render_grid(related, return_to, lang);
     let access_cls = if item.is_premium() { "premium" } else { "free" };
+    let (badge_cls, badge_lbl, verify_fact, prompt_heading, notes_html) = if item.visual_verified {
+        (
+            "verified-pill",
+            format!("✓ Visually Tested · {}/100", item.visual_score),
+            format!("{}/100 · Visually Tested", item.visual_score),
+            "Visually Tested Prompt",
+            format!(r###"<p class="visual-notes-bar"><strong>Visual QA:</strong> {}</p>"###, esc(&item.visual_notes)),
+        )
+    } else {
+        (
+            "verified-pill structural",
+            "Structural Only".to_string(),
+            "Structural Check Only".to_string(),
+            "Prompt Blueprint",
+            r###"<p class="visual-notes-bar pending">Automated 8-section structural checks passed. Real headless-browser visual build-test pending for this entry.</p>"###.to_string(),
+        )
+    };
 
     let body = format!(
         r###"<main id="main" class="detail-main">
@@ -1153,11 +1174,12 @@ pub fn render_detail(
       <section class="prompt-panel" aria-label="Full AI Prompt">
         <div class="prompt-panel-head">
           <div>
-            <h2>Full Verified Prompt</h2>
-            <small>Hash <code>{hash}</code> · Score {score}/100</small>
+            <h2>{prompt_heading}</h2>
+            <small>Hash <code>{hash}</code></small>
           </div>
-          <span class="verified-pill">✓ Test Passed</span>
+          <span class="{badge_cls}">{badge_lbl}</span>
         </div>
+        {notes_html}
         <pre class="prompt-pre" id="full-prompt-text">{prompt}</pre>
       </section>
     </div>
@@ -1200,7 +1222,7 @@ pub fn render_detail(
         <div><dt>Type</dt><dd>{itype}</dd></div>
         <div><dt>Categories</dt><dd>{cats}</dd></div>
         <div><dt>Typography</dt><dd>{hf} / {bf}</dd></div>
-        <div><dt>Verification</dt><dd>{score}/100 · Rust Verified</dd></div>
+        <div><dt>Verification</dt><dd>{verify_fact}</dd></div>
         <div><dt>Access</dt><dd>Free · No sign-in</dd></div>
       </dl>
 
@@ -1238,7 +1260,6 @@ pub fn render_detail(
         surface = esc(&item.surface_tone),
         accent = esc(&item.accent),
         hash = esc(&item.prompt_hash),
-        score = item.prompt_score,
         itype = esc(&item.item_type),
         access = esc(&item.access),
         cats = esc(&item.categories_joined()),

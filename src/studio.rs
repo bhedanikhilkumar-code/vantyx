@@ -585,7 +585,7 @@ pub const STUDIO_JS: &str = r####"(() => {
       const r = await fetch(`/api/items/${encodeURIComponent(slug)}/prompt`);
       const d = await r.json();
       if (titleEl) titleEl.textContent = d.title || slug;
-      if (metaEl) metaEl.textContent = `${d.type} · ${d.category} · ${d.promptScore}/100 verified`;
+      if (metaEl) metaEl.textContent = d.visualVerified ? `${d.type} · ${d.category} · Visually Tested (${d.visualScore}/100)` : `${d.type} · ${d.category} · Structural Check Only`;
       if (descEl) descEl.textContent = d.description || "";
       if (promptEl) promptEl.textContent = d.prompt || "";
     } catch {

@@ -8,7 +8,8 @@ Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI 
 [![Language: 100% Rust](https://img.shields.io/badge/Language-100%25%20Rust-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
 [![Tests](https://img.shields.io/badge/tests-11%2F11%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![Prompts](https://img.shields.io/badge/prompts-1061%2F1061%20verified-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Prompts](https://img.shields.io/badge/prompts-1061%20total-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Visual QA](https://img.shields.io/badge/visually%20tested-13%20Chrome%20QA-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
 
 [**Open the Website**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
@@ -60,7 +61,7 @@ PORT=8080 vantyx
 
 > **Quick tips while browsing**
 > - Press **`⌘ K`** (or **`Ctrl + K`**) to jump straight to search.
-> - Filter by **Websites** / **Components**, **Free** / **Premium**, **28 categories**, and sort by **Featured**, **Recent**, or **Popular**.
+> - Filter by **Websites** / **Components**, **Free** / **Premium**, **38 categories**, and sort by **Featured**, **Recent**, or **Popular**.
 > - On any design page, switch between **Desktop** and **Mobile** preview, inspect color swatches, click **Copy full prompt**, or click **Download `.txt`**.
 > - Tap the **heart** icon to bookmark designs locally — no sign-in required.
 
@@ -89,10 +90,10 @@ Add this entry to your MCP client configuration file (for example `claude_deskto
 
 | Tool Name | What it does |
 | :--- | :--- |
-| `vantyx_stats` | Get catalog totals (69 designs, 52 websites, 17 components, 28 categories, verified count) |
+| `vantyx_stats` | Get catalog totals (1,061 designs, 997 websites, 64 components, 38 categories, structural & visual QA counts) |
 | `vantyx_list_categories` | List every active category with its live item count |
 | `vantyx_search_prompts` | Search & filter by keyword (`q`), `type`, `category`, `access`, `sort`, and `limit` |
-| `vantyx_get_prompt` | Fetch the full verified 8-section prompt, palette, fonts, score & SHA-256 hash by `slug` |
+| `vantyx_get_prompt` | Fetch the full 8-section prompt, palette, fonts, verification tier (`visualVerified` / `visualScore` / `visualNotes`) & SHA-256 hash by `slug` |
 | `vantyx_download_prompt` | Return a clean plain-text prompt document with metadata header ready to save |
 
 ### 3. Example Prompts to Ask Your AI Assistant
@@ -106,16 +107,16 @@ Add this entry to your MCP client configuration file (for example `claude_deskto
 
 ## Verified Quality Metrics
 
-Every release runs automated Rust tests covering catalog logic, HTTP routes, MCP protocol responses, and all 69 prompts:
+Vantyx uses **honest two-tier QA** rather than claiming every entry is visually tested equally:
 
-| Check | Result |
+| Tier / Check | Result |
 | :--- | :--- |
 | Rust unit, route & MCP tests (`cargo test`) | **11 / 11 passed** (0 failed, 0 warnings) |
-| Verified prompts (`100/100` score) | **1,061 / 1,061** (`997` Templates · `64` Components · `38` Categories) |
+| **Tier 1 — Visually Tested (Live Chrome QA)** | **13 flagship designs** built into standalone prototypes, screenshotted in headless Chrome (`1440px` + `390px`), visually compared, bugs fixed & re-checked (`91–93/100`) |
+| **Tier 2 — Reference-Rebuilt (Render Pending)** | **7 flagship designs** redesigned from live previews (exact polarity, layout & tokens), pending Chrome prototype render |
+| **Tier 3 — Structural Checks Only** | **1,041 entries** verified automatically by Rust tests (`8` sections, breakpoints, reduced-motion, a11y, zero stubs, unique SHA-256) |
+| Total catalog | **1,061 designs** (`997` Templates · `64` Components · `38` Categories) |
 | Unique SHA-256 prompt hashes | **1,061 / 1,061** |
-| Prompt length (min / avg / max) | **5,016** / **6,094** / **6,736** characters |
-| Sections per prompt | **8 / 8** (Role, Layout, Hex Palette, Typography, Media, Motion, A11y/Responsive, Self-Test) |
-| Responsive & accessibility rules | `1440px` + `390px`, `prefers-reduced-motion`, `focus-visible`, `aria-label` |
 | Source language | **100% Rust** (`.rs` modules — zero separate `.html`, `.css`, or `.js` files) |
 
 ---

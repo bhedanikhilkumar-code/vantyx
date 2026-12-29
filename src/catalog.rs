@@ -40,6 +40,12 @@ pub struct CatalogItem {
     pub prompt_score: u8,
     pub prompt_verified: bool,
     pub prompt_hash: String,
+    #[serde(default)]
+    pub visual_verified: bool,
+    #[serde(default)]
+    pub visual_score: u8,
+    #[serde(default)]
+    pub visual_notes: String,
 }
 
 impl CatalogItem {
@@ -194,6 +200,7 @@ pub struct CatalogStats {
     pub components: usize,
     pub categories: usize,
     pub verified: usize,
+    pub visual_verified: usize,
 }
 
 impl CatalogStore {
@@ -232,6 +239,7 @@ impl CatalogStore {
             components: self.items.iter().filter(|i| i.item_type == "Component").count(),
             categories: cats.len(),
             verified: self.items.iter().filter(|i| i.prompt_verified).count(),
+            visual_verified: self.items.iter().filter(|i| i.visual_verified).count(),
         }
     }
 
@@ -241,6 +249,10 @@ impl CatalogStore {
 
     pub fn all_verified_count(&self) -> usize {
         self.items.iter().filter(|i| i.prompt_verified).count()
+    }
+
+    pub fn all_visual_verified_count(&self) -> usize {
+        self.items.iter().filter(|i| i.visual_verified).count()
     }
 
     pub fn related(&self, target: &CatalogItem, limit: usize) -> Vec<CatalogItem> {
@@ -446,12 +458,25 @@ impl CatalogStore {
     }
 
     pub fn format_download_document(&self, item: &CatalogItem) -> String {
+        let status_label = if item.visual_verified {
+            format!("Visually Tested ({}/100)", item.visual_score)
+        } else if item.prompt_verified {
+            "Structural Check Only (visual test pending)".to_string()
+        } else {
+            "Draft".to_string()
+        };
+        let notes_line = if item.visual_verified && !item.visual_notes.is_empty() {
+            format!("Visual QA Notes: {}\n", item.visual_notes)
+        } else {
+            String::new()
+        };
         format!(
             "# {title}\n\
              Type: {item_type}\n\
              Categories: {cats}\n\
              Original Tier: {access} (Unlocked Free in Vantyx)\n\
-             Prompt Score: {score}/100 ({verified})\n\
+             Verification: {status_label}\n\
+             {notes_line}\
              Hash: {hash}\n\
              Palette: bg {bg} | surface {surface} | accent {accent}\n\
              Fonts: {hf} / {bf}\n\n\
@@ -461,12 +486,8 @@ impl CatalogStore {
             item_type = item.item_type,
             cats = item.categories_joined(),
             access = item.access,
-            score = item.prompt_score,
-            verified = if item.prompt_verified {
-                "Verified"
-            } else {
-                "Draft"
-            },
+            status_label = status_label,
+            notes_line = notes_line,
             hash = item.prompt_hash,
             bg = item.bg_tone,
             surface = item.surface_tone,
@@ -572,10 +593,23 @@ mod tests {
             assert!(!low.contains("lorem ipsum"), "dummy copy in {}", item.id);
             assert!(!low.contains("todo:"), "todo stub in {}", item.id);
             assert!(
-                item.prompt_verified && item.prompt_score == 100,
-                "prompt not marked verified 100% for {}",
+                item.prompt_verified,
+                "prompt not marked structurally verified for {}",
                 item.id
             );
+            if item.visual_verified {
+                assert!(
+                    item.visual_score >= 80 && item.visual_score <= 100,
+                    "invalid visual_score {} for {}",
+                    item.visual_score,
+                    item.id
+                );
+                assert!(
+                    !item.visual_notes.trim().is_empty(),
+                    "missing visual_notes for visually verified item {}",
+                    item.id
+                );
+            }
             assert!(
                 seen_hashes.insert(item.prompt_hash.clone()),
                 "duplicate prompt hash for {}",

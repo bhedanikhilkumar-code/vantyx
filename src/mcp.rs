@@ -173,6 +173,8 @@ fn call_tool(store: &CatalogStore, params: &Value) -> Result<Value, (i32, String
                         "category": i.category,
                         "access": i.access,
                         "promptScore": i.prompt_score,
+                        "visualVerified": i.visual_verified,
+                        "visualScore": i.visual_score,
                         "accent": i.accent,
                         "urlPath": format!("/templates/{}", i.id)
                     })
@@ -206,6 +208,9 @@ fn call_tool(store: &CatalogStore, params: &Value) -> Result<Value, (i32, String
                 "typography": { "heading": item.heading_font, "body": item.body_font },
                 "promptScore": item.prompt_score,
                 "promptVerified": item.prompt_verified,
+                "visualVerified": item.visual_verified,
+                "visualScore": item.visual_score,
+                "visualNotes": item.visual_notes,
                 "promptHash": item.prompt_hash,
                 "prompt": item.prompt
             }))
