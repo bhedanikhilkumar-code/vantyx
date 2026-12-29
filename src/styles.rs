@@ -656,6 +656,10 @@ dialog::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(8p
 }
 
 /* Studio Suite: Restyle, 3D Mesh Studio, Motion Backgrounds, MCP Hub & Quick View */
+.collection-tabs { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; margin-bottom: 18px; border-radius: 999px; background: #0a0a0a; border: 1px solid #262626; }
+.collection-tab { padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 500; color: #9a9a9a; transition: background .16s, color .16s; white-space: nowrap; }
+.collection-tab:hover { color: #fff; background: #181818; }
+.collection-tab.is-active { color: #f2f2f2; background: #222; box-shadow: inset 0 0 0 1px #363636; }
 .studio-hero { padding-bottom: 18px; }
 .studio-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 20px; border-radius: 999px; background: #0a0a0a; border: 1px solid #282828; }
 .studio-tab { padding: 8px 15px; border-radius: 999px; font-size: .85rem; font-weight: 500; color: #aaa; transition: background .16s, color .16s; }

@@ -105,15 +105,34 @@ fn brand_lockup() -> String {
 fn render_marquee(lang: &str) -> String {
     let group = if lang == "pt" {
         format!(
-            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Gratuito · 91 prompts verificados</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Servidor MCP integrado (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero login · Zero paywall</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Código aberto MIT em Rust</span>{SPARKLE_SEP_SVG}</div>"###
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Gratuito · 1,061 prompts verificados</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Servidor MCP integrado (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Restyle Studio &amp; 3D Mesh Lab</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero login · MIT · Rust</span>{SPARKLE_SEP_SVG}</div>"###
         )
     } else {
         format!(
-            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 91 verified prompts</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · Zero paywall</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">MIT Licensed · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 1,061 verified prompts</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Restyle Studio &amp; 3D Mesh Lab</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · MIT · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
         )
     };
     format!(
         r###"<div class="announcement-bar promo-banner" id="announcement-bar" role="region" aria-label="Announcement"><div class="promo-banner-viewport"><div class="announcement-track promo-banner-track">{group}{group}{group}{group}</div></div><button type="button" class="announcement-close" id="announcement-close" aria-label="Dismiss banner">×</button></div>"###
+    )
+}
+
+fn render_collection_tabs(state_cat: &str, state_sort: &str, total: usize, lang: &str) -> String {
+    let is_all = state_cat == "All designs" && state_sort != "Popular";
+    let is_3d = state_cat == "3D";
+    let is_motion = state_cat == "Hero Sections" || state_cat == "Backgrounds";
+    let is_feat = state_cat == "All designs" && state_sort == "Featured";
+    let tab = |href: &str, active: bool, lbl: &str| -> String {
+        let cls = if active { "collection-tab is-active" } else { "collection-tab" };
+        format!(r###"<a class="{cls}" href="{href}">{lbl}</a>"###)
+    };
+    let l_all = format!("{} ({total})", say(lang, "All", "Todos"));
+    format!(
+        r###"<nav class="collection-tabs" aria-label="Collections">{}{}{}{}</nav>"###,
+        tab(&with_lang("/library", lang), is_all && !is_feat, &l_all),
+        tab(&with_lang("/library?sort=Featured", lang), is_feat, say(lang, "Featured", "Destaques")),
+        tab(&with_lang("/library?category=3D", lang), is_3d, "3D"),
+        tab(&with_lang("/library?category=Hero+Sections", lang), is_motion, "Motion"),
     )
 }
 
@@ -197,13 +216,13 @@ pub fn render_layout_ext(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title_e}</title>
-  <meta name="description" content="Open-source Rust library of 91 verified website templates and interactive UI component prompts — 100% free, zero sign-in." />
+  <meta name="description" content="Open-source Rust library of 1,061 verified website templates and interactive UI component prompts — 100% free, zero sign-in." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath d='M16 1 30 10 26 29 16 35 3 26 2 10Z' fill='%23f2f2f2'/%3E%3Cpath d='m16 1-5 15 5 19 4-19Z' fill='%235c5c5c'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=6" />
+  <link rel="stylesheet" href="/static/styles.css?v=7" />
 </head>
 <body>
   <a class="skip-link" href="#main">{skip}</a>
@@ -379,7 +398,7 @@ pub fn render_layout_ext(
     </div>
   </footer>
 
-  <script src="/static/app.js?v=6" defer></script>
+  <script src="/static/app.js?v=7" defer></script>
   {studio_script}
 </body>
 </html>"###,
@@ -716,6 +735,7 @@ pub fn render_home(
   {line}
 
   <section id="library" class="library-section" aria-label="Prompt library">
+    {home_tabs}
     {toolbar}
     <div class="catalog-grid" id="catalog-grid">{grid}</div>
     <div class="empty-state" id="catalog-empty"{home_empty_hidden}><h2>No designs found.</h2><p>Try another search or clear your filters.</p><button type="button" class="button white" data-empty-clear>Clear all</button></div>
@@ -822,6 +842,7 @@ pub fn render_home(
   </section>
 </main>"###,
         hero_cls = if rocks_hero { "hero rocks-hero" } else { "hero" },
+        home_tabs = render_collection_tabs(&page_data.state.category, &page_data.state.sort, stats.total, lang),
         home_empty_hidden = if page_data.total == 0 { "" } else { " hidden" },
         hero_h1 = say(lang, "Great websites start<br/>with a great prompt.", "Grandes sites começam<br/>com um grande prompt."),
         hero_p = say(lang, &format!("{} verified website template and UI component prompts.<br/>100% open-source Rust. Zero sign-in. Zero paywall.", stats.total), &format!("{} prompts verificados de sites e componentes.<br/>100% Rust open-source. Zero login. Zero paywall.", stats.total)),
@@ -904,6 +925,7 @@ pub fn render_library(stats: &CatalogStats, page_data: &CatalogPage, explore_lin
       {hidden_inputs}
       <input id="library-catalog-search" type="search" name="q" value="{q}" maxlength="120" placeholder="{ph}" aria-label="Search prompts" />
     </form>
+    {lib_tabs}
     {toolbar}
     <div class="catalog-grid" id="catalog-grid" data-infinite="true">{grid}</div>
     {load_more}
@@ -916,6 +938,7 @@ pub fn render_library(stats: &CatalogStats, page_data: &CatalogPage, explore_lin
         templates = stats.templates,
         components = stats.components,
         q = esc(&page_data.state.q),
+        lib_tabs = render_collection_tabs(&page_data.state.category, &page_data.state.sort, stats.total, lang),
     );
 
     render_layout("Library | Vantyx", "library", &page_data.state.q, explore_links, lang, false, &body)

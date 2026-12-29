@@ -535,7 +535,7 @@ mod tests {
     #[test]
     fn all_prompts_pass_quality_verification() {
         let s = store();
-        assert_eq!(s.items.len(), 91, "expected 91 catalog entries");
+        assert_eq!(s.items.len(), 1061, "expected 1061 catalog entries");
 
         let mut seen_hashes = HashSet::new();
         for item in &s.items {
@@ -603,15 +603,15 @@ mod tests {
             ..Default::default()
         };
         let res = s.query(&q, false);
-        assert_eq!(res.total, 20);
-        assert_eq!(res.items.len(), 20);
-        assert!(!res.has_more);
+        assert_eq!(res.total, 64);
+        assert_eq!(res.items.len(), PAGE_SIZE);
+        assert!(res.has_more);
 
         let all = s.query(&CatalogQuery::default(), false);
-        assert_eq!(all.total, 91);
+        assert_eq!(all.total, 1061);
         assert_eq!(all.items.len(), PAGE_SIZE);
         assert!(all.has_more);
-        assert_eq!(all.pages, 5);
+        assert_eq!(all.pages, 54);
     }
 
     #[test]
