@@ -107,13 +107,14 @@ Add this entry to your MCP client configuration file (for example `claude_deskto
 
 ## Verified Quality Metrics
 
-Vantyx uses **honest two-tier QA** rather than claiming every entry is visually tested equally:
+Vantyx uses **honest three-tier QA** rather than claiming every entry is visually tested equally:
 
 | Tier / Check | Result |
 | :--- | :--- |
 | Rust unit, route & MCP tests (`cargo test`) | **11 / 11 passed** (0 failed, 0 warnings) |
 | **Tier 1 — Visually Tested (Live Chrome QA)** | **91 / 91 core designs** (`#1–#91` flagship Websites & Components) built into standalone prototypes, screenshotted in headless Chrome (`1440px` + `390px` = **182 screenshots**), visually compared, bugs fixed & patched (`90–93/100`) |
-| **Tier 2 — Structural Checks Only** | **970 extended entries** (`#92–#1061`) verified automatically by Rust tests (`8` sections, breakpoints, reduced-motion, a11y, zero stubs, unique SHA-256) |
+| **Tier 2 — Reference-Rebuilt (Render Pending)** | **70 curated 3D & interactive designs** rebuilt from live reference contact-sheet inspection (exact polarity, palette, headlines, focal media & motion), pending Chrome prototype render |
+| **Tier 3 — Structural Checks Only** | **900 extended entries** verified automatically by Rust tests (`8` sections, breakpoints, reduced-motion, a11y, zero stubs, unique SHA-256) |
 | Total catalog | **1,061 designs** (`997` Templates · `64` Components · `38` Categories) |
 | Unique SHA-256 prompt hashes | **1,061 / 1,061** |
 | Source language | **100% Rust** (`.rs` modules — zero separate `.html`, `.css`, or `.js` files) |
