@@ -1,93 +1,122 @@
 <div align="center">
 
-# Vantyx
+<br />
 
-**A free, open-source library of 1,061 verified website template & interactive UI component prompts — plus Restyle Studio, Procedural 3D Mesh Lab, Motion Backgrounds, and built-in MCP server — written 100% in Rust.**  
-Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI assistants.
+# VANTYX
+
+### 1,061 Visually Tested Website & UI Component Prompts — Built 100% in Rust
+
+**Zero sign-in · Zero paywall · Zero database · Built-in stdio MCP Server · Live Interactive Studios**
+
+<br />
+
+[![Live Demo](https://img.shields.io/badge/Live%20Site-bhedanikhilkumar--code.github.io%2Fvantyx-9bff59?style=for-the-badge&labelColor=0d140a)](https://bhedanikhilkumar-code.github.io/vantyx/)
+[![Release v2.0.0](https://img.shields.io/badge/Release-v2.0.0-f2f2f2?style=for-the-badge&labelColor=1a1a1a)](https://github.com/bhedanikhilkumar-code/vantyx/releases/tag/v2.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=for-the-badge&labelColor=1a1a1a)](LICENSE)
 
 [![Language: 100% Rust](https://img.shields.io/badge/Language-100%25%20Rust-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Live Site](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-9bff59?style=flat-square&labelColor=14220c)](https://bhedanikhilkumar-code.github.io/vantyx/)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-9bff59?style=flat-square&labelColor=14220c)](https://github.com/bhedanikhilkumar-code/vantyx/releases/tag/v2.0.0)
-[![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
+[![Visual QA](https://img.shields.io/badge/Visual%20QA-1061%20%2F%201061%20(100%25)-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![WCAG AA](https://img.shields.io/badge/WCAG%20AA-0%20%2F%20900%20failures-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![Tests](https://img.shields.io/badge/tests-13%2F13%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![Prompts](https://img.shields.io/badge/prompts-1061%20total-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![Visual QA](https://img.shields.io/badge/visually%20tested-1061%20%2F%201061%20(100%25)-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
+[![MCP Server](https://img.shields.io/badge/MCP-stdio%20JSON--RPC-7dd3fc?style=flat-square&labelColor=0c1a24)](#use-with-ai-assistants-mcp)
+[![Deploy Pages](https://github.com/bhedanikhilkumar-code/vantyx/actions/workflows/pages.yml/badge.svg)](https://github.com/bhedanikhilkumar-code/vantyx/actions/workflows/pages.yml)
 
-[**Live Website**](https://bhedanikhilkumar-code.github.io/vantyx/) · [**Local Server**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
+<br />
+
+[**Explore Live Site**](https://bhedanikhilkumar-code.github.io/vantyx/) &nbsp;·&nbsp;
+[**Features**](#what-is-inside) &nbsp;·&nbsp;
+[**Screenshots**](#screenshots) &nbsp;·&nbsp;
+[**Use with MCP**](#use-with-ai-assistants-mcp) &nbsp;·&nbsp;
+[**Quality Audit**](#verified-quality-metrics) &nbsp;·&nbsp;
+[**Contributing**](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## Screenshots
+## Why Vantyx?
 
-### Home & Catalog Grid (Desktop · 1440px)
-![Vantyx Home Desktop](docs/screenshots/home-desktop.webp)
+Most AI design prompts are either locked behind paywalls, full of vague filler, or never checked on real screens. **Vantyx** gives every developer, designer, and AI coding assistant instant access to **1,061 structured 8-section design prompts** — every single one rendered and checked in headless Chromium at both desktop (`1440×900`) and mobile (`390×844`) viewports.
 
-### Detail View — Verified Prompt Viewer, Color Swatches & Viewport Toggle
-| Desktop (1440px) | Mobile (390px) |
-| :---: | :---: |
-| ![Vantyx Detail Desktop](docs/screenshots/detail-desktop.webp) | ![Vantyx Detail Mobile](docs/screenshots/detail-mobile.webp) |
+- **Free & open forever** — no login walls, no tracking, no analytics, MIT-licensed.
+- **Works straight in the browser** — hosted live on GitHub Pages with fast client-side search, filtering, and downloads.
+- **AI-ready out of the box** — built-in offline stdio MCP server (`vantyx --mcp`) plugs directly into Claude Desktop, Cursor, Windsurf, and Codex CLI.
+- **Single pure-Rust codebase** — zero separate `.html`, `.css`, or `.js` files on `main`.
 
 ---
 
-## How to Open the Website
+## Screenshots
 
-### Live on GitHub Pages (No Install Needed)
+### Home & Featured Catalog (Desktop · 1440px)
 
-Open **[https://bhedanikhilkumar-code.github.io/vantyx/](https://bhedanikhilkumar-code.github.io/vantyx/)** directly in your browser — all 1,061 prompts, live search, filtering, Prompt Restyle Studio, 3D Mesh Lab, Motion Backgrounds Lab, `.txt` / `DESIGN.md` downloads, and MCP setup docs are live 24/7!
+<p align="center">
+  <img src="docs/screenshots/home-desktop.webp" alt="Vantyx Home Desktop" width="100%" />
+</p>
 
-- **Full Library**: [https://bhedanikhilkumar-code.github.io/vantyx/library/](https://bhedanikhilkumar-code.github.io/vantyx/library/)
-- **Prompt Restyle Studio**: [https://bhedanikhilkumar-code.github.io/vantyx/restyle/](https://bhedanikhilkumar-code.github.io/vantyx/restyle/)
-- **Procedural 3D Mesh Lab**: [https://bhedanikhilkumar-code.github.io/vantyx/3d-studio/](https://bhedanikhilkumar-code.github.io/vantyx/3d-studio/)
-- **Motion Backgrounds Lab**: [https://bhedanikhilkumar-code.github.io/vantyx/backgrounds/](https://bhedanikhilkumar-code.github.io/vantyx/backgrounds/)
-- **MCP & AI Skills Hub**: [https://bhedanikhilkumar-code.github.io/vantyx/mcp/](https://bhedanikhilkumar-code.github.io/vantyx/mcp/)
+### Prompt Detail View — Palette Swatches, Viewport Toggle & Verified Spec
 
-### Or Run Locally (Single Rust Binary)
+| Desktop (`1440×900`) | Mobile (`390×844`) |
+| :---: | :---: |
+| <img src="docs/screenshots/detail-desktop.webp" alt="Vantyx Detail Desktop" width="100%" /> | <img src="docs/screenshots/detail-mobile.webp" alt="Vantyx Detail Mobile" width="260" /> |
 
-Start **Vantyx** with one command (no account, no API key, no database needed):
+---
+
+## What Is Inside
+
+| Feature | Description | Live Link |
+| :--- | :--- | :--- |
+| **Prompt Library** | **1,061** blueprints (`997` websites · `64` UI components · `38` categories) with live search, cross-category counts, type/access filters, and Featured / Recent / Popular sorting. | [Open Library](https://bhedanikhilkumar-code.github.io/vantyx/library/) |
+| **Prompt Restyle Studio** | Pick any blueprint and live-remix brand name, mood, color tokens, and font pairing with instant preview, copy, and `.txt` export. | [Open Restyle](https://bhedanikhilkumar-code.github.io/vantyx/restyle/) |
+| **Procedural 3D Mesh Lab** | Local 3D workbench: generate procedural shapes, convert any image into a heightmap relief, inspect wireframe/PBR lighting, and export real **`.OBJ` / `.STL`** files. | [Open 3D Lab](https://bhedanikhilkumar-code.github.io/vantyx/3d-studio/) |
+| **Motion Backgrounds Lab** | Animated CSS dark-mode gradient generator with live speed, angle, blur, pause controls, plus one-click CSS & AI prompt copy. | [Open Backgrounds](https://bhedanikhilkumar-code.github.io/vantyx/backgrounds/) |
+| **DESIGN.md & `.txt` Export** | Download any design's ready-to-use `DESIGN.md` token sheet or clean plain-text build prompt with SHA-256 hash. | [Sample Detail](https://bhedanikhilkumar-code.github.io/vantyx/templates/midway-mall/) |
+| **MCP & AI Skills Hub** | Ready-to-copy configs for Claude Desktop, Cursor, Windsurf, and Codex CLI, plus downloadable `.cursorrules` / `SKILL.md` rules. | [Open MCP Hub](https://bhedanikhilkumar-code.github.io/vantyx/mcp/) |
+| **Zero-Account Bookmarks** | Save liked designs and recent copy/remix history strictly inside your browser (`localStorage`). | [Open Liked](https://bhedanikhilkumar-code.github.io/vantyx/liked/) |
+| **Interactive Rocks Hero** | Alternate pointer-reactive canvas hero stage with smooth lighting glow and drag parallax. | [Open Rocks Hero](https://bhedanikhilkumar-code.github.io/vantyx/rocks/) |
+
+> **Keyboard shortcuts & UX touches**
+> - **`⌘ K`** / **`Ctrl + K`** jumps straight to search from any page.
+> - Switch seamlessly between **English** and **Portuguese** (`?lang=pt`).
+> - Toggle **Desktop / Mobile** preview frames on every template detail page.
+> - Click **Quick view** on any card to inspect & copy its full prompt without leaving the grid.
+
+---
+
+## Use Vantyx
+
+### Option 1 — Open Live in Your Browser (Zero Setup)
+
+Visit **[https://bhedanikhilkumar-code.github.io/vantyx/](https://bhedanikhilkumar-code.github.io/vantyx/)** directly.
+
+Everything runs client-side with zero backend needed: full catalog search, filtering, sorting, Restyle Studio, 3D Mesh Lab (`.OBJ`/`.STL` export), Motion Backgrounds, `.txt` & `DESIGN.md` downloads, and liked bookmarks.
+
+### Option 2 — Run the Single Rust Binary Locally
 
 ```bash
 vantyx
 ```
 
-Then open your browser at:
+Then open `http://127.0.0.1:4188/` (or pass `PORT=8080 vantyx` to pick a custom port).
 
-- **Home & Featured Grid**: `http://127.0.0.1:4188/`
-- **Full Library (1,061 designs)**: `http://127.0.0.1:4188/library`
-- **Prompt Restyle Studio**: `http://127.0.0.1:4188/restyle`
-- **Procedural 3D Mesh Studio**: `http://127.0.0.1:4188/3d-studio`
-- **Motion Backgrounds Lab**: `http://127.0.0.1:4188/backgrounds`
-- **MCP & AI Skills Hub**: `http://127.0.0.1:4188/mcp`
-- **Interactive Rocks Hero**: `http://127.0.0.1:4188/?hero=rocks`
-- **Portuguese UI**: `http://127.0.0.1:4188/?lang=pt`
-- **Access & Compare**: `http://127.0.0.1:4188/pricing`
-- **Contact Form**: `http://127.0.0.1:4188/contact`
-- **Liked Designs** (saved in your browser): `http://127.0.0.1:4188/liked`
-- **Any Design Detail & Prompt**: `http://127.0.0.1:4188/templates/midway-mall`
+| Capability | GitHub Pages (Live) | Local Rust Binary |
+| :--- | :---: | :---: |
+| Browse, search & filter all 1,061 prompts | Yes | Yes |
+| Restyle Studio, 3D Mesh Lab, Motion Backgrounds | Yes | Yes |
+| Copy prompt, `.txt` & `DESIGN.md` downloads | Yes | Yes |
+| Built-in stdio MCP server (`vantyx --mcp`) | — | Yes |
+| Live `POST /api/contact` server validation | Client-side | Yes |
+| Static site exporter (`vantyx --export-static`) | — | Yes |
 
-Need a different port? Pass `PORT`:
-
-```bash
-PORT=8080 vantyx
-```
-
-> **Quick tips while browsing**
-> - Press **`⌘ K`** (or **`Ctrl + K`**) to jump straight to search.
-> - Filter by **Websites** / **Components**, **Free** / **Premium**, **38 categories**, and sort by **Featured**, **Recent**, or **Popular**.
-> - On any design page, switch between **Desktop** and **Mobile** preview, inspect color swatches, click **Copy full prompt**, or click **Download `.txt`**.
-> - Tap the **heart** icon to bookmark designs locally — no sign-in required.
+*(Want to compile from source? See [CONTRIBUTING.md](CONTRIBUTING.md).)*
 
 ---
 
-## Use Vantyx with MCP (AI Assistants)
+## Use with AI Assistants (MCP)
 
-Vantyx ships with a **built-in stdio MCP server** (`vantyx --mcp`), so AI assistants like Claude Desktop, Cursor, or any MCP-compatible client can browse and fetch verified design prompts directly.
+Vantyx ships with a **built-in stdio JSON-RPC 2.0 MCP server** (`vantyx --mcp`). Connect your AI coding assistant offline with zero API keys.
 
-### 1. Add Vantyx to your MCP config
-
-Add this entry to your MCP client configuration file (for example `claude_desktop_config.json` or `.cursor/mcp.json`):
+<details open>
+<summary><b>Claude Desktop</b> — <code>claude_desktop_config.json</code></summary>
 
 ```json
 {
@@ -99,50 +128,100 @@ Add this entry to your MCP client configuration file (for example `claude_deskto
   }
 }
 ```
+</details>
 
-### 2. Available MCP Tools
+<details>
+<summary><b>Cursor</b> — <code>.cursor/mcp.json</code></summary>
 
-| Tool Name | What it does |
+```json
+{
+  "mcpServers": {
+    "vantyx": {
+      "command": "/path/to/vantyx",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+</details>
+
+<details>
+<summary><b>Windsurf</b> — <code>~/.codeium/windsurf/mcp_config.json</code></summary>
+
+```json
+{
+  "mcpServers": {
+    "vantyx": {
+      "command": "/path/to/vantyx",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+</details>
+
+<details>
+<summary><b>Codex CLI</b> — <code>~/.codex/config.toml</code></summary>
+
+```toml
+[mcp_servers.vantyx]
+command = "/path/to/vantyx"
+args = ["--mcp"]
+```
+</details>
+
+### Available MCP Tools
+
+| Tool Name | Purpose |
 | :--- | :--- |
-| `vantyx_stats` | Get catalog totals (1,061 designs, 997 websites, 64 components, 38 categories, structural & visual QA counts) |
-| `vantyx_list_categories` | List every active category with its live item count |
-| `vantyx_search_prompts` | Search & filter by keyword (`q`), `type`, `category`, `access`, `sort`, and `limit` |
-| `vantyx_get_prompt` | Fetch the full 8-section prompt, palette, fonts, verification tier (`visualVerified` / `visualScore` / `visualNotes`) & SHA-256 hash by `slug` |
-| `vantyx_download_prompt` | Return a clean plain-text prompt document with metadata header ready to save |
+| `vantyx_stats` | Totals across the catalog (`1,061` designs, `997` websites, `64` components, `38` categories, QA counts) |
+| `vantyx_list_categories` | Every active category with live item counts |
+| `vantyx_search_prompts` | Filter by keyword (`q`), `type`, `category`, `access`, `sort`, and `limit` |
+| `vantyx_get_prompt` | Full 8-section prompt, palette, fonts, QA tier (`visualVerified`, `visualScore`, `visualNotes`) & SHA-256 hash |
+| `vantyx_download_prompt` | Clean plain-text prompt document with metadata header ready to save |
 
-### 3. Example Prompts to Ask Your AI Assistant
+### Try Asking Your AI Assistant
 
-- *"Use Vantyx to find 5 dark 3D website templates."*
-- *"Fetch the full Vantyx prompt for `midway-mall` and build the landing page."*
-- *"Search Vantyx components for interactive buttons and show me the palette tokens."*
-- *"List all Vantyx categories and tell me which ones have the most designs."*
+- *"Search Vantyx for 5 dark 3D website templates."*
+- *"Fetch the full Vantyx prompt for `midway-mall` and implement the landing page."*
+- *"Find Vantyx button components and show their color tokens."*
+- *"List all Vantyx categories sorted by design count."*
 
 ---
 
 ## Verified Quality Metrics
 
-Vantyx covers **100% of all 1,061 designs** with honest, auditable QA — **zero generic dark-mode boilerplate** and **zero WCAG AA contrast failures**:
+Every single prompt in Vantyx is audited honestly — **no inflated scores, no generic dark-mode boilerplate, and zero WCAG AA contrast failures**.
 
-| Check / Cohort | Result |
+| Cohort / Check | Verified Result |
 | :--- | :--- |
-| Rust unit, route, export & MCP tests (`cargo test`) | **13 / 13 passed** (0 failed, 0 warnings) |
-| **Core Flagship (`#1–#91`)** | **91 / 91** standalone prototypes screenshotted in headless Chromium (`1440px` + `390px` = **182 screenshots**), mobile & layout bugs patched (`90–93/100`) |
-| **Curated 3D & Interactive (`70` designs)** | **70 / 70** rebuilt from live contact sheets, rendered in headless Chromium (**140 screenshots**), **20** real WCAG contrast bugs fixed (`90–92/100`) |
-| **Extended Catalog (`900` designs)** | **900 / 900** inner-cropped real RGB palettes & polarity (`410` light · `409` dark · `81` mid), **266** WCAG AA mismatches patched (**`0 / 900` failures**), rendered in headless Chromium (`1440px` + `390px` = **1,800 viewport renders**), sparse captures honestly scored (`88–91/100`) |
-| **Total Visually Tested** | **1,061 / 1,061 (100%)** · **2,122 total desktop & mobile Chrome renders** |
-| Total catalog | **1,061 designs** (`997` Templates · `64` Components · `38` Categories) |
-| Unique SHA-256 prompt hashes | **1,061 / 1,061** |
-| Source language | **100% Rust** (`.rs` modules — zero separate `.html`, `.css`, or `.js` files) |
+| **Core Flagship (`#1–#91`)** | **91 / 91** standalone prototypes screenshotted in headless Chromium (`1440px` + `390px` = **182 screenshots**), mobile & layout issues patched (`90–93/100`) |
+| **Curated 3D & Interactive (`70` designs)** | **70 / 70** built from real visual references, rendered in headless Chromium (**140 screenshots**), **20** WCAG contrast bugs fixed (`90–92/100`) |
+| **Extended Catalog (`900` designs)** | **900 / 900** inner-cropped true RGB palettes & polarity (`410` light · `409` dark · `81` mid), **266** WCAG AA mismatches fixed (**`0 / 900` failures**), rendered in headless Chromium (**1,800 viewport renders**), sparse captures honestly scored (`88–91/100`) |
+| **Total Visually Tested** | **1,061 / 1,061 (100%)** · **2,122 desktop & mobile Chrome renders** |
+| **Honest Score Range** | **88 – 93 / 100** |
+| **Automated Test Suite (`cargo test`)** | **13 / 13 passed** (`0` failed, `0` warnings) |
+| **Prompt Integrity** | **1,061 / 1,061** unique SHA-256 prompt hashes |
+| **Repository Purity (`main`)** | **100% Rust** (`0` `.html`, `.css`, or `.js` files committed; static site built exclusively in GitHub Actions) |
+
+Check live catalog health anytime at [`health.json`](https://bhedanikhilkumar-code.github.io/vantyx/health.json).
 
 ---
 
-## Want to Build from Source or Contribute?
+## Contributing & Developers
 
-Developer setup (`git clone`, `cargo test`, `cargo run --release`), architecture notes, and pull request guidelines live in **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+Developer setup (`git clone`, `cargo run --release`, `cargo test`), module layout, static export flags, and pull request guidelines are documented in **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE).  
-If **Vantyx** helps your workflow, consider starring the repository! ⭐
+Released under the **[MIT License](LICENSE)**.
+
+<div align="center">
+
+If **Vantyx** saved you time, give the repo a **Star** — it helps more builders discover free, verified UI prompts.
+
+**[Live Website](https://bhedanikhilkumar-code.github.io/vantyx/)** &nbsp;·&nbsp; **[Release v2.0.0](https://github.com/bhedanikhilkumar-code/vantyx/releases/tag/v2.0.0)** &nbsp;·&nbsp; **[Report an Issue](https://github.com/bhedanikhilkumar-code/vantyx/issues)**
+
+</div>
