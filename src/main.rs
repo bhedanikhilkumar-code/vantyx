@@ -1,5 +1,6 @@
 mod catalog;
 mod client;
+mod export;
 mod mcp;
 mod studio;
 mod styles;
@@ -394,12 +395,34 @@ async fn main() {
         CatalogStore::from_json_str(CATALOG_JSON).expect("failed to load embedded catalog.json"),
     );
 
+    let args: Vec<String> = std::env::args().collect();
+
     // Built-in stdio MCP server mode: `vantyx --mcp`
-    if std::env::args().any(|arg| arg == "--mcp") {
+    if args.iter().any(|arg| arg == "--mcp") {
         if let Err(err) = mcp::run_stdio_server(&store) {
             eprintln!("MCP server error: {err}");
             std::process::exit(1);
         }
+        return;
+    }
+
+    // Static site export mode for GitHub Pages / CDN: `vantyx --export-static <out_dir>`
+    if let Some(pos) = args.iter().position(|arg| arg == "--export-static") {
+        let out_dir = args
+            .get(pos + 1)
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| std::path::PathBuf::from("_site"));
+        let base_path = std::env::var("BASE_PATH").unwrap_or_default();
+        if let Err(err) = export::export_static_site(&store, &out_dir, &base_path) {
+            eprintln!("Static export error: {err}");
+            std::process::exit(1);
+        }
+        println!(
+            "Exported static Vantyx site ({} designs, base='{}') to {}",
+            store.items.len(),
+            export::normalize_base_path(&base_path),
+            out_dir.display()
+        );
         return;
     }
 

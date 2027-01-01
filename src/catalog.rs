@@ -255,6 +255,19 @@ impl CatalogStore {
         self.items.iter().filter(|i| i.visual_verified).count()
     }
 
+    pub fn sort_rank(&self, sort: &str, id: &str) -> usize {
+        let fallback = self
+            .items
+            .iter()
+            .find(|i| i.id == id)
+            .map(|i| 10_000 + i.editorial_order)
+            .unwrap_or(99_999);
+        self.sort_ranks
+            .get(sort)
+            .and_then(|m| m.get(id).copied())
+            .unwrap_or(fallback)
+    }
+
     pub fn related(&self, target: &CatalogItem, limit: usize) -> Vec<CatalogItem> {
         let mut same_cat = Vec::new();
         let mut same_type = Vec::new();

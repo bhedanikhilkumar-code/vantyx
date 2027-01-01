@@ -1,6 +1,6 @@
 [package]
 name = "vantyx"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2021"
 license = "MIT"
 description = "A fast, open-source 100% Rust catalog and MCP server of website template and UI component prompts — zero sign-in, zero paywall."

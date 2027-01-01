@@ -1,5 +1,16 @@
 /// Embedded progressive-enhancement client script served at `/static/app.js`.
 pub const APP_JS: &str = r####"(() => {
+  const VX_BASE = window.__VANTYX_BASE__ || "";
+  const VX_STATIC = !!window.__VANTYX_STATIC__;
+  const vxRoute = (p) => VX_BASE + p + (VX_STATIC && !p.endsWith("/") ? "/" : "");
+  const vxRelPath = () => {
+    const p = location.pathname;
+    if (VX_BASE && p.startsWith(VX_BASE)) {
+      const r = p.slice(VX_BASE.length);
+      return r.startsWith("/") ? r : "/" + r;
+    }
+    return p;
+  };
   const LIKES_KEY = "vantyx:liked:v1";
   const RETURN_KEY = "vantyx:return:v1";
   const SEARCH_FOCUS_KEY = "vantyx:search-focus:v1";
@@ -177,7 +188,7 @@ pub const APP_JS: &str = r####"(() => {
   function renderCardHtml(item, idx, fromUrl) {
     const img = (item.media || []).find((m) => m.mime.startsWith("image/"));
     const vid = (item.media || []).find((m) => m.mime.startsWith("video/"));
-    const href = `/templates/${encodeURIComponent(item.id)}?from=${encodeURIComponent(fromUrl)}${lang === "pt" ? "&lang=pt" : ""}`;
+    const href = `${vxRoute("/templates/" + encodeURIComponent(item.id))}?from=${encodeURIComponent(fromUrl)}${lang === "pt" ? "&lang=pt" : ""}`;
     const accessHtml =
       item.access === "Premium"
         ? `<span class="access-badge premium"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3L21.18 5.5a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3Z"/><path d="M5 21h14"/></svg><span>Premium</span></span>`
@@ -691,15 +702,20 @@ pub const APP_JS: &str = r####"(() => {
       if (summary) summary.textContent = say("Updating results…", "Atualizando resultados…");
 
       try {
-        const signal = typeof AbortSignal.any === "function" && typeof AbortSignal.timeout === "function"
-          ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(12000)])
-          : ctrl.signal;
-        const res = await fetch(`/api/catalog?${qs}${qs ? "&" : ""}home=${isHome ? "1" : "0"}`, {
-          cache: "no-store",
-          signal,
-        });
-        if (!res.ok) throw new Error("fetch failed");
-        const data = await res.json();
+        let data;
+        if (typeof window.__VANTYX_FETCH_CATALOG__ === "function") {
+          data = await window.__VANTYX_FETCH_CATALOG__(qs, isHome);
+        } else {
+          const signal = typeof AbortSignal.any === "function" && typeof AbortSignal.timeout === "function"
+            ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(12000)])
+            : ctrl.signal;
+          const res = await fetch(`${VX_BASE}/api/catalog?${qs}${qs ? "&" : ""}home=${isHome ? "1" : "0"}`, {
+            cache: "no-store",
+            signal,
+          });
+          if (!res.ok) throw new Error("fetch failed");
+          data = await res.json();
+        }
         if (mySeq !== reqSeq || ctrl.signal.aborted) return;
 
         grid.innerHTML = data.items.map((it, i) => renderCardHtml(it, i, nextUrl)).join("");
@@ -714,7 +730,7 @@ pub const APP_JS: &str = r####"(() => {
         if (catalogMore) {
           if (isHome && data.total > data.items.length) {
             catalogMore.hidden = false;
-            catalogMore.innerHTML = `<a class="button secondary" href="/library${qs ? "?" + qs : ""}">${say(`Explore all ${data.total} prompts`, `Explorar todos os ${data.total} prompts`)}</a>`;
+            catalogMore.innerHTML = `<a class="button secondary" href="${vxRoute("/library")}${qs ? "?" + qs : ""}">${say(`Explore all ${data.total} prompts`, `Explorar todos os ${data.total} prompts`)}</a>`;
           } else {
             catalogMore.hidden = true;
           }
@@ -726,7 +742,7 @@ pub const APP_JS: &str = r####"(() => {
             loadMoreWrap.dataset.total = String(data.total);
             const baseQs = buildQs(false);
             const nextQs = baseQs + (baseQs ? "&" : "") + `page=${data.page + 1}`;
-            loadMoreWrap.innerHTML = `<a class="button secondary small" id="load-more-btn" href="/library?${nextQs}">Load more (${data.items.length}/${data.total})</a>`;
+            loadMoreWrap.innerHTML = `<a class="button secondary small" id="load-more-btn" href="${vxRoute("/library")}?${nextQs}">Load more (${data.items.length}/${data.total})</a>`;
           } else {
             loadMoreWrap.hidden = true;
           }
@@ -846,6 +862,11 @@ pub const APP_JS: &str = r####"(() => {
       state.page = 1;
       refreshCatalog("push");
     };
+
+    // Hydrate filtered URL params automatically in static hosting mode (e.g. GitHub Pages)
+    if (VX_STATIC && location.search && (state.q || state.type !== "All" || state.category !== "All designs" || state.access !== "All" || state.sort !== "Featured" || state.page > 1)) {
+      refreshCatalog("none");
+    }
   }
 
   if (document.getElementById("category-zone")) {
@@ -865,15 +886,18 @@ pub const APP_JS: &str = r####"(() => {
     if (!liked.length) {
       likedEmpty.hidden = false;
     } else {
-      fetch("/api/catalog?ids=" + encodeURIComponent(liked.join(",")) + "&page=5")
-        .then((r) => r.json())
+      const likesQs = "ids=" + encodeURIComponent(liked.join(",")) + "&page=5";
+      const loader = typeof window.__VANTYX_FETCH_CATALOG__ === "function"
+        ? window.__VANTYX_FETCH_CATALOG__(likesQs, false)
+        : fetch(`${VX_BASE}/api/catalog?${likesQs}`).then((r) => r.json());
+      loader
         .then((data) => {
           const items = Array.isArray(data.items) ? data.items : [];
           if (!items.length) {
             likedEmpty.hidden = false;
             return;
           }
-          likedGrid.innerHTML = items.map((it, i) => renderCardHtml(it, i, "/liked")).join("");
+          likedGrid.innerHTML = items.map((it, i) => renderCardHtml(it, i, vxRoute("/liked"))).join("");
           observeVideos(likedGrid);
           syncLikesUI();
         })
@@ -942,7 +966,7 @@ pub const APP_JS: &str = r####"(() => {
   const mainNav = document.getElementById("main-nav");
   if (mainNav) {
     const syncHashNav = () => {
-      if (location.pathname === "/" && location.hash === "#how-it-works") {
+      if (vxRelPath() === "/" && location.hash === "#how-it-works") {
         mainNav.querySelectorAll("a[data-nav]").forEach((a) => {
           a.classList.toggle("nav-current", a.getAttribute("data-nav") === "how-it-works");
         });
@@ -952,7 +976,7 @@ pub const APP_JS: &str = r####"(() => {
     window.addEventListener("hashchange", syncHashNav);
     document.querySelectorAll('a[href$="#how-it-works"]').forEach((link) => {
       link.addEventListener("click", () => {
-        if (location.pathname === "/") {
+        if (vxRelPath() === "/") {
           mainNav.querySelectorAll("a[data-nav]").forEach((a) => {
             a.classList.toggle("nav-current", a.getAttribute("data-nav") === "how-it-works");
           });
@@ -1201,8 +1225,27 @@ pub const APP_JS: &str = r####"(() => {
       const fb = document.getElementById("contact-feedback");
       const btn = document.getElementById("contact-submit-btn");
       if (btn) btn.disabled = true;
+      if (VX_STATIC) {
+        const name = contactForm.elements.name.value.trim();
+        const email = contactForm.elements.email.value.trim();
+        const message = contactForm.elements.message.value.trim();
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+          if (fb) {
+            fb.className = "contact-feedback is-error";
+            fb.textContent = "Please fill in a valid name, email, and message.";
+          }
+        } else {
+          if (fb) {
+            fb.className = "contact-feedback is-ok";
+            fb.textContent = "Validated locally! Static GitHub Pages preview has no backend — open an issue on GitHub or run `vantyx` locally for live API submission.";
+          }
+          contactForm.reset();
+        }
+        if (btn) btn.disabled = false;
+        return;
+      }
       try {
-        const res = await fetch("/api/contact", {
+        const res = await fetch(`${VX_BASE}/api/contact`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

@@ -6,13 +6,15 @@
 Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI assistants.
 
 [![Language: 100% Rust](https://img.shields.io/badge/Language-100%25%20Rust-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![Live Site](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-9bff59?style=flat-square&labelColor=14220c)](https://bhedanikhilkumar-code.github.io/vantyx/)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-9bff59?style=flat-square&labelColor=14220c)](https://github.com/bhedanikhilkumar-code/vantyx/releases/tag/v2.0.0)
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
-[![Tests](https://img.shields.io/badge/tests-11%2F11%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Tests](https://img.shields.io/badge/tests-13%2F13%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![Prompts](https://img.shields.io/badge/prompts-1061%20total-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![Visual QA](https://img.shields.io/badge/visually%20tested-1061%20%2F%201061%20(100%25)-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
 
-[**Open the Website**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
+[**Live Website**](https://bhedanikhilkumar-code.github.io/vantyx/) · [**Local Server**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
 
 </div>
 
@@ -31,6 +33,18 @@ Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI 
 ---
 
 ## How to Open the Website
+
+### Live on GitHub Pages (No Install Needed)
+
+Open **[https://bhedanikhilkumar-code.github.io/vantyx/](https://bhedanikhilkumar-code.github.io/vantyx/)** directly in your browser — all 1,061 prompts, live search, filtering, Prompt Restyle Studio, 3D Mesh Lab, Motion Backgrounds Lab, `.txt` / `DESIGN.md` downloads, and MCP setup docs are live 24/7!
+
+- **Full Library**: [https://bhedanikhilkumar-code.github.io/vantyx/library/](https://bhedanikhilkumar-code.github.io/vantyx/library/)
+- **Prompt Restyle Studio**: [https://bhedanikhilkumar-code.github.io/vantyx/restyle/](https://bhedanikhilkumar-code.github.io/vantyx/restyle/)
+- **Procedural 3D Mesh Lab**: [https://bhedanikhilkumar-code.github.io/vantyx/3d-studio/](https://bhedanikhilkumar-code.github.io/vantyx/3d-studio/)
+- **Motion Backgrounds Lab**: [https://bhedanikhilkumar-code.github.io/vantyx/backgrounds/](https://bhedanikhilkumar-code.github.io/vantyx/backgrounds/)
+- **MCP & AI Skills Hub**: [https://bhedanikhilkumar-code.github.io/vantyx/mcp/](https://bhedanikhilkumar-code.github.io/vantyx/mcp/)
+
+### Or Run Locally (Single Rust Binary)
 
 Start **Vantyx** with one command (no account, no API key, no database needed):
 
@@ -111,7 +125,7 @@ Vantyx covers **100% of all 1,061 designs** with honest, auditable QA — **zero
 
 | Check / Cohort | Result |
 | :--- | :--- |
-| Rust unit, route & MCP tests (`cargo test`) | **11 / 11 passed** (0 failed, 0 warnings) |
+| Rust unit, route, export & MCP tests (`cargo test`) | **13 / 13 passed** (0 failed, 0 warnings) |
 | **Core Flagship (`#1–#91`)** | **91 / 91** standalone prototypes screenshotted in headless Chromium (`1440px` + `390px` = **182 screenshots**), mobile & layout bugs patched (`90–93/100`) |
 | **Curated 3D & Interactive (`70` designs)** | **70 / 70** rebuilt from live contact sheets, rendered in headless Chromium (**140 screenshots**), **20** real WCAG contrast bugs fixed (`90–92/100`) |
 | **Extended Catalog (`900` designs)** | **900 / 900** inner-cropped real RGB palettes & polarity (`410` light · `409` dark · `81` mid), **266** WCAG AA mismatches patched (**`0 / 900` failures**), rendered in headless Chromium (`1440px` + `390px` = **1,800 viewport renders**), sparse captures honestly scored (`88–91/100`) |

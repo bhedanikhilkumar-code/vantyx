@@ -518,6 +518,11 @@ pub fn render_3d_studio(explore_links: &[String], lang: &str) -> String {
 
 /// Embedded pure-Rust JS module served at `/static/studio.js` for Restyle, Backgrounds Lab, MCP Hub, and 3D Mesh Studio.
 pub const STUDIO_JS: &str = r####"(() => {
+  const VX_BASE = window.__VANTYX_BASE__ || "";
+  const VX_STATIC = !!window.__VANTYX_STATIC__;
+  const vxRoute = (p) => VX_BASE + p + (VX_STATIC && !p.endsWith("/") ? "/" : "");
+  const vxPromptUrl = (slug) => `${VX_BASE}/api/items/${encodeURIComponent(slug)}/prompt${VX_STATIC ? ".json" : ""}`;
+  const vxDesignMdUrl = (slug) => `${VX_BASE}/api/items/${encodeURIComponent(slug)}/design-md${VX_STATIC ? ".md" : ""}`;
   const COPY_LOG_KEY = "vantyx:copy-log:v1";
 
   function saveCopyLog(entry) {
@@ -544,7 +549,7 @@ pub const STUDIO_JS: &str = r####"(() => {
   // Record copy history when user copies from detail page
   document.getElementById("copy-prompt-btn")?.addEventListener("click", () => {
     const h1 = document.querySelector(".detail-info h1");
-    const slug = location.pathname.split("/").pop() || "";
+    const slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "";
     if (slug && h1) saveCopyLog({ slug, title: h1.textContent.trim(), mood: "Original" });
   });
 
@@ -572,9 +577,9 @@ pub const STUDIO_JS: &str = r####"(() => {
     if (descEl) descEl.textContent = "";
     if (promptEl) promptEl.textContent = "";
     if (statusEl) statusEl.textContent = "";
-    if (openLink) openLink.href = `/templates/${encodeURIComponent(slug)}`;
-    if (restyleLink) restyleLink.href = `/restyle?slug=${encodeURIComponent(slug)}`;
-    if (designLink) designLink.href = `/api/items/${encodeURIComponent(slug)}/design-md`;
+    if (openLink) openLink.href = vxRoute(`/templates/${encodeURIComponent(slug)}`);
+    if (restyleLink) restyleLink.href = `${vxRoute("/restyle")}?slug=${encodeURIComponent(slug)}`;
+    if (designLink) designLink.href = vxDesignMdUrl(slug);
     const cardImg = btn.closest(".design-card")?.querySelector("img.catalog-media");
     if (imgEl) {
       if (cardImg?.src) { imgEl.src = cardImg.src; imgEl.hidden = false; }
@@ -582,7 +587,7 @@ pub const STUDIO_JS: &str = r####"(() => {
     }
     qdlg.showModal();
     try {
-      const r = await fetch(`/api/items/${encodeURIComponent(slug)}/prompt`);
+      const r = await fetch(vxPromptUrl(slug));
       const d = await r.json();
       if (titleEl) titleEl.textContent = d.title || slug;
       if (metaEl) metaEl.textContent = d.visualVerified ? `${d.type} · ${d.category} · Visually Tested (${d.visualScore}/100)` : `${d.type} · ${d.category} · Structural Check Only`;
@@ -599,7 +604,7 @@ pub const STUDIO_JS: &str = r####"(() => {
     try {
       await navigator.clipboard.writeText(txt);
       if (status) status.textContent = "Full verified prompt copied!";
-      const slug = (document.getElementById("qv-open-link")?.getAttribute("href") || "").split("/").pop();
+      const slug = (document.getElementById("qv-open-link")?.getAttribute("href") || "").replace(/\/+$/, "").split("/").pop();
       const title = document.getElementById("qv-title")?.textContent || slug;
       if (slug) saveCopyLog({ slug, title, mood: "Quick Copy" });
     } catch {
@@ -623,7 +628,7 @@ pub const STUDIO_JS: &str = r####"(() => {
       const hist = JSON.parse(localStorage.getItem(COPY_LOG_KEY) || "[]");
       if (Array.isArray(hist) && hist.length) {
         likedHistory.innerHTML = hist
-          .map((h) => `<a class="history-chip" href="/templates/${encodeURIComponent(h.slug)}"><b>${String(h.title || h.slug).replace(/[&<>]/g, "")}</b><small>${String(h.mood || "Copied").replace(/[&<>]/g, "")}</small></a>`)
+          .map((h) => `<a class="history-chip" href="${vxRoute("/templates/" + encodeURIComponent(h.slug))}"><b>${String(h.title || h.slug).replace(/[&<>]/g, "")}</b><small>${String(h.mood || "Copied").replace(/[&<>]/g, "")}</small></a>`)
           .join("");
       }
     } catch {}
@@ -663,7 +668,7 @@ pub const STUDIO_JS: &str = r####"(() => {
           return;
         }
         histEl.innerHTML = list
-          .map((h) => `<a class="history-chip" href="/restyle?slug=${encodeURIComponent(h.slug)}"><b>${String(h.title || h.slug).replace(/[&<>]/g, "")}</b><small>${String(h.mood || "Remix").replace(/[&<>]/g, "")}</small></a>`)
+          .map((h) => `<a class="history-chip" href="${vxRoute("/restyle")}?slug=${encodeURIComponent(h.slug)}"><b>${String(h.title || h.slug).replace(/[&<>]/g, "")}</b><small>${String(h.mood || "Remix").replace(/[&<>]/g, "")}</small></a>`)
           .join("");
       } catch {}
     }
@@ -691,7 +696,7 @@ pub const STUDIO_JS: &str = r####"(() => {
       if (mh) mh.textContent = `${brand} built for the web.`;
       if (mm) mm.textContent = mood;
       if (ms) ms.textContent = `Palette ${bg} / ${surf} / ${acc} · ${hf} / ${bf}`;
-      if (openLink) openLink.href = `/templates/${encodeURIComponent(baseItem.id)}`;
+      if (openLink) openLink.href = vxRoute(`/templates/${encodeURIComponent(baseItem.id)}`);
 
       let p = baseItem.prompt || "";
       p = p.replaceAll(baseItem.title, brand);
@@ -707,7 +712,7 @@ pub const STUDIO_JS: &str = r####"(() => {
     async function loadBase(slug) {
       if (outEl) outEl.textContent = "Loading blueprint…";
       try {
-        const r = await fetch(`/api/items/${encodeURIComponent(slug)}/prompt`);
+        const r = await fetch(vxPromptUrl(slug));
         const d = await r.json();
         baseItem = {
           id: d.id,
@@ -773,7 +778,9 @@ pub const STUDIO_JS: &str = r####"(() => {
     });
 
     renderHistory();
-    loadBase(restyleApp.getAttribute("data-initial-slug") || slugSel?.value);
+    const qsSlug = new URLSearchParams(location.search).get("slug");
+    if (qsSlug && slugSel) slugSel.value = qsSlug;
+    loadBase(qsSlug || restyleApp.getAttribute("data-initial-slug") || slugSel?.value);
   }
 
   // ==========================================
