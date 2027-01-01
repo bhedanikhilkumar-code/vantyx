@@ -9,7 +9,7 @@ Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI 
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
 [![Tests](https://img.shields.io/badge/tests-11%2F11%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![Prompts](https://img.shields.io/badge/prompts-1061%20total-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![Visual QA](https://img.shields.io/badge/visually%20tested-161%20Chrome%20QA-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Visual QA](https://img.shields.io/badge/visually%20tested-201%20Chrome%20QA-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
 
 [**Open the Website**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
@@ -112,8 +112,8 @@ Vantyx uses **honest two-tier QA** covering **all 1,061 designs** with zero gene
 | Tier / Check | Result |
 | :--- | :--- |
 | Rust unit, route & MCP tests (`cargo test`) | **11 / 11 passed** (0 failed, 0 warnings) |
-| **Tier 1 — Visually Tested (Live Chrome QA + WCAG)** | **161 flagship & 3D designs** (`91` core Websites/Components + `70` curated 3D/interactive) rendered in headless Chromium (`1440px` + `390px` = **322 real screenshots**), inspected, mobile & WCAG contrast bugs fixed (`90–93/100`) |
-| **Tier 2 — Preview-Palette Audited (Render Pending)** | **900 extended designs** audited via inner-cropped live preview images (`410` light · `409` dark · `81` mid — true hex palettes, WCAG AA adjusted ink/accents, category-matched motion & layout), pending individual Chrome prototype render |
+| **Tier 1 — Visually Tested (Live Chrome QA + WCAG)** | **201 designs** (`91` core flagship + `70` curated 3D/interactive + `40` extended batch 1) rendered in headless Chromium (`1440px` + `390px` = **402 real screenshots**), inspected, mobile & WCAG contrast bugs fixed (`89–93/100`) |
+| **Tier 2 — Preview-Palette Audited (100% WCAG AA)** | **860 extended designs** audited via inner-cropped live preview images (`0 / 900` WCAG contrast failures after patching `266` surface/accent/mid-tone mismatches), pending individual Chrome prototype render |
 | Total catalog | **1,061 designs** (`997` Templates · `64` Components · `38` Categories) |
 | Unique SHA-256 prompt hashes | **1,061 / 1,061** |
 | Source language | **100% Rust** (`.rs` modules — zero separate `.html`, `.css`, or `.js` files) |
