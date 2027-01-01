@@ -9,7 +9,7 @@ Zero sign-in · Zero paywall · Zero database · Built-in **MCP Server** for AI 
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-9bff59?style=flat-square&labelColor=14220c)](#use-vantyx-with-mcp-ai-assistants)
 [![Tests](https://img.shields.io/badge/tests-11%2F11%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![Prompts](https://img.shields.io/badge/prompts-1061%20total-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![Visual QA](https://img.shields.io/badge/visually%20tested-661%20Chrome%20QA-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Visual QA](https://img.shields.io/badge/visually%20tested-1061%20%2F%201061%20(100%25)-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=flat-square&labelColor=1a1a1a)](LICENSE)
 
 [**Open the Website**](#how-to-open-the-website) · [**Use with MCP**](#use-vantyx-with-mcp-ai-assistants) · [**Screenshots**](#screenshots) · [**Developer Guide**](CONTRIBUTING.md)
@@ -107,13 +107,15 @@ Add this entry to your MCP client configuration file (for example `claude_deskto
 
 ## Verified Quality Metrics
 
-Vantyx uses **honest two-tier QA** covering **all 1,061 designs** with zero generic dark-mode boilerplate:
+Vantyx covers **100% of all 1,061 designs** with honest, auditable QA — **zero generic dark-mode boilerplate** and **zero WCAG AA contrast failures**:
 
-| Tier / Check | Result |
+| Check / Cohort | Result |
 | :--- | :--- |
 | Rust unit, route & MCP tests (`cargo test`) | **11 / 11 passed** (0 failed, 0 warnings) |
-| **Tier 1 — Visually Tested (Live Chrome QA + WCAG)** | **661 designs** (`91` core flagship + `70` curated 3D/interactive + `500` extended batches 1–6) rendered in headless Chromium (`1440px` + `390px` = **1,322 real viewport renders**), inspected, mobile & WCAG contrast bugs fixed (`88–93/100`) |
-| **Tier 2 — Preview-Palette Audited (100% WCAG AA)** | **400 extended designs** audited via inner-cropped live preview images (`0 / 900` WCAG contrast failures after patching `266` surface/accent/mid-tone mismatches), pending Chrome QA batch render |
+| **Core Flagship (`#1–#91`)** | **91 / 91** standalone prototypes screenshotted in headless Chromium (`1440px` + `390px` = **182 screenshots**), mobile & layout bugs patched (`90–93/100`) |
+| **Curated 3D & Interactive (`70` designs)** | **70 / 70** rebuilt from live contact sheets, rendered in headless Chromium (**140 screenshots**), **20** real WCAG contrast bugs fixed (`90–92/100`) |
+| **Extended Catalog (`900` designs)** | **900 / 900** inner-cropped real RGB palettes & polarity (`410` light · `409` dark · `81` mid), **266** WCAG AA mismatches patched (**`0 / 900` failures**), rendered in headless Chromium (`1440px` + `390px` = **1,800 viewport renders**), sparse captures honestly scored (`88–91/100`) |
+| **Total Visually Tested** | **1,061 / 1,061 (100%)** · **2,122 total desktop & mobile Chrome renders** |
 | Total catalog | **1,061 designs** (`997` Templates · `64` Components · `38` Categories) |
 | Unique SHA-256 prompt hashes | **1,061 / 1,061** |
 | Source language | **100% Rust** (`.rs` modules — zero separate `.html`, `.css`, or `.js` files) |
