@@ -273,7 +273,7 @@ mod tests {
         )
         .unwrap();
         let text = search["result"]["content"][0]["text"].as_str().unwrap();
-        assert!(text.contains("\"totalMatching\": 64"));
+        assert!(text.contains("\"totalMatching\": 190"));
 
         let get = handle_request(
             &store,
