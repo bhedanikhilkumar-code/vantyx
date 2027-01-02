@@ -170,6 +170,7 @@ pub fn render_layout_ext(
         if liquid_glass { " rocks-glass-header" } else { "" }
     );
     let lib_cls = if active_nav == "library" { "nav-current" } else { "" };
+    let tools_cls = if active_nav == "tools" { "nav-current" } else { "" };
     let studio_cls = if active_nav == "studio" { "nav-current" } else { "" };
     let mcp_cls = if active_nav == "mcp" { "nav-current" } else { "" };
     let price_cls = if active_nav == "pricing" { "nav-current" } else { "" };
@@ -233,6 +234,7 @@ pub fn render_layout_ext(
 
     <nav class="nav-pill" id="main-nav" aria-label="{nav_aria}">
       <a href="{lib_href}" data-nav="library" class="{lib_cls}">{lbl_lib}</a>
+      <a href="/tools" data-nav="tools" class="{tools_cls}">Tools</a>
       <a href="/restyle" data-nav="studio" class="{studio_cls}">Studio</a>
       <a href="/3d-studio" data-nav="3d">3D Lab</a>
       <a href="/mcp" data-nav="mcp" class="{mcp_cls}">MCP</a>
@@ -264,6 +266,7 @@ pub fn render_layout_ext(
         </button>
         <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" hidden>
           <a href="{lib_href}">{lbl_lib}</a>
+          <a href="/tools">Creative Tools Lab (10)</a>
           <a href="/restyle">Prompt Restyle Studio</a>
           <a href="/3d-studio">3D Mesh Studio</a>
           <a href="/backgrounds">Motion Backgrounds</a>
@@ -374,6 +377,7 @@ pub fn render_layout_ext(
         <div>
           <h3>{foot_links}</h3>
           <ul>
+            <li><a href="/tools">Creative Tools Lab (10)</a></li>
             <li><a href="/restyle">Prompt Restyle Studio</a></li>
             <li><a href="/3d-studio">3D Mesh Studio</a></li>
             <li><a href="/backgrounds">Motion Backgrounds</a></li>

@@ -84,13 +84,14 @@ pub fn render_design_md(item: &CatalogItem) -> String {
     )
 }
 
-fn studio_tabs(active: &str) -> String {
+pub fn studio_tabs(active: &str) -> String {
     let tab = |id: &str, href: &str, label: &str| -> String {
         let cls = if active == id { "studio-tab is-active" } else { "studio-tab" };
         format!(r###"<a class="{cls}" href="{href}">{label}</a>"###)
     };
     format!(
-        r###"<nav class="studio-tabs" aria-label="Studio tools">{}{}{}{}</nav>"###,
+        r###"<nav class="studio-tabs" aria-label="Studio tools">{}{}{}{}{}</nav>"###,
+        tab("tools", "/tools", "Tools Lab (10)"),
         tab("restyle", "/restyle", "Prompt Restyle"),
         tab("3d", "/3d-studio", "3D Mesh Studio"),
         tab("backgrounds", "/backgrounds", "Motion Backgrounds"),

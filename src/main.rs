@@ -4,6 +4,7 @@ mod export;
 mod mcp;
 mod studio;
 mod styles;
+mod tools;
 mod views;
 
 use axum::{
@@ -224,6 +225,21 @@ async fn studio_3d_handler(State(state): State<AppState>, Query(q): Query<Catalo
     Html(studio::render_3d_studio(&state.store.explore_links(), resolve_lang(&q))).into_response()
 }
 
+async fn tools_handler(State(state): State<AppState>, Query(q): Query<CatalogQuery>) -> Response {
+    Html(tools::render_tools_hub(&state.store.explore_links(), resolve_lang(&q))).into_response()
+}
+
+async fn tools_script_handler() -> Response {
+    (
+        [
+            (header::CONTENT_TYPE, "application/javascript; charset=utf-8"),
+            (header::CACHE_CONTROL, "no-cache"),
+        ],
+        tools::TOOLS_JS,
+    )
+        .into_response()
+}
+
 async fn api_design_md(State(state): State<AppState>, Path(slug): Path<String>) -> Response {
     let Some(item) = state.store.get_by_slug(&slug) else {
         return (StatusCode::NOT_FOUND, "Not found").into_response();
@@ -372,6 +388,7 @@ fn build_app(store: Arc<CatalogStore>) -> Router {
         .route("/terms", get(terms_handler))
         .route("/privacy", get(privacy_handler))
         .route("/restyle", get(restyle_handler))
+        .route("/tools", get(tools_handler))
         .route("/backgrounds", get(backgrounds_handler))
         .route("/mcp", get(mcp_hub_handler))
         .route("/3d-studio", get(studio_3d_handler))
@@ -384,6 +401,7 @@ fn build_app(store: Arc<CatalogStore>) -> Router {
         .route("/static/styles.css", get(styles_handler))
         .route("/static/app.js", get(script_handler))
         .route("/static/studio.js", get(studio_script_handler))
+        .route("/static/tools.js", get(tools_script_handler))
         .route("/health", get(health_handler))
         .layer(CompressionLayer::new())
         .with_state(state)
@@ -484,6 +502,8 @@ mod route_tests {
             "/static/styles.css",
             "/static/app.js",
             "/static/studio.js",
+            "/static/tools.js",
+            "/tools",
             "/restyle",
             "/backgrounds",
             "/mcp",

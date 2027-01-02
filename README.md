@@ -66,6 +66,7 @@ Most AI design prompts are either locked behind paywalls, full of vague filler, 
 | Feature | Description | Live Link |
 | :--- | :--- | :--- |
 | **Prompt Library** | **1,061** blueprints (`997` websites · `64` UI components · `38` categories) with live search, cross-category counts, type/access filters, and Featured / Recent / Popular sorting. | [Open Library](https://bhedanikhilkumar-code.github.io/vantyx/library/) |
+| **Creative Tools Lab (10)** | Browser-native visual suite: **WebGL Shader Gradients**, **Grain & VHS Overlays**, **Holo Card Maker**, **ASCII Studio**, **3D Dot Globe**, **Kinetic Text Animations**, **Custom Cursors**, **Halftone & Dither Art**, **Particle Forms**, and **Private Image Compressor**. | [Open Tools Lab](https://bhedanikhilkumar-code.github.io/vantyx/tools/) |
 | **Prompt Restyle Studio** | Pick any blueprint and live-remix brand name, mood, color tokens, and font pairing with instant preview, copy, and `.txt` export. | [Open Restyle](https://bhedanikhilkumar-code.github.io/vantyx/restyle/) |
 | **Procedural 3D Mesh Lab** | Local 3D workbench: generate procedural shapes, convert any image into a heightmap relief, inspect wireframe/PBR lighting, and export real **`.OBJ` / `.STL`** files. | [Open 3D Lab](https://bhedanikhilkumar-code.github.io/vantyx/3d-studio/) |
 | **Motion Backgrounds Lab** | Animated CSS dark-mode gradient generator with live speed, angle, blur, pause controls, plus one-click CSS & AI prompt copy. | [Open Backgrounds](https://bhedanikhilkumar-code.github.io/vantyx/backgrounds/) |

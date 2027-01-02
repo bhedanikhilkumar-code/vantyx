@@ -1,5 +1,5 @@
 use crate::catalog::{CatalogQuery, CatalogStore};
-use crate::{client, studio, styles, views};
+use crate::{client, studio, styles, tools, views};
 use serde_json::{json, Value};
 use std::fs;
 use std::io;
@@ -55,6 +55,7 @@ fn static_route_target(raw_path: &str) -> String {
             | "/terms"
             | "/privacy"
             | "/restyle"
+            | "/tools"
             | "/backgrounds"
             | "/mcp"
             | "/3d-studio"
@@ -313,6 +314,7 @@ pub fn export_static_site(store: &CatalogStore, out_dir: &Path, base_path: &str)
     let static_app_js = format!("{}\n{}", static_client_shim(&base), client::APP_JS);
     write_file(&out_dir.join("static/app.js"), &static_app_js)?;
     write_file(&out_dir.join("static/studio.js"), studio::STUDIO_JS)?;
+    write_file(&out_dir.join("static/tools.js"), tools::TOOLS_JS)?;
 
     // Health JSON
     let health = json!({
@@ -381,6 +383,10 @@ pub fn export_static_site(store: &CatalogStore, out_dir: &Path, base_path: &str)
     write_page(
         "restyle/index.html",
         studio::render_restyle(store, None, &explore, "en"),
+    )?;
+    write_page(
+        "tools/index.html",
+        tools::render_tools_hub(&explore, "en"),
     )?;
     write_page(
         "backgrounds/index.html",
@@ -453,6 +459,7 @@ pub fn export_static_site(store: &CatalogStore, out_dir: &Path, base_path: &str)
     for route in [
         "/",
         "/library/",
+        "/tools/",
         "/restyle/",
         "/3d-studio/",
         "/backgrounds/",
