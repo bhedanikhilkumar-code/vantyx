@@ -105,11 +105,11 @@ fn brand_lockup() -> String {
 fn render_marquee(lang: &str) -> String {
     let group = if lang == "pt" {
         format!(
-            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Gratuito · 1,061 prompts verificados</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Servidor MCP integrado (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Restyle Studio &amp; 3D Mesh Lab</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero login · MIT · Rust</span>{SPARKLE_SEP_SVG}</div>"###
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Gratuito · 1,258 prompts verificados</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Servidor MCP integrado (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Tools Lab (10) &amp; 3D Mesh Studio</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero login · MIT · Rust</span>{SPARKLE_SEP_SVG}</div>"###
         )
     } else {
         format!(
-            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 1,061 prompts · Honest 2-tier QA</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Restyle Studio &amp; 3D Mesh Lab</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · MIT · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
+            r###"<div class="promo-banner-group"><span class="promo-banner-message">100% Free &amp; Open-Source · 1,258 prompts · Honest 2-tier QA</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Built-in MCP server (<code>vantyx --mcp</code>)</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Tools Lab (10) &amp; 3D Mesh Studio</span>{SPARKLE_SEP_SVG}<span class="promo-banner-message">Zero sign-in · MIT · Pure Rust</span>{SPARKLE_SEP_SVG}</div>"###
         )
     };
     format!(
@@ -217,7 +217,7 @@ pub fn render_layout_ext(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title_e}</title>
-  <meta name="description" content="Open-source Rust library of 1,061 verified website templates and interactive UI component prompts — 100% free, zero sign-in." />
+  <meta name="description" content="Open-source Rust library of 1,258 website templates, interactive sections, and UI component prompts — plus 10 browser-native creative tools. 100% free, zero sign-in." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Cpath d='M16 1 30 10 26 29 16 35 3 26 2 10Z' fill='%23f2f2f2'/%3E%3Cpath d='m16 1-5 15 5 19 4-19Z' fill='%235c5c5c'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
