@@ -4,7 +4,7 @@
 
 # VANTYX
 
-### 1,258 Website, Section & UI Component Prompts — Built 100% in Rust
+### 2,188 Website, 3D, Background & UI Prompts — Built 100% in Rust
 
 **Zero sign-in · Zero paywall · Zero database · Built-in stdio MCP Server · 10 Live Creative Tools**
 
@@ -15,8 +15,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-f2f2f2?style=for-the-badge&labelColor=1a1a1a)](LICENSE)
 
 [![Language: 100% Rust](https://img.shields.io/badge/Language-100%25%20Rust-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Visual QA](https://img.shields.io/badge/Visual%20QA-1061%20%2F%201258%20(84%25)-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
-[![WCAG AA](https://img.shields.io/badge/Prompts-1258%20verified-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![Visual QA](https://img.shields.io/badge/Visual%20QA-1061%20%2F%202188%20(48%25)-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
+[![WCAG AA](https://img.shields.io/badge/Prompts-2188%20verified-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![Tests](https://img.shields.io/badge/tests-13%2F13%20passed-9bff59?style=flat-square&labelColor=14220c)](#verified-quality-metrics)
 [![MCP Server](https://img.shields.io/badge/MCP-stdio%20JSON--RPC-7dd3fc?style=flat-square&labelColor=0c1a24)](#use-with-ai-assistants-mcp)
 [![Deploy Pages](https://github.com/bhedanikhilkumar-code/vantyx/actions/workflows/pages.yml/badge.svg)](https://github.com/bhedanikhilkumar-code/vantyx/actions/workflows/pages.yml)
@@ -65,7 +65,7 @@ Most AI design prompts are either locked behind paywalls, full of vague filler, 
 
 | Feature | Description | Live Link |
 | :--- | :--- | :--- |
-| **Prompt Library** | **1,258** blueprints (`1,068` websites · `190` UI components & sections · `40` categories) with live search, cross-category counts, type/access filters, and Featured / Recent / Popular sorting. | [Open Library](https://bhedanikhilkumar-code.github.io/vantyx/library/) |
+| **Prompt Library** | **2,188** blueprints (`1,317` websites & 3D scenes · `871` components, sections & backgrounds · `40` categories) with live search, cross-category counts, type/access filters, and Featured / Recent / Popular sorting. | [Open Library](https://bhedanikhilkumar-code.github.io/vantyx/library/) |
 | **Creative Tools Lab (10)** | Browser-native visual suite: **WebGL Shader Gradients**, **Grain & VHS Overlays**, **Holo Card Maker**, **ASCII Studio**, **3D Dot Globe**, **Kinetic Text Animations**, **Custom Cursors**, **Halftone & Dither Art**, **Particle Forms**, and **Private Image Compressor**. | [Open Tools Lab](https://bhedanikhilkumar-code.github.io/vantyx/tools/) |
 | **Prompt Restyle Studio** | Pick any blueprint and live-remix brand name, mood, color tokens, and font pairing with instant preview, copy, and `.txt` export. | [Open Restyle](https://bhedanikhilkumar-code.github.io/vantyx/restyle/) |
 | **Procedural 3D Mesh Lab** | Local 3D workbench: generate procedural shapes, convert any image into a heightmap relief, inspect wireframe/PBR lighting, and export real **`.OBJ` / `.STL`** files. | [Open 3D Lab](https://bhedanikhilkumar-code.github.io/vantyx/3d-studio/) |
@@ -175,7 +175,7 @@ args = ["--mcp"]
 
 | Tool Name | Purpose |
 | :--- | :--- |
-| `vantyx_stats` | Totals across the catalog (`1,258` designs, `1,068` websites, `190` components & sections, `40` categories, QA counts) |
+| `vantyx_stats` | Totals across the catalog (`2,188` designs, `1,317` templates & 3D scenes, `871` components, sections & backgrounds, `40` categories, QA counts) |
 | `vantyx_list_categories` | Every active category with live item counts |
 | `vantyx_search_prompts` | Filter by keyword (`q`), `type`, `category`, `access`, `sort`, and `limit` |
 | `vantyx_get_prompt` | Full 8-section prompt, palette, fonts, QA tier (`visualVerified`, `visualScore`, `visualNotes`) & SHA-256 hash |
@@ -199,11 +199,11 @@ Every single prompt in Vantyx is audited honestly — **no inflated scores, no g
 | **Core Flagship (`#1–#91`)** | **91 / 91** standalone prototypes screenshotted in headless Chromium (`1440px` + `390px` = **182 screenshots**), mobile & layout issues patched (`90–93/100`) |
 | **Curated 3D & Interactive (`70` designs)** | **70 / 70** built from real visual references, rendered in headless Chromium (**140 screenshots**), **20** WCAG contrast bugs fixed (`90–92/100`) |
 | **Extended Catalog (`900` designs)** | **900 / 900** inner-cropped true RGB palettes & polarity (`410` light · `409` dark · `81` mid), **266** WCAG AA mismatches fixed (**`0 / 900` failures**), rendered in headless Chromium (**1,800 viewport renders**), sparse captures honestly scored (`88–91/100`) |
-| **Newly Added Original UI Set (`197` designs)** | **197 / 197** original 8-section blueprints (`71` Templates · `126` Sections & Components, `40+` archetypes) with WCAG AA contrast verification (`promptVerified: true`, `90/100`), pending headless Chromium screenshot pass |
-| **Total Visually Tested** | **1,061 / 1,258 (84.3%)** · **2,122 desktop & mobile Chrome renders** |
+| **Newly Added Original UI Set (`1,127` designs)** | **1,127 / 1,127** original 8-section blueprints (`64` Templates · `97` Sections · `256` 3D Scenes · `710` Backgrounds) with WCAG AA contrast verification (`promptVerified: true`, `90/100`), pending headless Chromium screenshot pass |
+| **Total Visually Tested** | **1,061 / 2,188 (48.5%)** · **2,122 desktop & mobile Chrome renders** |
 | **Honest Score Range** | **88 – 93 / 100** |
 | **Automated Test Suite (`cargo test`)** | **13 / 13 passed** (`0` failed, `0` warnings) |
-| **Prompt Integrity** | **1,258 / 1,258** unique SHA-256 prompt hashes |
+| **Prompt Integrity** | **2,188 / 2,188** unique SHA-256 prompt hashes |
 | **Repository Purity (`main`)** | **100% Rust** (`0` `.html`, `.css`, or `.js` files committed; static site built exclusively in GitHub Actions) |
 
 Check live catalog health anytime at [`health.json`](https://bhedanikhilkumar-code.github.io/vantyx/health.json).
